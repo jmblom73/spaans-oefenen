@@ -99,7 +99,7 @@
       position: relative;
       overflow: hidden;
       border-radius: var(--radius);
-      min-height: 220px;
+      min-height: 240px;
       display: flex;
       align-items: flex-end;
       margin-bottom: 16px;
@@ -116,14 +116,15 @@
       z-index: 1;
       width: 100%;
       padding: 20px;
-      background: linear-gradient(transparent, rgba(20, 15, 12, 0.82));
+      background: linear-gradient(transparent, rgba(20, 15, 12, 0.84));
       color: #fff;
     }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
-    .badge-img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; }
-    .row-flex { display: flex; align-items: center; gap: 12px; }
-    .banner-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+    .badge-img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; border: 1px solid var(--border); }
+    .gif-img { width: 120px; height: 76px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; border: 1px solid var(--border); }
+    .row-flex { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .banner-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
     .flashcard {
       min-height: 165px;
       display: flex;
@@ -140,8 +141,13 @@
       padding: 2px 9px;
       border-radius: 999px;
       background: var(--surface-2);
+      color: var(--text);
       font-size: 0.82em;
       margin-bottom: 6px;
+    }
+    .hero-overlay .pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
     }
     .char-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
     textarea, input[type="search"] {
@@ -176,7 +182,7 @@
 <body>
   <header>
     <div class="brand">
-      <img class="badge-img" src="b233302a.jpeg" alt="Azulejo-tegelpatroon" />
+      <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg" alt="Spaanse waaier en gitaar" />
       <span>Spaans Oefenen</span>
     </div>
     <div class="controls">
@@ -197,7 +203,7 @@
   <main>
     <section id="tab-overzicht">
       <div class="hero">
-        <img src="dae1183f.jpeg" alt="Zonnig Spaans plein met sinaasappelbomen en terrasje" />
+        <img src="Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg" alt="Zonnig Spaans plein met sinaasappelbomen en terrasje" />
         <div class="hero-overlay">
           <div class="pill">Spaans van Spanje · Starter · Gevorderd · Avanzado</div>
           <h1 style="margin: 0 0 6px;">¡Bienvenido! Oefen elke dag een beetje</h1>
@@ -209,10 +215,10 @@
       <div class="grid-2">
         <div class="card">
           <h2 style="margin-top: 0;">Jouw voortgang</h2>
-          <p id="stats-summary" class="muted">0 woorden geoefend · 0 lessen afgerond</p>
+          <p id="stats-summary" class="muted">0 woorden geoefend · 3 lessen beschikbaar</p>
         </div>
         <div class="card row-flex">
-          <img class="badge-img" style="width: 72px; height: 72px;" src="5c88a3a5.jpeg" alt="Tapas en motivatie" />
+          <img class="gif-img" src="Gemini_Generated_Gif_9d48316e64cfcebb.gif" alt="Geanimeerde Spaanse tapas, koffie en gitaar" />
           <div>
             <strong>Dagelijkse tip</strong>
             <p class="muted" style="margin: 4px 0 0;">Gebruik in Spanje <em>tú</em> en <em>vosotros</em>, en luister ook naar de 0,7× langzame uitspraak.</p>
@@ -222,19 +228,19 @@
 
       <div class="grid-4">
         <button class="card row-flex" data-jump="woorden" type="button">
-          <img class="badge-img" src="1826c5ad.jpeg" alt="Spaans strand" />
-          <span><strong>Woorden</strong><br><span class="muted">Kaartjes &amp; quiz</span></span>
+          <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431.jpeg" alt="Spaans strand" />
+          <span><strong>Woorden</strong><br><span class="muted">Kaartjes &amp; audio</span></span>
         </button>
         <button class="card row-flex" data-jump="lessen" type="button">
-          <img class="badge-img" src="2735d8a2.jpeg" alt="Waaier en gitaar" />
+          <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg" alt="Waaier en gitaar" />
           <span><strong>Lessen</strong><br><span class="muted">Grammatica</span></span>
         </button>
         <button class="card row-flex" data-jump="lezen" type="button">
-          <img class="badge-img" src="b233302a.jpeg" alt="Azulejo" />
+          <img class="badge-img" src="Gemini_Generated_Image_9d48316e64cfcebb.jpeg" alt="Spaanse tapas" />
           <span><strong>Lezen</strong><br><span class="muted">Dialogen</span></span>
         </button>
         <button class="card row-flex" data-jump="schrijven" type="button">
-          <img class="badge-img" src="ca77fb78.jpeg" alt="Notitieboek" />
+          <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg" alt="Notitieboek met vulpen" />
           <span><strong>Schrijven</strong><br><span class="muted">Vertalen</span></span>
         </button>
       </div>
@@ -242,7 +248,7 @@
 
     <section id="tab-woorden" class="hidden">
       <div class="card">
-        <img class="banner-img" src="5c88a3a5.jpeg" alt="Spaanse tapas met paella en patatas bravas" />
+        <img class="banner-img" src="Gemini_Generated_Image_9d48316e64cfcebb.jpeg" alt="Spaanse tapas met paella en patatas bravas" />
         <div class="grid-2">
           <input id="word-search" type="search" placeholder="Zoek op Spaans of Nederlands..." />
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -270,7 +276,7 @@
 
     <section id="tab-lessen" class="hidden">
       <div class="card row-flex">
-        <img class="badge-img" src="2735d8a2.jpeg" alt="Spaanse waaier en gitaar" />
+        <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg" alt="Spaanse waaier en gitaar" />
         <div>
           <h2 style="margin: 0;">Lessen</h2>
           <p class="muted" style="margin: 0;">Korte uitleg met voorbeelden uit Spanje.</p>
@@ -281,7 +287,7 @@
 
     <section id="tab-lezen" class="hidden">
       <div class="card row-flex">
-        <img class="badge-img" src="b233302a.jpeg" alt="Azulejo-tegelpatroon" />
+        <img class="badge-img" src="Gemini_Generated_Image_9d48316e64cfcebb.jpeg" alt="Spaanse tapas" />
         <div>
           <h2 style="margin: 0;">Lezen &amp; Luisteren</h2>
           <p class="muted" style="margin: 0;">Dialogen op het terras, bij vrienden en onderweg.</p>
@@ -292,7 +298,7 @@
 
     <section id="tab-schrijven" class="hidden">
       <div class="card row-flex">
-        <img class="badge-img" src="ca77fb78.jpeg" alt="Notitieboek met vulpen" />
+        <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg" alt="Notitieboek met vulpen" />
         <div>
           <h2 style="margin: 0;">Schrijven</h2>
           <p class="muted" style="margin: 0;">Vertaal naar het Spaans met de snelknoppen voor accenten.</p>
@@ -317,7 +323,7 @@
 
   <dialog id="settings-dialog">
     <div class="row-flex" style="margin-bottom: 12px;">
-      <img class="badge-img" src="b233302a.jpeg" alt="Azulejo" />
+      <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431.jpeg" alt="Spaans strand" />
       <h3 style="margin: 0;">Voortgang &amp; Instellingen</h3>
     </div>
     <p class="muted">Beheer je lokale voortgang of reset je oefenstatus.</p>
