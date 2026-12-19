@@ -148,6 +148,8 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
     .row-flex { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .grid-4 > * { min-width: 0; }
+    .row-flex > span { min-width: 0; overflow-wrap: anywhere; }
     .badge-img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
     .tip-img { width: 132px; height: 78px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
     .banner-img { width: 100%; max-height: 230px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border); }
@@ -194,8 +196,11 @@
       .controls > button { padding: 6px 10px; min-height: 38px; }
       #btn-add-word .add-label { display: none; }
       .brand img { width: 36px; height: 36px; }
-      nav.tabs { grid-template-columns: repeat(3, minmax(92px, 1fr)); }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      nav.tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      nav.tabs button { min-width: 0; padding: 6px 3px; letter-spacing: -0.01em; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 > .row-flex { flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 12px 8px; margin-bottom: 0; }
+      .grid-4 > .row-flex > span { width: 100%; }
       .action-row button { flex: 1 1 calc(50% - 4px); }
       .tip-img { width: 100px; height: 64px; }
     }
@@ -670,7 +675,7 @@
         `;
       } else if (state.tab === "telefoon") {
         const manifest = JSON.stringify({"name": "Spaans Oefenen", "short_name": "Spaans", "id": "./", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#FDF8F2", "theme_color": "#B84A39", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, null, 2);
-        const sw = `const CACHE='spaans-oefenen-v6';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+        const sw = `const CACHE='spaans-oefenen-v7';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
         main.innerHTML = `
           <div class="grid-2">
             <div class="card">
