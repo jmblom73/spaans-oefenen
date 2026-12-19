@@ -1,0 +1,8 @@
+{
+  "name": "Spaans Oefenen",
+  "short_name": "Spaans",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FDF8F2",
+  "theme_color": "#B84A39"
+}
