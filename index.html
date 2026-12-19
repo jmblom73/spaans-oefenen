@@ -148,6 +148,9 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
     .row-flex { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .offline-guide h4 { margin: 14px 0 6px; font-size: 0.95rem; }
+    .offline-guide ol { margin: 0 0 8px; padding-left: 1.3em; display: grid; gap: 6px; }
+    .offline-guide code { overflow-wrap: anywhere; background: var(--surface-2); padding: 0 4px; border-radius: 6px; font-size: 0.9em; }
     .grid-4 > * { min-width: 0; }
     .row-flex > span { min-width: 0; overflow-wrap: anywhere; }
     .badge-img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
@@ -675,8 +678,30 @@
         `;
       } else if (state.tab === "telefoon") {
         const manifest = JSON.stringify({"name": "Spaans Oefenen", "short_name": "Spaans", "id": "./", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#FDF8F2", "theme_color": "#B84A39", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, null, 2);
-        const sw = `const CACHE='spaans-oefenen-v7';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+        const sw = `const CACHE='spaans-oefenen-v8';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
         main.innerHTML = `
+          <div class="card offline-guide">
+            <h3 style="margin:0 0 8px;">📱 Offline gebruiken op je telefoon</h3>
+            <h4>A. De app installeren (meestal genoeg)</h4>
+            <ol>
+              <li>Open deze site in <strong>Chrome</strong> op je telefoon, met internet.</li>
+              <li>Tik op <strong>⋮</strong> rechtsboven en kies <strong>App installeren</strong> (of <em>Toevoegen aan startscherm</em>).</li>
+              <li>Open de app één keer met internet. De app en alle plaatjes worden dan op je telefoon bewaard.</li>
+              <li>Daarna werkt de app ook <strong>zonder internet</strong>. Je voortgang staat op je telefoon zelf.</li>
+            </ol>
+            <p class="muted">Nieuwe versie? Open de app met internet, sluit hem helemaal af en open hem opnieuw.</p>
+            <h4>B. Zelf online zetten met de twee bestanden hieronder</h4>
+            <p class="muted" style="margin-top:0;">Alleen nodig als je een eigen kopie maakt, bijvoorbeeld op GitHub Pages.</p>
+            <ol>
+              <li><strong>manifest.json</strong> vertelt Chrome dat dit een app is: naam, pictogram en kleuren. Zonder dit bestand verschijnt <em>App installeren</em> niet.</li>
+              <li><strong>service-worker.js</strong> bewaart de app en de foto's op de telefoon, zodat alles zonder internet werkt.</li>
+              <li>Tik op een kopieerknop, plak de tekst in een teksteditor (bijvoorbeeld Kladblok op de computer) en sla op met <strong>precies</strong> de naam <code>manifest.json</code> of <code>service-worker.js</code>.</li>
+              <li>Zet alles in <strong>dezelfde map</strong>: <code>index.html</code>, <code>manifest.json</code>, <code>service-worker.js</code>, <code>icon-192.png</code>, <code>icon-512.png</code> en de foto's (<code>.jpeg</code>).</li>
+              <li>Upload die map naar een <strong>https</strong>-adres, zoals GitHub Pages. Een bestand dat je alleen in je downloads opent, werkt niet als app.</li>
+              <li><code>index.html</code> koppelt de twee bestanden zelf; daar hoef je niets aan te veranderen.</li>
+            </ol>
+            <p class="muted"><strong>Iets aangepast?</strong> Verhoog dan het getal achter <code>spaans-oefenen-v</code> bovenaan service-worker.js met 1, anders blijft de telefoon de oude versie tonen. Nieuwe foto toegevoegd? Zet de bestandsnaam ook in de lijst <code>ASSETS</code>.</p>
+          </div>
           <div class="grid-2">
             <div class="card">
               <h3 style="margin:0 0 6px;">manifest.json</h3>
