@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#B84A39" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>Spaans Oefenen — Starter, Gevorderd &amp; Avanzado</title>
   <style>
     :root {
@@ -660,8 +663,8 @@
           `).join("")}
         `;
       } else if (state.tab === "telefoon") {
-        const manifest = JSON.stringify({ name: "Spaans Oefenen", short_name: "Spaans", start_url: "./index.html", display: "standalone", background_color: "#FDF8F2", theme_color: "#B84A39" }, null, 2);
-        const sw = `const CACHE='spaans-oefenen-v4';const ASSETS=['./','./index.html','./manifest.json','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+        const manifest = JSON.stringify({"name": "Spaans Oefenen", "short_name": "Spaans", "id": "./", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#FDF8F2", "theme_color": "#B84A39", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, null, 2);
+        const sw = `const CACHE='spaans-oefenen-v5';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
         main.innerHTML = `
           <div class="grid-2">
             <div class="card">
