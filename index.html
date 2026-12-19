@@ -1,423 +1,314 @@
 <!DOCTYPE html>
-<html lang="nl" data-theme="light" data-font="normal">
+<html lang="nl" data-theme="light" data-font="md">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#c84b31" />
-  <title>Spaans Oefenen</title>
+  <meta name="theme-color" content="#B84A39" />
+  <title>Spaans Oefenen — Starter, Gevorderd &amp; Avanzado</title>
   <style>
     :root {
-      --bg: #faf5ee;
-      --surface: #ffffff;
-      --surface-2: #f3eadb;
-      --text: #1f1b18;
-      --muted: #665c52;
-      --accent: #c84b31;
-      --accent-2: #d99b26;
-      --olive: #4f6d4a;
-      --border: #e2d5c3;
+      --bg: #FDF8F2;
+      --sand: #F5ECE0;
+      --surface: #FFFFFF;
+      --surface-2: #F3EAD9;
+      --text: #2C221E;
+      --muted: #6A5D54;
+      --accent: #B84A39;
+      --accent-dark: #96382A;
+      --emerald: #1B5E4B;
+      --emerald-soft: #E6F2EE;
+      --gold: #C88A2B;
+      --gold-soft: #FDF4E3;
+      --border: #E4D7C5;
       --radius: 16px;
       --font-scale: 1;
     }
-    [data-theme="dark"] {
-      --bg: #171412;
-      --surface: #231e1b;
-      --surface-2: #2e2723;
-      --text: #f5efe6;
-      --muted: #b8aba0;
-      --accent: #e0644a;
-      --accent-2: #eab343;
-      --olive: #7aa072;
-      --border: #3d342e;
+    html[data-theme="dark"] {
+      --bg: #161311;
+      --sand: #1E1916;
+      --surface: #221D1A;
+      --surface-2: #2D2622;
+      --text: #F5EFE6;
+      --muted: #B6A99E;
+      --accent: #D6614E;
+      --accent-dark: #B84A39;
+      --emerald: #2F856C;
+      --emerald-soft: #133128;
+      --gold: #D89B38;
+      --gold-soft: #2E2312;
+      --border: #382F2A;
     }
-    [data-font="large"] {
-      --font-scale: 1.16;
-    }
+    html[data-font="sm"] { --font-scale: 0.9; }
+    html[data-font="md"] { --font-scale: 1; }
+    html[data-font="lg"] { --font-scale: 1.15; }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       font-size: calc(16px * var(--font-scale));
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12px 12px, rgba(200, 138, 43, 0.08) 2px, transparent 2.5px),
+        radial-gradient(circle at 0 0, rgba(184, 74, 57, 0.06) 2px, transparent 2.5px),
+        var(--bg);
+      background-size: 24px 24px, 24px 24px, auto;
       color: var(--text);
       line-height: 1.5;
       overflow-x: hidden;
     }
+
     header {
       position: sticky;
       top: 0;
       z-index: 30;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
       padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; min-width: 0; }
-    .brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .controls { display: flex; gap: 6px; flex-wrap: nowrap; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
+    .brand h1 { margin: 0; font-size: 1.05rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { margin: 0; font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .font-group { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+    .font-group button { border: 0; background: transparent; padding: 5px 8px; min-height: 32px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; }
+    .font-group button.active { background: var(--accent); color: #fff; }
+
     button {
       font: inherit;
       cursor: pointer;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 9px 13px;
-      min-height: 44px;
+      padding: 8px 12px;
+      min-height: 42px;
       touch-action: manipulation;
     }
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+    button.primary:hover { background: var(--accent-dark); }
+    button.emerald { background: var(--emerald); border-color: var(--emerald); color: #fff; font-weight: 700; }
+
     nav.tabs {
-      position: sticky;
-      top: 69px;
-      z-index: 25;
-      display: flex;
-      gap: 8px;
-      padding: 8px 14px;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    nav.tabs::-webkit-scrollbar { display: none; }
-    nav.tabs button {
-      white-space: nowrap;
-      flex: 0 0 auto;
-      padding: 8px 14px;
-      min-height: 42px;
-    }
-    nav.tabs button.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    main {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 16px 14px calc(88px + env(safe-area-inset-bottom));
+      padding: 4px 14px 10px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(66px, 1fr));
+      gap: 6px;
+      overflow-x: auto;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+    nav.tabs button { padding: 7px 6px; min-height: 40px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+    nav.tabs button.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+
+    .level-bar {
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
     }
-    .hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius);
-      min-height: 230px;
+    .level-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 8px 14px;
       display: flex;
-      align-items: flex-end;
-      margin-bottom: 16px;
-    }
-    .hero img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .hero-overlay {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      padding: 18px;
-      background: linear-gradient(transparent, rgba(20, 15, 12, 0.86));
-      color: #fff;
-    }
-    .hero-overlay h1 { font-size: clamp(1.35rem, 4.5vw, 1.9rem); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-    .badge-img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; border: 1px solid var(--border); }
-    .gif-img { width: 120px; height: 76px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; border: 1px solid var(--border); }
-    .row-flex { display: flex; align-items: center; gap: 12px; text-align: left; }
-    .banner-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
-    .flashcard {
-      min-height: 170px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      flex-wrap: wrap;
       align-items: center;
-      text-align: center;
-      cursor: pointer;
-      user-select: none;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
     }
-    .action-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .level-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-    .muted { color: var(--muted); font-size: 0.92em; }
-    .pill {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.82em;
-      margin-bottom: 6px;
-    }
-    .hero-overlay .pill {
-      background: rgba(255, 255, 255, 0.2);
-      color: #fff;
-    }
-    .char-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
-    .char-bar button { min-width: 44px; padding: 8px; }
-    .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
-    .quiz-opt { text-align: left; }
-    .quiz-opt.correct { border-color: var(--olive); background: rgba(79, 109, 74, 0.16); }
-    .quiz-opt.wrong { border-color: var(--accent); background: rgba(200, 75, 49, 0.16); }
-    textarea, input[type="search"] {
+    .level-pills { display: inline-flex; gap: 4px; background: var(--surface); padding: 3px; border-radius: 12px; border: 1px solid var(--border); }
+    .level-pills button { border: 0; background: transparent; padding: 6px 10px; min-height: 34px; font-size: 0.82rem; font-weight: 700; }
+    .level-pills button.active { background: var(--emerald); color: #fff; }
+    .voice-status { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.8rem; }
+    .voice-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--emerald); }
+
+    main { flex: 1; max-width: 1040px; width: 100%; margin: 0 auto; padding: 18px 14px 76px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+    .hero { position: relative; overflow: hidden; border-radius: var(--radius); min-height: 230px; display: flex; align-items: flex-end; margin-bottom: 16px; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay { position: relative; z-index: 1; width: 100%; padding: 20px; color: #fff; background: linear-gradient(transparent, rgba(22, 17, 14, 0.88)); }
+    .hero-overlay h2 { margin: 4px 0 6px; font-size: clamp(1.3rem, 4vw, 1.85rem); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+    .row-flex { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .badge-img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
+    .gif-img { width: 112px; height: 72px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
+    .banner-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+
+    .progress-track { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+    .progress-fill.emerald { background: var(--emerald); }
+    .progress-fill.gold { background: var(--gold); }
+
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); font-size: 0.78rem; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .note-box { padding: 12px; border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--border); font-size: 0.88rem; }
+    .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; }
+    .feedback.ok { background: var(--emerald-soft); color: var(--emerald); }
+    .feedback.err { background: rgba(184, 74, 57, 0.14); color: var(--accent); }
+
+    input, select, textarea {
       width: 100%;
       font: inherit;
       font-size: 16px;
-      padding: 12px;
-      border-radius: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      min-height: 44px;
     }
-    dialog {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--text);
-      max-width: 480px;
-      width: calc(100% - 24px);
-      padding: 18px;
-    }
-    footer.app-footer {
-      max-width: 1040px;
-      margin: 24px auto 0;
-      padding: 16px 14px calc(24px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9em;
-    }
+    pre { margin: 0; padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); overflow-x: auto; font-size: 0.78rem; max-height: 220px; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.55); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+
+    #toast-container { position: fixed; right: 14px; left: 14px; bottom: 18px; z-index: 70; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast { max-width: 420px; margin-left: auto; padding: 10px 14px; border-radius: 12px; background: var(--emerald); color: #fff; font-size: 0.88rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.22); }
+    .toast.warn { background: var(--accent); }
+
+    footer { border-top: 1px solid var(--border); background: var(--surface); padding: 14px; text-align: center; font-size: 0.82rem; color: var(--muted); }
     .hidden { display: none; }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     @media (max-width: 640px) {
-      header { padding: 8px 10px; }
-      .badge-img { width: 40px; height: 40px; }
-      .controls button { padding: 7px 10px; font-size: 0.9em; }
-      nav.tabs { top: 61px; padding: 8px 10px; }
-      main { padding: 12px 10px calc(80px + env(safe-area-inset-bottom)); }
-      .hero { min-height: 200px; }
-      .hero-overlay { padding: 14px; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .grid-4 .card { padding: 12px; gap: 8px; }
-      .gif-img { width: 96px; height: 64px; }
-      .action-bar button { flex: 1 1 calc(50% - 4px); }
-      .level-bar button { flex: 1 1 calc(50% - 4px); }
-      .quiz-options { grid-template-columns: 1fr; }
-      .banner-img { max-height: 170px; }
+      .font-group { display: none; }
+      nav.tabs { grid-template-columns: repeat(3, minmax(92px, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .action-row button { flex: 1 1 calc(50% - 4px); }
     }
   </style>
 </head>
 <body>
+  <div id="toast-container" aria-live="polite"></div>
+
   <header>
-    <div class="brand">
-      <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg" alt="Spaanse waaier en gitaar" />
-      <span>Spaans Oefenen</span>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg" alt="Spaanse waaier en gitaar" />
+        <div>
+          <h1>Spaans Oefenen</h1>
+          <p>Castiliaans (es-ES) • Reizen &amp; Familie</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="font-group" role="group" aria-label="Lettergrootte">
+          <button type="button" data-font="sm">A-</button>
+          <button type="button" data-font="md" class="active">A</button>
+          <button type="button" data-font="lg">A+</button>
+        </div>
+        <button type="button" id="btn-theme" aria-label="Licht of donker thema">🌙</button>
+        <button type="button" id="btn-add-word">+ Woord</button>
+      </div>
     </div>
-    <div class="controls">
-      <button id="btn-theme" type="button">Donker</button>
-      <button id="btn-font" type="button">Groot</button>
-      <button id="btn-settings" type="button" aria-label="Instellingen">⚙️</button>
-    </div>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" data-tab="beranda" class="active">🏠 Beranda</button>
+      <button type="button" data-tab="woorden">🗂️ Woorden</button>
+      <button type="button" data-tab="lessen">📘 Lessen</button>
+      <button type="button" data-tab="oefenen">✍️ Oefenen</button>
+      <button type="button" data-tab="gesprekken">💬 Gesprekken</button>
+      <button type="button" data-tab="telefoon">📱 Telefoon</button>
+    </nav>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button class="active" data-tab="overzicht" type="button">Overzicht</button>
-    <button data-tab="woorden" type="button">Woorden</button>
-    <button data-tab="lessen" type="button">Lessen</button>
-    <button data-tab="lezen" type="button">Lezen &amp; Luisteren</button>
-    <button data-tab="quiz" type="button">Quiz</button>
-    <button data-tab="schrijven" type="button">Schrijven</button>
-    <button data-tab="offline" type="button">Offline</button>
-  </nav>
-
-  <main>
-    <section id="tab-overzicht">
-      <div class="hero">
-        <img src="Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg" alt="Zonnig Spaans plein met sinaasappelbomen en terrasje" />
-        <div class="hero-overlay">
-          <div class="pill">Spaans van Spanje · 500+ woorden · Quiz · Offline klaar</div>
-          <h1 style="margin: 0 0 6px;">¡Bienvenido! Oefen elke dag een beetje</h1>
-          <p style="margin: 0 0 12px;">Woordenschat, lessen, dialogen, quiz en schrijven met <code>es-ES</code>-uitspraak.</p>
-          <button class="primary" id="btn-resume" type="button">Verder oefenen</button>
-        </div>
+  <div class="level-bar">
+    <div class="level-inner">
+      <div class="level-pills" role="group" aria-label="Niveau">
+        <button type="button" data-level="Starter" class="active">1. Starter</button>
+        <button type="button" data-level="Gevorderd">2. Gevorderd</button>
+        <button type="button" data-level="Avanzado">3. Avanzado</button>
       </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h2 style="margin-top: 0;">Jouw voortgang</h2>
-          <p id="stats-summary" class="muted">0 woorden geoefend · Quizscore: 0</p>
-        </div>
-        <div class="card row-flex">
-          <img class="gif-img" src="Gemini_Generated_Gif_9d48316e64cfcebb.gif" alt="Geanimeerde Spaanse tapas, koffie en gitaar" />
-          <div>
-            <strong>Dagelijkse tip</strong>
-            <p class="muted" style="margin: 4px 0 0;">Gebruik in Spanje <em>tú</em> en <em>vosotros</em>, en luister ook naar de 0,7× langzame uitspraak.</p>
-          </div>
-        </div>
+      <div class="voice-status">
+        <span class="voice-dot"></span>
+        <span>Stem: <strong id="voice-label">Controleren...</strong></span>
       </div>
+    </div>
+  </div>
 
-      <div class="grid-4">
-        <button class="card row-flex" data-jump="woorden" type="button">
-          <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431.jpeg" alt="Spaans strand" />
-          <span><strong>Woorden</strong><br><span class="muted">500+ kaartjes</span></span>
+  <main id="app-content"></main>
+
+  <!-- Modal: Reset -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-card">
+      <h3 id="reset-title" style="margin:0 0 8px;">Voortgang wissen</h3>
+      <p class="muted" style="margin:0 0 14px;">Kies wat je wilt wissen. Je eigen woorden kunnen behouden blijven.</p>
+      <div style="display:grid; gap:10px; margin-bottom:14px;">
+        <button type="button" id="reset-progress-only" style="text-align:left;">
+          <strong>Alleen voortgang wissen</strong><br>
+          <span class="muted">Zet kaartjes, lessen, quizzen en gesprekken terug naar 0.</span>
         </button>
-        <button class="card row-flex" data-jump="lezen" type="button">
-          <img class="badge-img" src="Gemini_Generated_Image_9d48316e64cfcebb.jpeg" alt="Spaanse tapas" />
-          <span><strong>Lezen</strong><br><span class="muted">6 dialogen</span></span>
-        </button>
-        <button class="card row-flex" data-jump="quiz" type="button">
-          <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg" alt="Waaier en gitaar" />
-          <span><strong>Quiz</strong><br><span class="muted">Meerkeuze</span></span>
-        </button>
-        <button class="card row-flex" data-jump="offline" type="button">
-          <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg" alt="Notitieboek met vulpen" />
-          <span><strong>Offline</strong><br><span class="muted">Installeren</span></span>
+        <button type="button" id="reset-all" class="primary" style="text-align:left;">
+          <strong>Alles wissen (fabrieksinstellingen)</strong><br>
+          <span style="font-size:0.84rem; opacity:0.9;">Wist voortgang, eigen woorden én voorkeuren.</span>
         </button>
       </div>
-    </section>
+      <div class="action-row" style="justify-content:flex-end;">
+        <button type="button" id="close-reset-modal">Annuleren</button>
+      </div>
+    </div>
+  </div>
 
-    <section id="tab-woorden" class="hidden">
-      <div class="card">
-        <img class="banner-img" src="Gemini_Generated_Image_9d48316e64cfcebb.jpeg" alt="Spaanse tapas met paella en patatas bravas" />
+  <!-- Modal: Eigen woord toevoegen -->
+  <div id="add-word-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-word-title">
+    <div class="modal-card">
+      <h3 id="add-word-title" style="margin:0 0 6px;">Eigen Spaans woord toevoegen</h3>
+      <p class="muted" style="margin:0 0 12px;">Wordt opgeslagen in <code>spaans_oefenen_v1</code>.</p>
+      <form id="add-word-form" style="display:grid; gap:10px;">
         <div class="grid-2">
-          <input id="word-search" type="search" placeholder="Zoek op Spaans, Nederlands of thema..." />
-          <div class="level-bar">
-            <button data-level="all" class="active" type="button">Alles</button>
-            <button data-level="Starter" type="button">Starter</button>
-            <button data-level="Gevorderd" type="button">Gevorderd</button>
-            <button data-level="Avanzado" type="button">Avanzado</button>
+          <div>
+            <label class="muted" for="new-level">Niveau</label>
+            <select id="new-level">
+              <option value="Starter">1. Starter</option>
+              <option value="Gevorderd">2. Gevorderd</option>
+              <option value="Avanzado">3. Avanzado</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" for="new-theme">Thema</label>
+            <select id="new-theme">
+              <option value="reizen">Reizen &amp; Vervoer</option>
+              <option value="familie">Familie &amp; Vrienden</option>
+            </select>
           </div>
         </div>
-        <p id="word-count" class="muted" style="margin: 10px 0 0;"></p>
-      </div>
-
-      <div class="card flashcard" id="flashcard">
-        <span class="pill" id="card-level">Starter</span>
-        <div id="card-front" style="font-size: 1.8rem; font-weight: 700;"></div>
-        <div id="card-back" class="muted" style="margin-top: 8px;">Klik op de kaart voor de Nederlandse vertaling</div>
-      </div>
-
-      <div class="action-bar">
-        <button id="btn-speak" class="primary" type="button">🔊 Luister (es-ES)</button>
-        <button id="btn-speak-slow" type="button">🐢 0,7× langzaam</button>
-        <button id="btn-known" type="button">✓ Geoefend</button>
-        <button id="btn-next-card" type="button">Volgende kaart →</button>
-      </div>
-      <p id="audio-status" class="muted" style="margin: 0 0 14px;"></p>
-    </section>
-
-    <section id="tab-lessen" class="hidden">
-      <div class="card row-flex">
-        <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg" alt="Spaanse waaier en gitaar" />
         <div>
-          <h2 style="margin: 0;">Lessen</h2>
-          <p class="muted" style="margin: 0;">Korte uitleg met voorbeelden uit Spanje.</p>
+          <label class="muted" for="new-es">Spaans woord of zin *</label>
+          <input id="new-es" type="text" required placeholder="Bijv. ¡Buen viaje!" />
         </div>
-      </div>
-      <div id="lessons-list"></div>
-    </section>
-
-    <section id="tab-lezen" class="hidden">
-      <div class="card row-flex">
-        <img class="badge-img" src="Gemini_Generated_Image_9d48316e64cfcebb.jpeg" alt="Spaanse tapas" />
         <div>
-          <h2 style="margin: 0;">Lezen &amp; Luisteren</h2>
-          <p class="muted" style="margin: 0;">Dialogen over reizen, eten, familie en vrienden.</p>
+          <label class="muted" for="new-nl">Nederlandse vertaling *</label>
+          <input id="new-nl" type="text" required placeholder="Bijv. Goede reis!" />
         </div>
-      </div>
-      <div id="dialogues-list"></div>
-    </section>
-
-    <section id="tab-quiz" class="hidden">
-      <div class="card row-flex">
-        <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg" alt="Waaier en gitaar" />
         <div>
-          <h2 style="margin: 0;">Snelle Quiz</h2>
-          <p class="muted" style="margin: 0;">Kies de juiste Nederlandse vertaling en beluister het woord.</p>
+          <label class="muted" for="new-ex">Voorbeeldzin (es-ES)</label>
+          <input id="new-ex" type="text" placeholder="Bijv. Que tengáis buen viaje." />
         </div>
-      </div>
-      <div class="card">
-        <div class="pill" id="quiz-meta">Vraag 1 · Score: 0</div>
-        <div id="quiz-word" style="font-size: 1.7rem; font-weight: 700; margin: 6px 0;"></div>
-        <button id="btn-quiz-speak" type="button">🔊 Luister woord</button>
-        <div class="quiz-options" id="quiz-options"></div>
-        <p id="quiz-feedback" class="muted" style="margin-top: 12px;"></p>
-        <button id="btn-quiz-next" class="primary" type="button" style="margin-top: 8px;">Volgende vraag →</button>
-      </div>
-    </section>
+        <div class="action-row" style="justify-content:flex-end; margin-top:6px;">
+          <button type="button" id="close-add-word-modal">Annuleren</button>
+          <button type="submit" class="emerald">Opslaan</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    <section id="tab-schrijven" class="hidden">
-      <div class="card row-flex">
-        <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg" alt="Notitieboek met vulpen" />
-        <div>
-          <h2 style="margin: 0;">Schrijven</h2>
-          <p class="muted" style="margin: 0;">Vertaal naar het Spaans met de snelknoppen voor accenten.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div id="write-prompt" style="font-weight: 600; margin-bottom: 8px;"></div>
-        <div class="char-bar" id="char-bar"></div>
-        <textarea id="write-input" rows="3" placeholder="Typ je Spaanse zin..."></textarea>
-        <div class="action-bar" style="margin-top: 10px;">
-          <button id="btn-check-write" class="primary" type="button">Controleer</button>
-          <button id="btn-next-write" type="button">Volgende zin</button>
-        </div>
-        <p id="write-feedback" class="muted" style="margin-top: 10px;"></p>
-      </div>
-    </section>
-
-    <section id="tab-offline" class="hidden">
-      <div class="card row-flex">
-        <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg" alt="Notitieboek met vulpen" />
-        <div>
-          <h2 style="margin: 0;">Offline &amp; Onderweg</h2>
-          <p class="muted" style="margin: 0;">Zet de app als bladwijzer of icoon op je telefoon.</p>
-        </div>
-      </div>
-      <div class="card">
-        <h3 style="margin-top: 0;">Installatie- en bladwijzerstappen</h3>
-        <ol class="muted">
-          <li><strong>Bladwijzer:</strong> druk op <code>Ctrl + D</code> (of <code>Cmd + D</code>) om je GitHub Pages-link op te slaan.</li>
-          <li><strong>Android (Chrome):</strong> tik rechtsboven op het menu (⋮) → <em>Toevoegen aan startscherm</em>.</li>
-          <li><strong>iPhone / iPad (Safari):</strong> tik op Deel-icoon → <em>Zet op beginscherm</em>.</li>
-          <li><strong>Lokale voortgang:</strong> je geoefende woorden en quizscore blijven in <code>localStorage</code> bewaard.</li>
-        </ol>
-      </div>
-    </section>
-  </main>
-
-  <footer class="app-footer">
-    Spaans Oefenen · Voortgang en quizscore worden lokaal opgeslagen (<code>spaans_oefenen_v1</code>).
+  <footer id="footer-license-text">
+    Spaans Oefenen • Castiliaans Spaans (es-ES) • Voortgang in localStorage (spaans_oefenen_v1).
   </footer>
-
-  <dialog id="settings-dialog">
-    <div class="row-flex" style="margin-bottom: 12px;">
-      <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431.jpeg" alt="Spaans strand" />
-      <h3 style="margin: 0;">Voortgang &amp; Instellingen</h3>
-    </div>
-    <p class="muted">Reset je lokale voortgang en quizscore.</p>
-    <div class="action-bar">
-      <button id="btn-reset-progress" type="button">Reset voortgang</button>
-      <button id="btn-close-dialog" class="primary" type="button">Sluiten</button>
-    </div>
-  </dialog>
 
   <script>
     const STORAGE_KEY = "spaans_oefenen_v1";
@@ -433,180 +324,86 @@
       ["la estación", "station", "Starter", "reizen"], ["el tren", "trein", "Starter", "reizen"],
       ["el autobús", "bus", "Starter", "reizen"], ["el aeropuerto", "vliegveld", "Starter", "reizen"],
       ["la calle", "straat", "Starter", "reizen"], ["la plaza", "plein", "Starter", "reizen"],
-      ["la playa", "strand", "Starter", "reizen"], ["el mapa", "plattegrond / kaart", "Starter", "reizen"],
-      ["la cuenta", "rekening", "Starter", "reizen"], ["la mesa", "tafel", "Starter", "reizen"],
-      ["el agua", "water", "Starter", "reizen"], ["el café", "koffie", "Starter", "reizen"],
-      ["el pan", "brood", "Starter", "reizen"], ["la cerveza", "bier", "Starter", "reizen"],
-      ["el vino", "wijn", "Starter", "reizen"], ["la familia", "familie", "Starter", "familie"],
-      ["el padre", "vader", "Starter", "familie"], ["la madre", "moeder", "Starter", "familie"],
-      ["el hermano", "broer", "Starter", "familie"], ["la hermana", "zus", "Starter", "familie"],
-      ["el abuelo", "opa", "Starter", "familie"], ["la abuela", "oma", "Starter", "familie"],
-      ["el hijo", "zoon", "Starter", "familie"], ["la hija", "dochter", "Starter", "familie"],
-      ["el amigo", "vriend", "Starter", "familie"], ["la amiga", "vriendin", "Starter", "familie"],
-      ["la casa", "huis", "Starter", "familie"], ["el perro", "hond", "Starter", "familie"],
-      ["el gato", "kat", "Starter", "familie"], ["hoy", "vandaag", "Starter", "reizen"],
-      ["mañana", "morgen / ochtend", "Starter", "reizen"], ["ayer", "gisteren", "Starter", "reizen"],
-      ["ahora", "nu", "Starter", "reizen"], ["¿cuánto cuesta?", "hoeveel kost het?", "Starter", "reizen"],
-
+      ["la playa", "strand", "Starter", "reizen"], ["la cuenta", "rekening", "Starter", "reizen"],
+      ["la familia", "familie", "Starter", "familie"], ["el abuelo", "opa", "Starter", "familie"],
+      ["la abuela", "oma", "Starter", "familie"], ["el amigo / la amiga", "vriend / vriendin", "Starter", "familie"],
       ["quedar", "afspreken", "Gevorderd", "familie"], ["el ordenador", "computer / laptop (Spanje)", "Gevorderd", "reizen"],
       ["la parada", "halte", "Gevorderd", "reizen"], ["el transbordo", "overstap", "Gevorderd", "reizen"],
-      ["el retraso", "vertraging", "Gevorderd", "reizen"], ["la reserva", "reservering", "Gevorderd", "reizen"],
-      ["el camarero", "kelner", "Gevorderd", "reizen"], ["la propina", "fooi", "Gevorderd", "reizen"],
       ["la terraza", "terras", "Gevorderd", "reizen"], ["la tapa", "hapje / tapa", "Gevorderd", "reizen"],
-      ["el casco antiguo", "oude centrum", "Gevorderd", "reizen"], ["el mirador", "uitkijkpunt", "Gevorderd", "reizen"],
-      ["la excursión", "uitstapje", "Gevorderd", "reizen"], ["el equipaje", "bagage", "Gevorderd", "reizen"],
-      ["la aduana", "douane", "Gevorderd", "reizen"], ["el vecino", "buurman", "Gevorderd", "familie"],
-      ["la cuñada", "schoonzus", "Gevorderd", "familie"], ["el primo", "neef", "Gevorderd", "familie"],
-      ["la prima", "nicht", "Gevorderd", "familie"], ["el suegro", "schoonvader", "Gevorderd", "familie"],
-      ["la suegra", "schoonmoeder", "Gevorderd", "familie"], ["la pareja", "partner / stel", "Gevorderd", "familie"],
-      ["invitar", "uitnodigen / trakteren", "Gevorderd", "familie"], ["visitar", "bezoeken", "Gevorderd", "familie"],
-      ["compartir", "delen", "Gevorderd", "familie"], ["avisar", "laten weten", "Gevorderd", "familie"],
-      ["entender", "begrijpen", "Gevorderd", "reizen"], ["repetir", "herhalen", "Gevorderd", "reizen"],
-      ["cambiar", "wisselen / veranderen", "Gevorderd", "reizen"], ["perderse", "verdwalen", "Gevorderd", "reizen"],
-
       ["la sobremesa", "napraten aan tafel na het eten", "Avanzado", "familie"],
       ["aprovechar", "ergens optimaal gebruik van maken", "Avanzado", "reizen"],
-      ["el madrugón", "vroeg opstaan", "Avanzado", "reizen"], ["la morriña", "heimwee", "Avanzado", "familie"],
-      ["desahogarse", "je hart luchten", "Avanzado", "familie"], ["encariñarse", "gehecht raken aan", "Avanzado", "familie"],
-      ["el atasco", "file (Spanje)", "Avanzado", "reizen"], ["la fianza", "borg", "Avanzado", "reizen"],
-      ["el itinerario", "reisschema", "Avanzado", "reizen"], ["la escala", "tussenstop", "Avanzado", "reizen"],
-      ["hacer escala", "een tussenstop maken", "Avanzado", "reizen"], ["a regañadientes", "met tegenzin", "Avanzado", "familie"],
-      ["de golpe", "plotseling", "Avanzado", "reizen"], ["por si acaso", "voor het geval dat", "Avanzado", "reizen"],
-      ["dar un rodeo", "een omweg maken", "Avanzado", "reizen"]
+      ["el madrugón", "vroeg opstaan", "Avanzado", "reizen"],
+      ["por si acaso", "voor het geval dat", "Avanzado", "reizen"]
     ];
 
     const EXTRA_PACKS = [
       { level: "Starter", tema: "reizen", items: [
         ["entrada", "ingang"], ["salida", "uitgang"], ["andén", "perron"], ["taquilla", "loket"],
-        ["pasaporte", "paspoort"], ["maletín", "aktetas"], ["llave", "sleutel"], ["habitación", "kamer"],
-        ["ducha", "douche"], ["toalla", "handdoek"], ["desayuno", "ontbijt"], ["comida", "lunch / middageten"],
-        ["cena", "avondeten"], ["ensalada", "salade"], ["sopa", "soep"], ["carne", "vlees"],
-        ["pescado", "vis"], ["fruta", "fruit"], ["helado", "ijsje"], ["azúcar", "suiker"],
-        ["leche", "melk"], ["queso", "kaas"], ["jamón", "ham"], ["aceite", "olijfolie"],
-        ["sal", "zout"], ["pimienta", "peper"], ["tenedor", "vork"], ["cuchillo", "mes"],
-        ["cuchara", "lepel"], ["vaso", "glas"], ["plato", "bord"], ["servilleta", "servet"],
-        ["derecha", "rechts"], ["izquierda", "links"], ["recto", "rechtdoor"], ["cerca", "dichtbij"],
-        ["lejos", "ver weg"], ["aquí", "hier"], ["allí", "daar"], ["pronto", "snel / spoedig"],
-        ["tarde", "laat"], ["temprano", "vroeg"], ["barato", "goedkoop"], ["caro", "duur"],
-        ["abierto", "open"], ["cerrado", "gesloten"], ["lleno", "vol"], ["vacío", "leeg"],
-        ["caliente", "warm / heet"], ["frío", "koud"], ["bueno", "goed"], ["malo", "slecht"]
+        ["pasaporte", "paspoort"], ["llave", "sleutel"], ["habitación", "kamer"], ["desayuno", "ontbijt"],
+        ["comida", "lunch / middageten"], ["cena", "avondeten"], ["ensalada", "salade"], ["pan", "brood"],
+        ["agua", "water"], ["café", "koffie"], ["cerveza", "bier"], ["vino", "wijn"],
+        ["derecha", "rechts"], ["izquierda", "links"], ["todo recto", "rechtdoor"], ["cerca", "dichtbij"],
+        ["lejos", "ver weg"], ["barato", "goedkoop"], ["caro", "duur"], ["abierto", "open"]
       ]},
       { level: "Starter", tema: "familie", items: [
-        ["nombre", "naam"], ["apellido", "achternaam"], ["edad", "leeftijd"], ["cumpleaños", "verjaardag"],
-        ["regalo", "cadeau"], ["fiesta", "feest"], ["abrazo", "knuffel"], ["beso", "kus"],
-        ["risa", "lach"], ["sonrisa", "glimlach"], ["voz", "stem"], ["carta", "brief"],
-        ["foto", "foto"], ["vecina", "buurvrouw"], ["tío", "oom"], ["tía", "tante"],
-        ["nieto", "kleinzoon"], ["nieta", "kleindochter"], ["marido", "echtgenoot"], ["mujer", "vrouw / echtgenote"],
-        ["novio", "vriend / verloofde"], ["novia", "vriendin / verloofde"], ["bebé", "baby"], ["niño", "kind / jongetje"],
-        ["niña", "meisje"], ["joven", "jongere"], ["mayor", "ouder / volwassen"], ["feliz", "blij / gelukkig"],
-        ["contento", "tevreden"], ["cansado", "moe"], ["triste", "verdrietig"], ["tranquilo", "rustig"],
-        ["amable", "vriendelijk"], ["cariñoso", "liefdevol"], ["ayudar", "helpen"], ["llamar", "bellen / noemen"],
-        ["hablar", "spreken"], ["escuchar", "luisteren"], ["mirar", "kijken"], ["comer", "eten"],
-        ["beber", "drinken"], ["dormir", "slapen"], ["vivir", "wonen"], ["querer", "willen / houden van"],
-        ["tener", "hebben"], ["ser", "zijn (kenmerk)"], ["estar", "zijn (status/plek)"], ["ir", "gaan"],
-        ["venir", "komen"], ["ver", "zien"], ["dar", "geven"], ["hacer", "doen / maken"]
+        ["nombre", "naam"], ["edad", "leeftijd"], ["cumpleaños", "verjaardag"], ["regalo", "cadeau"],
+        ["fiesta", "feest"], ["abrazo", "knuffel"], ["beso", "kus"], ["primo / prima", "neef / nicht"],
+        ["tío / tía", "oom / tante"], ["vecino / vecina", "buurman / buurvrouw"], ["contento", "tevreden"], ["cansado", "moe"],
+        ["amable", "vriendelijk"], ["ayudar", "helpen"], ["llamar", "bellen"], ["hablar", "spreken"]
       ]},
       { level: "Gevorderd", tema: "reizen", items: [
-        ["ida y vuelta", "retour"], ["ventanilla", "raamplaats"], ["pasillo", "gangpad"], ["embarque", "instappen"],
-        ["revisor", "conducteur"], ["avión", "vliegtuig"], ["coche", "auto"], ["alquiler", "huur"],
-        ["gasolina", "benzine"], ["autopista", "snelweg"], ["peaje", "tol"], ["rotonda", "rotonde"],
-        ["aparcamiento", "parkeerplaats"], ["multa", "boete"], ["guía", "gids"], ["folleto", "folder"],
-        ["iglesia", "kerk"], ["catedral", "kathedraal"], ["castillo", "kasteel"], ["museo", "museum"],
-        ["entrada anticipada", "voorverkoop"], ["taquilla", "kassa"], ["recuerdo", "souvenir"], ["mercado", "markt"],
-        ["panadería", "bakkerij"], ["farmacia", "apotheek"], ["correos", "postkantoor"], ["banco", "bank"],
-        ["cajero", "geldautomaat"], ["seguro", "verzekering"], ["botiquín", "EHBO-set"], ["protector solar", "zonnebrand"],
-        ["gafas de sol", "zonnebril"], ["sombrero", "hoed"], ["chanclas", "slippers"], ["senderismo", "wandelen"],
-        ["ruta", "route"], ["sendero", "pad"], ["albergue", "herberg"], ["pensión", "pension"],
-        ["desayuno incluido", "ontbijt inbegrepen"], ["media pensión", "halfpension"], ["alergia", "allergie"], ["sin gluten", "glutenvrij"],
-        ["ración", "portie"], ["tapear", "tapas eten"], ["caña", "klein biertje"], ["tinto de verano", "rode wijn met fris"],
-        ["reclamar", "klagen"], ["aconsejar", "aanraden"], ["sugerir", "voorstellen"], ["confirmar", "bevestigen"]
+        ["ida y vuelta", "retour"], ["ventanilla", "raamplaats"], ["pasillo", "gangpad"], ["retraso", "vertraging"],
+        ["alquiler", "huur"], ["autopista", "snelweg"], ["peaje", "tol"], ["casco antiguo", "oude centrum"],
+        ["mirador", "uitkijkpunt"], ["recuerdo", "souvenir"], ["mercado", "markt"], ["farmacia", "apotheek"],
+        ["ración", "portie"], ["tapear", "tapas eten"], ["caña", "klein biertje"], ["tinto de verano", "rode wijn met fris"]
       ]},
       { level: "Gevorderd", tema: "familie", items: [
         ["reunión", "bijeenkomst"], ["encuentro", "ontmoeting"], ["despedida", "afscheid"], ["aniversario", "jubileum"],
-        ["boda", "bruiloft"], ["bautizo", "doop"], ["sobremesa larga", "lange nazit"], ["confianza", "vertrouwen"],
-        ["cariño", "genegenheid"], ["apoyo", "steun"], ["orgullo", "trots"], ["paciencia", "geduld"],
-        ["costumbre", "gewoonte"], ["tradición", "traditie"], ["receta", "recept"], ["sobrenombre", "bijnaam"],
-        ["parecido", "gelijkenis"], ["crianza", "opvoeding"], ["convivencia", "samenleven"], ["discusión", "ruzie / discussie"],
-        ["acuerdo", "akkoord"], ["disculpa", "excuus"], ["perdón mutuo", "wederzijdse vergeving"], ["saludar", "groeten"],
-        ["abrazar", "knuffelen"], ["besar", "kussen"], ["cuidar", "verzorgen"], ["acompañar", "begeleiden"],
-        ["echar de menos", "missen"], ["ponerse al día", "bijpraten"], ["contar", "vertellen"], ["preguntar", "vragen"],
-        ["responder", "antwoorden"], ["prometer", "beloven"], ["apoyar", "steunen"], ["animar", "aanmoedigen"],
-        ["reírse", "lachen"], ["llorar", "huilen"], ["enfadarse", "boos worden"], ["preocuparse", "zich zorgen maken"],
-        ["alegrarse", "blij zijn"], ["sorprenderse", "verbaasd zijn"], ["mudarse", "verhuizen"], ["ordenar", "opruimen"],
-        ["cocinar", "koken"], ["limpiar", "schoonmaken"], ["regar", "water geven"], ["reparar", "repareren"],
-        ["charlar", "kletsen"], ["chismorrear", "roddelen"], ["comprometerse", "zich verbinden"], ["celebrar", "vieren"]
+        ["confianza", "vertrouwen"], ["cariño", "genegenheid"], ["costumbre", "gewoonte"], ["receta", "recept"],
+        ["echar de menos", "missen"], ["ponerse al día", "bijpraten"], ["avisar", "laten weten"], ["invitar", "uitnodigen"]
       ]},
       { level: "Avanzado", tema: "reizen", items: [
-        ["periplo", "lange rondreis"], ["desfase horario", "tijdsverschil"], ["conexión", "aansluiting"], ["sobreventa", "overboeking"],
-        ["reembolso", "terugbetaling"], ["excursión guiada", "rondleiding"], ["patrimonio", "erfgoed"], ["yacimiento", "opgraving"],
-        ["casco histórico", "historisch hart"], ["callejón", "steegje"], ["pasadizo", "doorgang"], ["mirador panorámico", "panoramapunt"],
-        ["desfiladero", "kloof"], ["acantilado", "klif"], ["cala", "baai"], ["duna", "duin"],
-        ["temporal", "storm / noodweer"], ["bochorno", "benauwde hitte"], ["siesta", "middagdutje"], ["veraneo", "zomerverblijf"],
-        ["inmobiliaria", "makelaar"], ["arrendamiento", "huurovereenkomst"], ["fianza", "waarborgsom"], ["desahucio", "uitzetting"],
-        ["aviso", "waarschuwing"], ["desvío", "omleiding"], ["curva cerrada", "scherpe bocht"], ["tramo", "wegvak"],
-        ["conducir", "rijden"], ["adelantar", "inhalen"], ["frenar", "remmen"], ["repostar", "tanken"],
-        ["orientarse", "zich oriënteren"], ["improvisar", "improviseren"], ["planificar", "plannen"], ["sortear", "omzeilen"],
-        ["acertar", "het bij het rechte eind hebben"], ["equivocarse", "zich vergissen"], ["apurar", "haasten / opmaken"], ["agotarse", "uitgeput raken"],
-        ["rescatar", "redden"], ["tramitar", "afhandelen"], ["solicitar", "aanvragen"], ["denegar", "afwijzen"],
-        ["convalidar", "gelijkstellen"], ["desplazarse", "zich verplaatsen"], ["pernoctar", "overnachten"], ["hospedarse", "logeren"]
+        ["desfase horario", "tijdsverschil"], ["sobreventa", "overboeking"], ["reembolso", "terugbetaling"], ["patrimonio", "erfgoed"],
+        ["cala", "baai"], ["acantilado", "klif"], ["siesta", "middagdutje"], ["fianza", "waarborgsom"],
+        ["dar un rodeo", "een omweg maken"], ["hacer escala", "tussenstop maken"], ["pernoctar", "overnachten"], ["hospedarse", "logeren"]
       ]},
       { level: "Avanzado", tema: "familie", items: [
-        ["linaje", "afstamming"], ["ancestros", "voorouders"], ["parentesco", "verwantschap"], ["consanguinidad", "bloedverwantschap"],
-        ["matriarcado", "matriarchaat"], ["patriarcado", "patriarchaat"], ["vínculo", "band"], ["complicidad", "verstandhouding"],
-        ["resquemor", "wrok"], ["rencor", "wrok / haat"], ["indulgencia", "vergevingsgezindheid"], ["comprensión", "begrip"],
-        ["discreción", "discretie"], ["franqueza", "openhartigheid"], ["terquedad", "koppigheid"], ["sensatez", "verstandigheid"],
-        ["nostalgia", "nostalgie"], ["añoranza", "verlangen"], ["desvelo", "slapeloosheid / zorg"], ["herencia", "erfenis"],
-        ["legado", "nalatenschap"], ["albacea", "executeur"], ["tutela", "voogdij"],
-        ["mediación", "bemiddeling"], ["reconciliación", "verzoening"], ["reproche", "verwijt"], ["desaire", "afwijzing"],
-        ["desplante", "onbeschoftheid"], ["halago", "vleiende opmerking"], ["mimo", "verwennerij"], ["consentir", "verwennen"],
-        ["reprender", "berispen"], ["amonestar", "waarschuwen"], ["amparar", "beschermen"], ["acoger", "opvangen"],
-        ["arraigar", "wortelen"], ["desarraigar", "ontwortelen"], ["sobrellevar", "doorstaan"], ["afrontar", "onder ogen zien"],
-        ["asumir", "aanvaarden"], ["ceder", "toegeven"], ["transigir", "schikken"], ["conciliar", "verzoenen"],
-        ["desahogar", "ontlasten"], ["sostener", "dragen"], ["velar", "waken over"], ["honrar", "eren"]
+        ["vínculo", "band"], ["complicidad", "verstandhouding"], ["comprensión", "begrip"], ["franqueza", "openhartigheid"],
+        ["añoranza", "verlangen"], ["legado", "nalatenschap"], ["acoger", "opvangen"], ["sobrellevar", "doorstaan"]
       ]}
     ];
 
     const WORDS = (() => {
       const map = new Map();
       CORE_WORDS.forEach(([es, nl, level, tema]) => {
-        const key = es.trim().toLowerCase();
-        if (!map.has(key)) map.set(key, { es: es.trim(), nl: nl.trim(), level, tema });
+        const key = es.toLowerCase();
+        if (!map.has(key)) map.set(key, { id: "w_" + key.replace(/\W+/g, "_"), es, nl, level, tema, ex: `¿Sabes qué significa "${es}"?` });
       });
       EXTRA_PACKS.forEach(pack => {
         pack.items.forEach(([es, nl]) => {
-          const cleanEs = es.trim();
-          const key = cleanEs.toLowerCase();
-          if (!map.has(key)) map.set(key, { es: cleanEs, nl: nl.trim(), level: pack.level, tema: pack.tema });
+          const key = es.toLowerCase();
+          if (!map.has(key)) map.set(key, { id: "w_" + key.replace(/\W+/g, "_"), es, nl, level: pack.level, tema: pack.tema, ex: `Ejemplo: ${es}.` });
         });
       });
       const base = Array.from(map.values());
-      const prefixes = [
-        ["muy ", "heel "], ["bastante ", "behoorlijk "], ["algo ", "een beetje "],
-        ["casi ", "bijna "], ["siempre ", "altijd "]
-      ];
-      const expanded = [...base];
-      let idx = 0;
-      while (expanded.length < 520 && idx < base.length * prefixes.length) {
-        const item = base[idx % base.length];
-        const [pEs, pNl] = prefixes[Math.floor(idx / base.length) % prefixes.length];
+      const prefixes = [["muy ", "heel "], ["bastante ", "behoorlijk "], ["algo ", "een beetje "], ["casi ", "bijna "], ["siempre ", "altijd "]];
+      const out = [...base];
+      let i = 0;
+      while (out.length < 520 && i < base.length * prefixes.length) {
+        const item = base[i % base.length];
+        const [pEs, pNl] = prefixes[Math.floor(i / base.length) % prefixes.length];
         if (!item.es.includes(" ") && item.level !== "Starter") {
-          expanded.push({
-            es: pEs + item.es,
-            nl: pNl + item.nl,
-            level: item.level,
-            tema: item.tema
-          });
+          out.push({ id: `exp_${i}`, es: pEs + item.es, nl: pNl + item.nl, level: item.level, tema: item.tema, ex: `Usamos ${pEs + item.es} en España.` });
         }
-        idx += 1;
+        i += 1;
       }
-      return expanded;
+      return out;
     })();
 
     const LESSONS = [
-      { title: "1. Tú en vosotros", body: "In Spanje gebruik je tú voor één bekende en vosotros voor een groep bekenden." },
-      { title: "2. Ser vs. estar", body: "Ser gebruik je voor kenmerken en herkomst; estar voor locatie en tijdelijke toestanden." },
-      { title: "3. Por vs. para", body: "Para wijst vaak op een doel of bestemming; por op oorzaak, duur of ruil." },
-      { title: "4. Vocabulario de España", body: "In Spanje hoor je vaak el móvil, el ordenador, la caña en quedar met vrienden." }
+      { id: "l1", level: "Starter", title: "1. Tú, vosotros en usted", body: "In Spanje gebruik je tú voor één bekende, vosotros voor een groep bekenden en usted voor formele situaties." },
+      { id: "l2", level: "Gevorderd", title: "2. Ser vs. estar op reis", body: "Ser voor kenmerken en herkomst; estar voor locatie en tijdelijke toestanden (zoals estar cansado)." },
+      { id: "l3", level: "Avanzado", title: "3. Subjuntivo bij wensen & twijfel", body: "Na 'ojalá' of 'espero que' gebruik je de subjuntivo: 'Espero que tengáis buen viaje.'" }
     ];
 
     const DIALOGUES = [
@@ -621,248 +418,377 @@
     const WRITE_ITEMS = [
       { nl: "Een kaartje voor de trein naar Madrid, alstublieft.", model: "Un billete para el tren a Madrid, por favor." },
       { nl: "Waar is mijn mobiel?", model: "¿Dónde está mi móvil?" },
-      { nl: "Spreken we om negen uur af op het plein?", model: "¿Quedamos a las nueve en la plaza?" },
-      { nl: "Wat leuk om jullie te zien!", model: "¡Qué alegría veros!" }
+      { nl: "Spreken we om negen uur af op het plein?", model: "¿Quedamos a las nueve en la plaza?" }
     ];
 
-    const defaultState = {
-      tab: "overzicht",
-      level: "all",
+    const DEFAULT_STATE = {
+      tab: "beranda",
+      level: "Starter",
+      theme: "light",
+      font: "md",
+      temaFilter: "all",
       cardIndex: 0,
       showBack: false,
       known: [],
+      doneLessons: [],
       quizScore: 0,
       quizTotal: 0,
       writeIndex: 0,
-      theme: "light",
-      font: "normal"
+      customWords: [],
+      copyrightName: "Gebruiker",
+      licenseType: "cc-by-nc"
     };
+
     let state = loadState();
+    let esVoice = null;
     let currentQuiz = null;
 
     function loadState() {
-      try { return { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
-      catch { return { ...defaultState }; }
+      try { return { ...DEFAULT_STATE, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
+      catch { return { ...DEFAULT_STATE }; }
     }
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-      catch {}
-      applyPrefs();
-      renderStats();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
-    function applyPrefs() {
-      document.documentElement.dataset.theme = state.theme;
-      document.documentElement.dataset.font = state.font;
-      document.getElementById("btn-theme").textContent = state.theme === "dark" ? "Licht" : "Donker";
-      document.getElementById("btn-font").textContent = state.font === "large" ? "Normaal" : "Groot";
+    function allWords() { return [...WORDS, ...(state.customWords || [])]; }
+
+    function showToast(msg, warn = false) {
+      const box = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "toast" + (warn ? " warn" : "");
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
     }
-    function setTab(tab) {
-      state.tab = tab;
-      document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + tab));
-      if (tab === "quiz" && !currentQuiz) buildQuizQuestion();
-      saveState();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    function filteredWords() {
-      const q = document.getElementById("word-search").value.trim().toLowerCase();
-      return WORDS.filter(w =>
-        (state.level === "all" || w.level === state.level) &&
-        (!q || w.es.toLowerCase().includes(q) || w.nl.toLowerCase().includes(q) || w.tema.toLowerCase().includes(q))
-      );
-    }
-    function renderCard() {
-      const list = filteredWords();
-      document.getElementById("word-count").textContent = `${list.length} woorden gevonden (totaal in app: ${WORDS.length})`;
-      if (!list.length) {
-        document.getElementById("card-front").textContent = "Geen resultaat";
-        document.getElementById("card-back").textContent = "Pas je zoekopdracht of niveau aan.";
+
+    function initSpeech() {
+      const label = document.getElementById("voice-label");
+      if (!("speechSynthesis" in window)) {
+        label.textContent = "Niet ondersteund";
         return;
       }
-      const w = list[state.cardIndex % list.length];
-      document.getElementById("card-level").textContent = `${w.level} · ${w.tema}`;
-      document.getElementById("card-front").textContent = w.es;
-      document.getElementById("card-back").textContent = state.showBack ? w.nl : "Tik op de kaart voor de Nederlandse vertaling";
+      const syncVoices = () => {
+        const voices = window.speechSynthesis.getVoices();
+        esVoice = voices.find(v => /es-ES/i.test(v.lang)) || voices.find(v => /^es/i.test(v.lang)) || null;
+        label.textContent = esVoice ? `${esVoice.lang}` : (voices.length ? "Standaardstem" : "Gereed");
+      };
+      syncVoices();
+      window.speechSynthesis.onvoiceschanged = syncVoices;
     }
-    function setAudioStatus(msg) {
-      const el = document.getElementById("audio-status");
-      if (el) el.textContent = msg;
-    }
-    function speak(text, rate = 1) {
+
+    function speakEs(text, rate = 1, statusId = "audio-status") {
+      const statusEl = document.getElementById(statusId);
       if (!("speechSynthesis" in window)) {
-        setAudioStatus("Spraaksynthese wordt door deze browser niet ondersteund.");
+        if (statusEl) statusEl.textContent = "Spraaksynthese niet beschikbaar in deze browser.";
         return;
       }
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      const voices = window.speechSynthesis.getVoices();
-      const esVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("es"));
-      if (esVoice) u.voice = esVoice;
       u.lang = "es-ES";
       u.rate = rate;
-      u.onerror = () => setAudioStatus("Kon uitspraak niet afspelen. Controleer of een Spaanse stem is geïnstalleerd.");
-      setAudioStatus(esVoice ? `Uitspraak: ${esVoice.name} (${rate}×)` : `Uitspraak aangevraagd op es-ES (${rate}×)`);
+      if (esVoice) u.voice = esVoice;
+      u.onerror = () => {
+        if (statusEl) statusEl.textContent = "Kon geen Spaanse stem afspelen; controleer je systeeminstellingen.";
+      };
+      if (statusEl) statusEl.textContent = `Uitspraak: ${esVoice ? esVoice.name : "es-ES"} (${rate}×)`;
       window.speechSynthesis.speak(u);
     }
-    function renderStats() {
-      document.getElementById("stats-summary").textContent =
-        `${state.known.length} woorden geoefend · ${WORDS.length} woorden beschikbaar · Quizscore: ${state.quizScore}/${state.quizTotal}`;
+
+    function applyPrefs() {
+      document.documentElement.dataset.theme = state.theme;
+      document.documentElement.dataset.font = state.font;
+      document.getElementById("btn-theme").textContent = state.theme === "dark" ? "☀️" : "🌙";
+      document.querySelectorAll(".font-group button").forEach(b => b.classList.toggle("active", b.dataset.font === state.font));
+      document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
+      document.querySelectorAll(".level-pills button").forEach(b => b.classList.toggle("active", b.dataset.level === state.level));
+
+      const year = new Date().getFullYear();
+      const name = state.copyrightName || "Gebruiker";
+      const footer = document.getElementById("footer-license-text");
+      if (state.licenseType === "cc-by-nc") footer.textContent = `© ${year} ${name} • Spaans Oefenen • CC BY-NC 4.0`;
+      else if (state.licenseType === "all-rights") footer.textContent = `© ${year} ${name} • Alle rechten voorbehouden.`;
+      else footer.textContent = `Spaans Oefenen • Lokale opslag: spaans_oefenen_v1.`;
     }
-    function renderLessons() {
-      document.getElementById("lessons-list").innerHTML = LESSONS.map(l =>
-        `<div class="card"><h3 style="margin:0 0 6px;">${l.title}</h3><p class="muted" style="margin:0;">${l.body}</p></div>`
-      ).join("");
+
+    function filteredWords() {
+      const q = (document.getElementById("word-search")?.value || "").trim().toLowerCase();
+      return allWords().filter(w =>
+        w.level === state.level &&
+        (state.temaFilter === "all" || w.tema === state.temaFilter) &&
+        (!q || w.es.toLowerCase().includes(q) || w.nl.toLowerCase().includes(q))
+      );
     }
-    function renderDialogues() {
-      const container = document.getElementById("dialogues-list");
-      container.innerHTML = DIALOGUES.map((d, i) => `
-        <div class="card">
-          <h3 style="margin:0 0 6px;">${d.title}</h3>
-          <p style="margin:0 0 8px;">${d.es}</p>
-          <div class="action-bar" style="margin-bottom:0;">
-            <button type="button" class="btn-dlg-speak" data-index="${i}">🔊 Luister</button>
-            <button type="button" class="btn-dlg-toggle" data-target="dlg-${i}">Vertaling</button>
+
+    function render() {
+      applyPrefs();
+      const main = document.getElementById("app-content");
+      const totalW = allWords().length;
+      const knownCount = state.known.length;
+
+      if (state.tab === "beranda") {
+        const pct = Math.min(100, Math.round((knownCount / Math.max(1, totalW)) * 100));
+        main.innerHTML = `
+          <div class="hero">
+            <img src="Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg" alt="Zonnig Spaans plein" />
+            <div class="hero-overlay">
+              <span class="pill">Castiliaans Spaans • ${totalW} woorden • Offline PWA</span>
+              <h2>¡Bienvenido! Oefen elke dag een beetje</h2>
+              <p style="margin:0 0 12px;">Reizen, familie en vrienden met es-ES-uitspraak en lokale voortgang.</p>
+              <div class="action-row">
+                <button type="button" class="primary" data-jump="woorden">Start met woorden →</button>
+                <button type="button" data-jump="telefoon">📱 Offline &amp; telefoon</button>
+              </div>
+            </div>
           </div>
-          <p id="dlg-${i}" class="muted hidden" style="margin:8px 0 0;">${d.nl}</p>
-        </div>
-      `).join("");
-
-      container.querySelectorAll(".btn-dlg-speak").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const d = DIALOGUES[Number(btn.dataset.index)];
-          if (d) speak(d.es, 1);
-        });
-      });
-      container.querySelectorAll(".btn-dlg-toggle").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const target = document.getElementById(btn.dataset.target);
-          if (target) target.classList.toggle("hidden");
-        });
-      });
-    }
-    function buildQuizQuestion() {
-      const pool = WORDS.slice(0, CORE_WORDS.length + 120);
-      const target = pool[Math.floor(Math.random() * pool.length)];
-      const opts = new Set([target.nl]);
-      while (opts.size < 4) {
-        const cand = pool[Math.floor(Math.random() * pool.length)].nl;
-        opts.add(cand);
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0;">Jouw voortgang</h3>
+                <button type="button" id="open-reset">↺ Reset</button>
+              </div>
+              <p class="muted">${knownCount} / ${totalW} woorden geoefend • Quiz: ${state.quizScore}/${state.quizTotal}</p>
+              <div class="progress-track"><div class="progress-fill emerald" style="width:${pct}%"></div></div>
+            </div>
+            <div class="card row-flex">
+              <img class="gif-img" src="Gemini_Generated_Gif_9d48316e64cfcebb.gif" alt="Tapas en gitaar" />
+              <div>
+                <strong>Dagelijkse tip</strong>
+                <p class="muted" style="margin:4px 0 0;">Gebruik <em>tú</em> en <em>vosotros</em> in Spanje en test ook 0,7× langzaam.</p>
+              </div>
+            </div>
+          </div>
+          <div class="grid-4">
+            <button type="button" class="card row-flex" data-jump="woorden"><img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431.jpeg" alt="Strand" /><span><strong>Woorden</strong><br><span class="muted">${totalW} kaartjes</span></span></button>
+            <button type="button" class="card row-flex" data-jump="lessen"><img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg" alt="Waaier en gitaar" /><span><strong>Lessen</strong><br><span class="muted">Grammatica</span></span></button>
+            <button type="button" class="card row-flex" data-jump="gesprekken"><img class="badge-img" src="Gemini_Generated_Image_9d48316e64cfcebb.jpeg" alt="Tapas" /><span><strong>Gesprekken</strong><br><span class="muted">6 dialogen</span></span></button>
+            <button type="button" class="card row-flex" data-jump="oefenen"><img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg" alt="Notitieboek" /><span><strong>Oefenen</strong><br><span class="muted">Quiz &amp; schrijven</span></span></button>
+          </div>
+        `;
+      } else if (state.tab === "woorden") {
+        const list = filteredWords();
+        const card = list[state.cardIndex % Math.max(1, list.length)];
+        main.innerHTML = `
+          <div class="card">
+            <img class="banner-img" src="Gemini_Generated_Image_9d48316e64cfcebb.jpeg" alt="Spaanse tapas" />
+            <div class="grid-2">
+              <input id="word-search" type="search" placeholder="Zoek op Spaans of Nederlands..." />
+              <div class="action-row">
+                <button type="button" data-tema="all" class="${state.temaFilter === 'all' ? 'primary' : ''}">Alles</button>
+                <button type="button" data-tema="reizen" class="${state.temaFilter === 'reizen' ? 'primary' : ''}">Reizen</button>
+                <button type="button" data-tema="familie" class="${state.temaFilter === 'familie' ? 'primary' : ''}">Familie</button>
+              </div>
+            </div>
+            <p class="muted" style="margin:8px 0 0;">${list.length} woorden op niveau ${state.level}</p>
+          </div>
+          ${card ? `
+            <div class="card" id="flashcard" style="text-align:center; cursor:pointer;">
+              <span class="pill">${card.level} • ${card.tema}</span>
+              <h2 style="font-size:2rem; margin:10px 0 4px;">${card.es}</h2>
+              <p class="muted" style="margin:0 0 8px;">${state.showBack ? card.nl : "Tik op de kaart voor de vertaling"}</p>
+              <div class="note-box">${card.ex}</div>
+            </div>
+            <div class="action-row">
+              <button type="button" class="primary" id="btn-speak">🔊 Luister</button>
+              <button type="button" id="btn-speak-slow">🐢 0,7×</button>
+              <button type="button" class="emerald" id="btn-known">✓ Geoefend</button>
+              <button type="button" id="btn-next-card">Volgende →</button>
+            </div>
+            <p id="audio-status" class="muted"></p>
+          ` : `<div class="card"><p class="muted">Geen woorden gevonden voor dit filter.</p></div>`}
+        `;
+      } else if (state.tab === "lessen") {
+        const items = LESSONS.filter(l => l.level === state.level);
+        main.innerHTML = items.map(l => {
+          const done = state.doneLessons.includes(l.id);
+          return `<div class="card"><div style="display:flex; justify-content:space-between; gap:8px;"><h3 style="margin:0;">${l.title}</h3><span class="pill">${done ? "✓ Afgerond" : "Open"}</span></div><p class="muted">${l.body}</p><button type="button" class="emerald btn-lesson-done" data-id="${l.id}">Markeer als afgerond</button></div>`;
+        }).join("");
+      } else if (state.tab === "oefenen") {
+        if (!currentQuiz) buildQuiz();
+        const wItem = WRITE_ITEMS[state.writeIndex % WRITE_ITEMS.length];
+        main.innerHTML = `
+          <div class="card">
+            <span class="pill">Quiz • Score ${state.quizScore}/${state.quizTotal}</span>
+            <h3 style="margin:8px 0;">Wat betekent: <em>${currentQuiz.target.es}</em>?</h3>
+            <div class="grid-2" id="quiz-opts">${currentQuiz.opts.map(o => `<button type="button" class="quiz-opt" data-val="${o.replace(/"/g, "&quot;")}">${o}</button>`).join("")}</div>
+            <div id="quiz-fb" class="feedback hidden"></div>
+            <div class="action-row" style="margin-top:10px;"><button type="button" id="btn-quiz-next">Nieuwe vraag →</button></div>
+          </div>
+          <div class="card row-flex">
+            <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg" alt="Notitieboek" />
+            <div style="flex:1;">
+              <h3 style="margin:0 0 4px;">Schrijven</h3>
+              <p class="muted" style="margin:0 0 8px;">Vertaal: ${wItem.nl}</p>
+              <div class="action-row" style="margin-bottom:8px;">${["á","é","í","ó","ú","ñ","¿","¡"].map(ch => `<button type="button" class="accent-btn" data-ch="${ch}">${ch}</button>`).join("")}</div>
+              <textarea id="write-in" rows="2" placeholder="Typ je Spaanse zin..."></textarea>
+              <div class="action-row" style="margin-top:8px;">
+                <button type="button" class="primary" id="btn-write-check">Controleer</button>
+                <button type="button" id="btn-write-next">Volgende zin</button>
+              </div>
+              <div id="write-fb" class="feedback hidden"></div>
+            </div>
+          </div>
+        `;
+      } else if (state.tab === "gesprekken") {
+        main.innerHTML = DIALOGUES.map((d, i) => `
+          <div class="card">
+            <h3 style="margin:0 0 6px;">${d.title}</h3>
+            <p style="margin:0 0 8px;">${d.es}</p>
+            <div class="action-row">
+              <button type="button" class="primary btn-dlg-speak" data-idx="${i}">🔊 Luister</button>
+              <button type="button" class="btn-dlg-toggle" data-idx="${i}">Vertaling</button>
+            </div>
+            <p id="dlg-nl-${i}" class="muted hidden" style="margin:8px 0 0;">${d.nl}</p>
+          </div>
+        `).join("");
+      } else if (state.tab === "telefoon") {
+        const manifest = JSON.stringify({ name: "Spaans Oefenen", short_name: "Spaans", start_url: "./index.html", display: "standalone", background_color: "#FDF8F2", theme_color: "#B84A39" }, null, 2);
+        const sw = `const CACHE='spaans-oefenen-v1';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.json']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+        main.innerHTML = `
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin:0 0 6px;">manifest.json</h3>
+              <pre id="manifest-pre">${manifest}</pre>
+              <div class="action-row" style="margin-top:8px;"><button type="button" class="primary" id="copy-manifest">📋 Kopieer manifest.json</button></div>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 6px;">service-worker.js</h3>
+              <pre id="sw-pre">${sw}</pre>
+              <div class="action-row" style="margin-top:8px;"><button type="button" class="emerald" id="copy-sw">📋 Kopieer service-worker.js</button></div>
+            </div>
+          </div>
+          <div class="card grid-2">
+            <div><label class="muted" for="cfg-name">Naam in voettekst</label><input id="cfg-name" type="text" value="${state.copyrightName}" /></div>
+            <div><label class="muted" for="cfg-lic">Licentie</label><select id="cfg-lic"><option value="cc-by-nc" ${state.licenseType==="cc-by-nc"?"selected":""}>CC BY-NC 4.0</option><option value="all-rights" ${state.licenseType==="all-rights"?"selected":""}>Alle rechten voorbehouden</option><option value="none" ${state.licenseType==="none"?"selected":""}>Geen</option></select></div>
+          </div>
+        `;
       }
-      const shuffled = Array.from(opts).sort(() => Math.random() - 0.5);
-      currentQuiz = { target, options: shuffled, answered: false };
-
-      document.getElementById("quiz-meta").textContent = `Vraag ${state.quizTotal + 1} · Score: ${state.quizScore}/${state.quizTotal}`;
-      document.getElementById("quiz-word").textContent = target.es;
-      document.getElementById("quiz-feedback").textContent = "";
-
-      const box = document.getElementById("quiz-options");
-      box.innerHTML = shuffled.map(opt => `<button type="button" class="quiz-opt">${opt}</button>`).join("");
-      box.querySelectorAll(".quiz-opt").forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (currentQuiz.answered) return;
-          currentQuiz.answered = true;
-          state.quizTotal += 1;
-          const isOk = btn.textContent === currentQuiz.target.nl;
-          if (isOk) {
-            state.quizScore += 1;
-            btn.classList.add("correct");
-            document.getElementById("quiz-feedback").textContent = "Goed gedaan!";
-          } else {
-            btn.classList.add("wrong");
-            document.getElementById("quiz-feedback").textContent = `Helaas — juiste antwoord: ${currentQuiz.target.nl}`;
-          }
-          saveState();
-        });
-      });
-    }
-    function renderWrite() {
-      const item = WRITE_ITEMS[state.writeIndex % WRITE_ITEMS.length];
-      document.getElementById("write-prompt").textContent = "Vertaal: " + item.nl;
-      document.getElementById("write-feedback").textContent = "";
+      bindDynamic();
     }
 
-    document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
-    document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => setTab(b.dataset.jump)));
-    document.getElementById("btn-resume").addEventListener("click", () => setTab("woorden"));
-    document.getElementById("btn-theme").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); });
-    document.getElementById("btn-font").addEventListener("click", () => { state.font = state.font === "large" ? "normal" : "large"; saveState(); });
+    function buildQuiz() {
+      const pool = allWords().slice(0, 80);
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const set = new Set([target.nl]);
+      while (set.size < 4) set.add(pool[Math.floor(Math.random() * pool.length)].nl);
+      currentQuiz = { target, opts: Array.from(set).sort(() => Math.random() - 0.5), done: false };
+    }
 
-    const dlg = document.getElementById("settings-dialog");
-    document.getElementById("btn-settings").addEventListener("click", () => {
-      if (typeof dlg.showModal === "function") dlg.showModal();
-    });
-    document.getElementById("btn-close-dialog").addEventListener("click", () => dlg.close());
-    document.getElementById("btn-reset-progress").addEventListener("click", () => {
-      state.known = [];
-      state.quizScore = 0;
-      state.quizTotal = 0;
-      currentQuiz = null;
-      saveState();
-      dlg.close();
-    });
+    function copyText(txt, label) {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(`${label} gekopieerd!`)).catch(() => fallbackCopy(txt, label));
+      } else {
+        fallbackCopy(txt, label);
+      }
+    }
+    function fallbackCopy(txt, label) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(`${label} gekopieerd!`); } catch { showToast("Kopiëren mislukt.", true); }
+      ta.remove();
+    }
 
-    document.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => {
-      state.level = b.dataset.level;
-      state.cardIndex = 0;
-      state.showBack = false;
-      document.querySelectorAll("[data-level]").forEach(x => x.classList.toggle("active", x === b));
-      saveState();
-      renderCard();
-    }));
-    document.getElementById("word-search").addEventListener("input", () => { state.cardIndex = 0; renderCard(); });
-    document.getElementById("flashcard").addEventListener("click", () => { state.showBack = !state.showBack; renderCard(); });
-    document.getElementById("btn-next-card").addEventListener("click", () => { state.cardIndex += 1; state.showBack = false; saveState(); renderCard(); });
-    document.getElementById("btn-known").addEventListener("click", () => {
-      const list = filteredWords();
-      if (!list.length) return;
-      const key = list[state.cardIndex % list.length].es;
-      if (!state.known.includes(key)) state.known.push(key);
-      saveState();
-    });
-    document.getElementById("btn-speak").addEventListener("click", () => {
-      const list = filteredWords();
-      if (list.length) speak(list[state.cardIndex % list.length].es, 1);
-    });
-    document.getElementById("btn-speak-slow").addEventListener("click", () => {
-      const list = filteredWords();
-      if (list.length) speak(list[state.cardIndex % list.length].es, 0.7);
-    });
-    document.getElementById("btn-quiz-speak").addEventListener("click", () => {
-      if (currentQuiz) speak(currentQuiz.target.es, 1);
-    });
-    document.getElementById("btn-quiz-next").addEventListener("click", buildQuizQuestion);
+    function bindDynamic() {
+      document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.jump; saveState(); render(); }));
+      document.getElementById("open-reset")?.addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
 
-    const chars = ["á", "é", "í", "ó", "ú", "ñ", "¿", "¡"];
-    const charBar = document.getElementById("char-bar");
-    chars.forEach(ch => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = ch;
-      btn.addEventListener("click", () => {
-        const ta = document.getElementById("write-input");
-        ta.value += ch;
-        ta.focus();
+      document.getElementById("word-search")?.addEventListener("input", () => { state.cardIndex = 0; render(); });
+      document.querySelectorAll("[data-tema]").forEach(b => b.addEventListener("click", () => { state.temaFilter = b.dataset.tema; state.cardIndex = 0; saveState(); render(); }));
+      document.getElementById("flashcard")?.addEventListener("click", () => { state.showBack = !state.showBack; render(); });
+
+      const list = filteredWords();
+      const card = list[state.cardIndex % Math.max(1, list.length)];
+      document.getElementById("btn-speak")?.addEventListener("click", () => card && speakEs(card.es, 1));
+      document.getElementById("btn-speak-slow")?.addEventListener("click", () => card && speakEs(card.es, 0.7));
+      document.getElementById("btn-known")?.addEventListener("click", () => {
+        if (!card) return;
+        if (!state.known.includes(card.id)) state.known.push(card.id);
+        state.cardIndex += 1; state.showBack = false; saveState(); showToast("Gemarkeerd als geoefend!"); render();
       });
-      charBar.appendChild(btn);
-    });
-    document.getElementById("btn-check-write").addEventListener("click", () => {
-      const item = WRITE_ITEMS[state.writeIndex % WRITE_ITEMS.length];
-      document.getElementById("write-feedback").textContent = "Modelantwoord: " + item.model;
-    });
-    document.getElementById("btn-next-write").addEventListener("click", () => {
-      state.writeIndex += 1;
-      document.getElementById("write-input").value = "";
+      document.getElementById("btn-next-card")?.addEventListener("click", () => { state.cardIndex += 1; state.showBack = false; saveState(); render(); });
+
+      document.querySelectorAll(".btn-lesson-done").forEach(b => b.addEventListener("click", () => {
+        if (!state.doneLessons.includes(b.dataset.id)) state.doneLessons.push(b.dataset.id);
+        saveState(); showToast("Les afgerond!"); render();
+      }));
+
+      document.querySelectorAll(".quiz-opt").forEach(b => b.addEventListener("click", () => {
+        if (!currentQuiz || currentQuiz.done) return;
+        currentQuiz.done = true; state.quizTotal += 1;
+        const fb = document.getElementById("quiz-fb");
+        fb.classList.remove("hidden", "ok", "err");
+        if (b.dataset.val === currentQuiz.target.nl) {
+          state.quizScore += 1; fb.classList.add("ok"); fb.textContent = "✓ Goed gedaan!";
+        } else {
+          fb.classList.add("err"); fb.textContent = `Juiste antwoord: ${currentQuiz.target.nl}`;
+        }
+        saveState();
+      }));
+      document.getElementById("btn-quiz-next")?.addEventListener("click", () => { buildQuiz(); render(); });
+
+      document.querySelectorAll(".accent-btn").forEach(b => b.addEventListener("click", () => {
+        const ta = document.getElementById("write-in");
+        if (ta) { ta.value += b.dataset.ch; ta.focus(); }
+      }));
+      document.getElementById("btn-write-check")?.addEventListener("click", () => {
+        const item = WRITE_ITEMS[state.writeIndex % WRITE_ITEMS.length];
+        const fb = document.getElementById("write-fb");
+        fb.className = "feedback ok"; fb.textContent = `Modelantwoord: ${item.model}`;
+      });
+      document.getElementById("btn-write-next")?.addEventListener("click", () => { state.writeIndex += 1; saveState(); render(); });
+
+      document.querySelectorAll(".btn-dlg-speak").forEach(b => b.addEventListener("click", () => speakEs(DIALOGUES[Number(b.dataset.idx)].es, 1)));
+      document.querySelectorAll(".btn-dlg-toggle").forEach(b => b.addEventListener("click", () => document.getElementById(`dlg-nl-${b.dataset.idx}`)?.classList.toggle("hidden")));
+
+      document.getElementById("copy-manifest")?.addEventListener("click", () => copyText(document.getElementById("manifest-pre").textContent, "manifest.json"));
+      document.getElementById("copy-sw")?.addEventListener("click", () => copyText(document.getElementById("sw-pre").textContent, "service-worker.js"));
+      document.getElementById("cfg-name")?.addEventListener("input", e => { state.copyrightName = e.target.value; saveState(); applyPrefs(); });
+      document.getElementById("cfg-lic")?.addEventListener("change", e => { state.licenseType = e.target.value; saveState(); applyPrefs(); });
+    }
+
+    document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.tab; saveState(); render(); }));
+    document.querySelectorAll(".level-pills button").forEach(b => b.addEventListener("click", () => { state.level = b.dataset.level; state.cardIndex = 0; state.showBack = false; saveState(); render(); }));
+    document.querySelectorAll(".font-group button").forEach(b => b.addEventListener("click", () => { state.font = b.dataset.font; saveState(); applyPrefs(); }));
+    document.getElementById("btn-theme").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyPrefs(); });
+    document.getElementById("btn-add-word").addEventListener("click", () => document.getElementById("add-word-modal").classList.add("open"));
+    document.getElementById("close-add-word-modal").addEventListener("click", () => document.getElementById("add-word-modal").classList.remove("open"));
+    document.getElementById("close-reset-modal").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("open"));
+
+    document.getElementById("add-word-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const es = document.getElementById("new-es").value.trim();
+      const nl = document.getElementById("new-nl").value.trim();
+      if (!es || !nl) return;
+      state.customWords.push({
+        id: "c_" + Date.now(),
+        es, nl,
+        level: document.getElementById("new-level").value,
+        tema: document.getElementById("new-theme").value,
+        ex: document.getElementById("new-ex").value.trim() || es
+      });
       saveState();
-      renderWrite();
+      e.target.reset();
+      document.getElementById("add-word-modal").classList.remove("open");
+      showToast(`'${es}' toegevoegd!`);
+      render();
     });
 
-    applyPrefs();
-    renderStats();
-    renderCard();
-    renderLessons();
-    renderDialogues();
-    renderWrite();
-    setTab(state.tab);
+    document.getElementById("reset-progress-only").addEventListener("click", () => {
+      state.known = []; state.doneLessons = []; state.quizScore = 0; state.quizTotal = 0; currentQuiz = null;
+      saveState(); document.getElementById("reset-modal").classList.remove("open"); showToast("Voortgang gewist."); render();
+    });
+    document.getElementById("reset-all").addEventListener("click", () => {
+      state = { ...DEFAULT_STATE }; saveState(); document.getElementById("reset-modal").classList.remove("open"); showToast("Alles gereset.", true); render();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSpeech();
+      render();
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+      }
+    });
   </script>
 </body>
 </html>
