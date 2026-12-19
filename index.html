@@ -148,6 +148,17 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
     .row-flex { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .lesson-head { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 10px; text-align: left; background: none; border: 0; padding: 0; min-height: 0; color: inherit; font: inherit; cursor: pointer; }
+    .lesson-points { margin: 12px 0; padding-left: 1.2em; display: grid; gap: 6px; }
+    .table-wrap { overflow-x: auto; }
+    .lesson-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    .lesson-table th, .lesson-table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    .lesson-table th { background: var(--surface-2); }
+    .example-row, .dlg-line { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
+    .example-row > button, .dlg-line > button { flex: 0 0 auto; padding: 4px 8px; min-height: 32px; }
+    .lesson-q { border-top: 1px dashed var(--border); padding: 10px 0 4px; }
+    .lq-opt.wrong { background: #f6d5cf; border-color: #c0392b; color: #7a1f14; }
+    .lq-opt:disabled { opacity: 1; cursor: default; }
     .offline-guide h4 { margin: 14px 0 6px; font-size: 0.95rem; }
     .offline-guide ol { margin: 0 0 8px; padding-left: 1.3em; display: grid; gap: 6px; }
     .offline-guide code { overflow-wrap: anywhere; background: var(--surface-2); padding: 0 4px; border-radius: 6px; font-size: 0.9em; }
@@ -196,6 +207,8 @@
     @media (max-width: 640px) {
       .font-group { display: none; }
       .controls { gap: 4px; }
+      .lesson-table { font-size: 0.82rem; }
+      .lesson-table th, .lesson-table td { padding: 5px 4px; }
       .controls > button { padding: 6px 10px; min-height: 38px; }
       #btn-add-word .add-label { display: none; }
       .brand img { width: 36px; height: 36px; }
@@ -384,18 +397,344 @@
     }
 
     const LESSONS = [
-      { id: "l1", level: "Starter", title: "1. Tú, vosotros en usted", body: "In Spanje gebruik je tú voor één bekende, vosotros voor een groep bekenden en usted voor formele situaties." },
-      { id: "l2", level: "Gevorderd", title: "2. Ser vs. estar op reis", body: "Ser voor kenmerken en herkomst; estar voor locatie en tijdelijke toestanden (zoals estar cansado)." },
-      { id: "l3", level: "Avanzado", title: "3. Subjuntivo bij wensen & twijfel", body: "Na 'ojalá' of 'espero que' gebruik je de subjuntivo: 'Espero que tengáis buen viaje.'" }
+      { id: "l1", level: "Starter", title: "1. Tú, vosotros en usted",
+        points: ["Tú gebruik je voor één persoon die je kent: familie, vrienden, kinderen, leeftijdsgenoten.", "Vosotros is het meervoud van tú. Je hoort het overal in Spanje; in Latijns-Amerika zegt men ustedes.", "Usted (één persoon) en ustedes (meer personen) zijn beleefd: voor oudere onbekenden, in een officiële situatie.", "Usted en ustedes krijgen de werkwoordsvorm van hij/zij: usted habla, ustedes hablan."],
+        table: { head: ["", "informeel", "beleefd"], rows: [["één persoon", "tú hablas", "usted habla"], ["meer personen", "vosotros habláis", "ustedes hablan"]] },
+        examples: [["¿Tú de dónde eres?", "Waar kom jij vandaan?"], ["¿Vosotros queréis café?", "Willen jullie koffie?"], ["¿Usted es el señor García?", "Bent u meneer García?"]],
+        quiz: [
+          ["Je praat met je schoonmoeder die je goed kent. Je gebruikt meestal…", ["tú", "ustedes", "vosotros"], 0],
+          ["Welke vorm hoort bij vosotros? '¿… cansados?'", ["Estáis", "Están", "Estás"], 0],
+          ["'¿Usted … inglés?' (spreken)", ["habla", "hablas", "habláis"], 0],
+          ["Je spreekt twee vrienden aan in Madrid:", ["vosotros", "usted", "tú"], 0],
+          ["Een oudere onbekende vragen waar het station is:", ["Perdone, ¿sabe usted dónde está la estación?", "Oye, ¿sabes dónde está la estación?", "Oíd, ¿sabéis dónde está la estación?"], 0]
+        ] },
+      { id: "s2", level: "Starter", title: "2. Lidwoorden en mannelijk/vrouwelijk",
+        points: ["Elk zelfstandig naamwoord is mannelijk of vrouwelijk.", "Woorden op -o zijn meestal mannelijk (el libro), woorden op -a meestal vrouwelijk (la casa).", "Er zijn uitzonderingen: el día, el mapa, la mano, la foto.", "Lidwoord en woord staan allebei in het enkelvoud of meervoud: el chico → los chicos."],
+        table: { head: ["", "mannelijk", "vrouwelijk"], rows: [["de (enkelvoud)", "el tren", "la playa"], ["de (meervoud)", "los trenes", "las playas"], ["een", "un billete", "una maleta"], ["een paar / wat", "unos amigos", "unas amigas"]] },
+        examples: [["El tren sale a las diez.", "De trein vertrekt om tien uur."], ["Quiero una habitación doble.", "Ik wil een tweepersoonskamer."], ["Las playas de Cádiz son preciosas.", "De stranden van Cádiz zijn prachtig."]],
+        quiz: [
+          ["… maleta es azul.", ["La", "El", "Los"], 0],
+          ["… día de hoy es especial.", ["El", "La", "Las"], 0],
+          ["Quiero … café, por favor.", ["un", "una", "unas"], 0],
+          ["… manos (de handen)", ["Las", "Los", "La"], 0],
+          ["Meervoud van 'el hotel':", ["los hoteles", "las hoteles", "los hotels"], 0]
+        ] },
+      { id: "s3", level: "Starter", title: "3. Meervoud en bijvoeglijke naamwoorden",
+        points: ["Eindigt een woord op een klinker, dan komt er -s bij: casa → casas.", "Eindigt het op een medeklinker, dan komt er -es bij: ciudad → ciudades.", "Het bijvoeglijk naamwoord staat meestal achter het woord: una casa blanca.", "Het past zich aan in geslacht en aantal: un coche rojo, unas flores rojas."],
+        table: { head: ["", "enkelvoud", "meervoud"], rows: [["mannelijk", "el chico alto", "los chicos altos"], ["vrouwelijk", "la chica alta", "las chicas altas"], ["bijv. nw. op -e (m/v gelijk)", "la casa grande", "las casas grandes"]] },
+        examples: [["Tengo dos hermanos pequeños.", "Ik heb twee kleine broertjes."], ["Las casas del pueblo son blancas.", "De huizen in het dorp zijn wit."], ["Es una ciudad muy bonita.", "Het is een heel mooie stad."]],
+        quiz: [
+          ["Meervoud van 'la ciudad':", ["las ciudades", "las ciudads", "los ciudades"], 0],
+          ["Una camiseta …", ["blanca", "blanco", "blancas"], 0],
+          ["Los zapatos son …", ["nuevos", "nuevas", "nuevo"], 0],
+          ["Waar staat het bijvoeglijk naamwoord meestal?", ["achter het zelfstandig naamwoord", "voor het lidwoord", "aan het eind van de zin"], 0],
+          ["Unas playas …", ["tranquilas", "tranquilos", "tranquila"], 0]
+        ] },
+      { id: "s4", level: "Starter", title: "4. Regelmatige werkwoorden in de tegenwoordige tijd",
+        points: ["Spaanse werkwoorden eindigen op -ar, -er of -ir.", "Haal de uitgang weg en zet er de juiste uitgang achter.", "Het persoonlijk voornaamwoord laat je meestal weg: hablo = ik spreek.", "-er en -ir verschillen alleen bij nosotros en vosotros."],
+        table: { head: ["", "hablar", "comer", "vivir"], rows: [["yo", "hablo", "como", "vivo"], ["tú", "hablas", "comes", "vives"], ["él / ella / usted", "habla", "come", "vive"], ["nosotros", "hablamos", "comemos", "vivimos"], ["vosotros", "habláis", "coméis", "vivís"], ["ellos / ustedes", "hablan", "comen", "viven"]] },
+        examples: [["Vivimos en Ámsterdam.", "Wij wonen in Amsterdam."], ["¿Coméis con nosotros?", "Eten jullie met ons mee?"], ["Mi hermana trabaja en un hotel.", "Mijn zus werkt in een hotel."]],
+        quiz: [
+          ["Yo … español. (hablar)", ["hablo", "habla", "hablas"], 0],
+          ["Nosotros … en Madrid. (vivir)", ["vivimos", "vivemos", "viven"], 0],
+          ["¿Vosotros … carne? (comer)", ["coméis", "comís", "comen"], 0],
+          ["Ellos … en una oficina. (trabajar)", ["trabajan", "trabajen", "trabajamos"], 0],
+          ["Wat betekent 'escribes'?", ["jij schrijft", "ik schrijf", "zij schrijven"], 0]
+        ] },
+      { id: "s5", level: "Starter", title: "5. Vier belangrijke onregelmatige werkwoorden",
+        points: ["Ser, estar, tener en ir gebruik je de hele dag; leer ze uit je hoofd.", "Ser = zijn (wie of wat iets is), estar = zijn (waar iets is, hoe het gaat).", "Tener = hebben, ook bij leeftijd: tengo treinta años.", "Ir a + plaats = naar … gaan: voy a la playa."],
+        table: { head: ["", "ser", "estar", "tener", "ir"], rows: [["yo", "soy", "estoy", "tengo", "voy"], ["tú", "eres", "estás", "tienes", "vas"], ["él / usted", "es", "está", "tiene", "va"], ["nosotros", "somos", "estamos", "tenemos", "vamos"], ["vosotros", "sois", "estáis", "tenéis", "vais"], ["ellos / ustedes", "son", "están", "tienen", "van"]] },
+        examples: [["Soy de Holanda y estoy en Sevilla.", "Ik kom uit Nederland en ik ben in Sevilla."], ["¿Cuántos años tienes?", "Hoe oud ben je?"], ["Vamos al mercado.", "We gaan naar de markt."]],
+        quiz: [
+          ["Yo … holandesa.", ["soy", "estoy", "tengo"], 0],
+          ["El hotel … en el centro.", ["está", "es", "va"], 0],
+          ["Mi hijo … cinco años.", ["tiene", "es", "está"], 0],
+          ["¿Adónde … vosotros?", ["vais", "vamos", "van"], 0],
+          ["Nosotros … cansados.", ["estamos", "somos", "tenemos"], 0]
+        ] },
+      { id: "s6", level: "Starter", title: "6. Vragen stellen",
+        points: ["Een Spaanse vraag begint met ¿ en eindigt met ?.", "Vraagwoorden hebben in een vraag altijd een accent: qué, dónde, cuándo. Zonder vraag schrijf je ze zonder: la casa donde vivo, creo que sí.", "Een ja/nee-vraag maak je vaak alleen met je stem: ¿Tienes hambre?", "Een voorzetsel staat vóór het vraagwoord: ¿De dónde eres?"],
+        table: { head: ["vraagwoord", "betekenis", "voorbeeld"], rows: [["¿qué?", "wat?", "¿Qué quieres?"], ["¿dónde?", "waar?", "¿Dónde está el baño?"], ["¿cuándo?", "wanneer?", "¿Cuándo llegas?"], ["¿cuánto?", "hoeveel?", "¿Cuánto cuesta?"], ["¿cómo?", "hoe?", "¿Cómo estás?"], ["¿quién?", "wie?", "¿Quién es?"], ["¿por qué?", "waarom?", "¿Por qué no vienes?"]] },
+        examples: [["¿A qué hora sale el tren?", "Hoe laat vertrekt de trein?"], ["¿Con quién vives?", "Met wie woon je?"], ["¿Por qué no vamos a la playa?", "Waarom gaan we niet naar het strand?"]],
+        quiz: [
+          ["'Waar is het station?'", ["¿Dónde está la estación?", "¿Cuándo está la estación?", "¿Qué está la estación?"], 0],
+          ["'Hoeveel kost het?'", ["¿Cuánto cuesta?", "¿Cómo cuesta?", "¿Qué cuesta?"], 0],
+          ["¿… te llamas?", ["Cómo", "Dónde", "Cuánto"], 0],
+          ["'Waar kom je vandaan?'", ["¿De dónde eres?", "¿Dónde eres de?", "¿Adónde eres?"], 0],
+          ["Welk teken staat aan het begin van een vraag?", ["¿", "¡", "?"], 0]
+        ] },
+      { id: "s7", level: "Starter", title: "7. Gustar: iets leuk of lekker vinden",
+        points: ["Gustar werkt omgekeerd: het ding 'bevalt' de persoon.", "Me gusta + één ding of een werkwoord; me gustan + meer dingen.", "Voor de persoon zet je me, te, le, nos, os, les.", "Encantar (dol zijn op) werkt precies hetzelfde: me encanta."],
+        table: { head: ["persoon", "één ding / werkwoord", "meer dingen"], rows: [["(a mí)", "me gusta", "me gustan"], ["(a ti)", "te gusta", "te gustan"], ["(a él / ella / usted)", "le gusta", "le gustan"], ["(a nosotros)", "nos gusta", "nos gustan"], ["(a vosotros)", "os gusta", "os gustan"], ["(a ellos / ustedes)", "les gusta", "les gustan"]] },
+        examples: [["Me gusta mucho Madrid.", "Ik vind Madrid heel leuk."], ["¿Te gustan las aceitunas?", "Lust jij olijven?"], ["A mis padres les encanta viajar.", "Mijn ouders reizen heel graag."]],
+        quiz: [
+          ["Me … las croquetas.", ["gustan", "gusta", "gusto"], 0],
+          ["¿Te … bailar?", ["gusta", "gustan", "gustas"], 0],
+          ["'Wij vinden het strand leuk.'", ["Nos gusta la playa.", "Nosotros gustamos la playa.", "Nos gustan la playa."], 0],
+          ["A mi abuela … encanta el flamenco.", ["le", "la", "les"], 0],
+          ["'Vinden jullie Spanje leuk?'", ["¿Os gusta España?", "¿Les gustáis España?", "¿Os gustan España?"], 0]
+        ] },
+      { id: "s8", level: "Starter", title: "8. Hay en hoe laat het is",
+        points: ["Hay = er is / er zijn; het blijft altijd hetzelfde.", "¿Hay…? gebruik je om te vragen of iets er is: ¿Hay un cajero cerca?", "Bij de tijd: es la una, maar son las dos, son las tres…", "Y = over, menos = voor, y cuarto = kwart over, y media = half (let op: las seis y media = half zéven, dus 6.30)."],
+        table: { head: ["Spaans", "Nederlands"], rows: [["Es la una.", "Het is één uur."], ["Son las cuatro y cuarto.", "Het is kwart over vier."], ["Son las seis y media.", "Het is half zeven."], ["Son las nueve menos cuarto.", "Het is kwart voor negen."], ["a las diez", "om tien uur"]] },
+        examples: [["¿Hay una farmacia por aquí?", "Is er hier een apotheek?"], ["Hay mucha gente en la plaza.", "Er zijn veel mensen op het plein."], ["Quedamos a las ocho y media.", "We spreken om half negen af."]],
+        quiz: [
+          ["'Is er wifi?'", ["¿Hay wifi?", "¿Está wifi?", "¿Es wifi?"], 0],
+          ["'Het is drie uur.'", ["Son las tres.", "Es las tres.", "Hay las tres."], 0],
+          ["'Het is half acht.'", ["Son las siete y media.", "Son las ocho y media.", "Son las ocho menos media."], 0],
+          ["'Om één uur'", ["a la una", "a las una", "en la una"], 0],
+          ["… dos hoteles en el pueblo.", ["Hay", "Están", "Son"], 0]
+        ] },
+      { id: "l2", level: "Gevorderd", title: "1. Ser of estar?",
+        points: ["Ser: wie of wat iets is, herkomst, beroep, eigenschap, tijd en datum.", "Estar: plaats, tijdelijke toestand, gevoel, resultaat van een verandering.", "Sommige woorden veranderen van betekenis: ser listo (slim) – estar listo (klaar).", "Een feest of gebeurtenis die plaatsvindt: 'la fiesta es en mi casa'."],
+        table: { head: ["ser", "estar"], rows: [["Es médica.", "Está cansada."], ["Somos de Utrecht.", "Estamos en Toledo."], ["La sopa es de tomate.", "La sopa está fría."], ["Es aburrido. (saai)", "Está aburrido. (verveelt zich)"], ["Son las cinco.", "Está cerrado."]] },
+        examples: [["Mi suegro es muy simpático, pero hoy está de mal humor.", "Mijn schoonvader is heel aardig, maar vandaag is hij slecht gehumeurd."], ["La boda es en Sevilla.", "De bruiloft is in Sevilla."], ["¿Estás lista? Nos vamos.", "Ben je klaar? We gaan."]],
+        quiz: [
+          ["Madrid … la capital de España.", ["es", "está", "hay"], 0],
+          ["El museo … cerrado los lunes.", ["está", "es", "son"], 0],
+          ["La fiesta … en casa de Ana.", ["es", "está", "están"], 0],
+          ["'Zij verveelt zich.'", ["Está aburrida.", "Es aburrida.", "Hay aburrida."], 0],
+          ["Mi hermano … ingeniero.", ["es", "está", "tiene"], 0]
+        ] },
+      { id: "g2", level: "Gevorderd", title: "2. Pretérito perfecto: he comido",
+        points: ["Je maakt hem met haber + voltooid deelwoord: he visitado.", "-ar wordt -ado, -er en -ir worden -ido: hablado, comido, vivido.", "In Spanje gebruik je hem voor wat vandaag, deze week of ooit gebeurd is.", "Veelgebruikte onregelmatige vormen: hecho, visto, dicho, escrito, vuelto, puesto, abierto."],
+        table: { head: ["", "haber", "+ deelwoord"], rows: [["yo", "he", "comido"], ["tú", "has", "visto"], ["él / usted", "ha", "llegado"], ["nosotros", "hemos", "hecho"], ["vosotros", "habéis", "dicho"], ["ellos / ustedes", "han", "vuelto"]] },
+        examples: [["Hoy hemos visitado la Alhambra.", "Vandaag hebben we het Alhambra bezocht."], ["¿Habéis estado alguna vez en Galicia?", "Zijn jullie weleens in Galicië geweest?"], ["Esta mañana no he desayunado.", "Vanochtend heb ik niet ontbeten."]],
+        quiz: [
+          ["Hoy … mucho. (nosotros, andar)", ["hemos andado", "habemos andado", "hemos andido"], 0],
+          ["¿… visto la catedral? (vosotros)", ["Habéis", "Has", "Han"], 0],
+          ["Voltooid deelwoord van 'hacer':", ["hecho", "hacido", "hizo"], 0],
+          ["Esta semana … dos veces al médico. (yo, ir)", ["he ido", "he iba", "iba"], 0],
+          ["Voltooid deelwoord van 'volver':", ["vuelto", "volvido", "vuelvo"], 0]
+        ] },
+      { id: "g3", level: "Gevorderd", title: "3. Pretérito indefinido: ayer fui",
+        points: ["Voor een afgesloten gebeurtenis in het verleden: ayer, el año pasado, en 2019.", "-ar: -é, -aste, -ó, -amos, -asteis, -aron.", "-er/-ir: -í, -iste, -ió, -imos, -isteis, -ieron.", "Ser en ir hebben in deze tijd dezelfde vormen: fui, fuiste, fue…"],
+        table: { head: ["", "viajar", "comer", "ir / ser"], rows: [["yo", "viajé", "comí", "fui"], ["tú", "viajaste", "comiste", "fuiste"], ["él / usted", "viajó", "comió", "fue"], ["nosotros", "viajamos", "comimos", "fuimos"], ["vosotros", "viajasteis", "comisteis", "fuisteis"], ["ellos / ustedes", "viajaron", "comieron", "fueron"]] },
+        examples: [["El verano pasado fuimos a Asturias.", "Vorige zomer gingen we naar Asturië."], ["Ayer comí en casa de mi suegra.", "Gisteren at ik bij mijn schoonmoeder."], ["¿Qué hicisteis el sábado?", "Wat deden jullie zaterdag?"]],
+        quiz: [
+          ["Ayer … al cine. (yo, ir)", ["fui", "iba", "he ido"], 0],
+          ["El año pasado mis padres … a Mallorca. (viajar)", ["viajaron", "viajaban", "viajamos"], 0],
+          ["¿Qué … tú anoche? (comer)", ["comiste", "comistes", "comió"], 0],
+          ["En 2015 nosotros … en Bilbao. (vivir)", ["vivimos", "vivemos", "vivieron"], 0],
+          ["La fiesta de ayer … muy divertida. (ser)", ["fue", "fui", "seré"], 0]
+        ] },
+      { id: "g4", level: "Gevorderd", title: "4. De toekomst met ir a",
+        points: ["Ir a + hele werkwoord = gaan + werkwoord.", "Het is de gewoonste manier om over plannen te praten.", "Vamos a + werkwoord kan ook 'laten we…' betekenen: ¡Vamos a comer!", "Tijdwoorden: mañana, esta noche, la semana que viene, el año que viene."],
+        table: { head: ["", "ir a + infinitief"], rows: [["yo", "voy a viajar"], ["tú", "vas a llamar"], ["él / usted", "va a llover"], ["nosotros", "vamos a cenar"], ["vosotros", "vais a venir"], ["ellos / ustedes", "van a casarse"]] },
+        examples: [["Esta noche vamos a salir de tapas.", "Vanavond gaan we tapas eten."], ["Mañana va a hacer mucho calor.", "Morgen wordt het erg warm."], ["¿Qué vais a hacer en Navidad?", "Wat gaan jullie met Kerst doen?"]],
+        quiz: [
+          ["Mañana … a la playa. (nosotros)", ["vamos a ir", "vamos ir", "iremos a ir"], 0],
+          ["¿Qué … a comer tú?", ["vas", "va", "vais"], 0],
+          ["'Het gaat regenen.'", ["Va a llover.", "Va llover.", "Está a llover."], 0],
+          ["Mis primos … a venir en agosto.", ["van", "vamos", "vais"], 0],
+          ["'¡Vamos a bailar!' betekent hier:", ["Laten we dansen!", "We hebben gedanst!", "Jullie gaan dansen!"], 0]
+        ] },
+      { id: "g5", level: "Gevorderd", title: "5. Wederkerende werkwoorden",
+        points: ["Werkwoorden met -se (levantarse) krijgen een extra woordje: me, te, se, nos, os, se.", "Dat woordje staat vóór het vervoegde werkwoord: me levanto.", "Bij het hele werkwoord (infinitief) mag het eraan vast: voy a ducharme.", "Veel dagelijkse handelingen zijn wederkerend: ducharse, vestirse, acostarse."],
+        table: { head: ["", "levantarse"], rows: [["yo", "me levanto"], ["tú", "te levantas"], ["él / usted", "se levanta"], ["nosotros", "nos levantamos"], ["vosotros", "os levantáis"], ["ellos / ustedes", "se levantan"]] },
+        examples: [["Los domingos me levanto tarde.", "Op zondag sta ik laat op."], ["¿A qué hora os acostáis?", "Hoe laat gaan jullie naar bed?"], ["Mi hermana se llama Inés.", "Mijn zus heet Inés."]],
+        quiz: [
+          ["Yo … a las siete. (levantarse)", ["me levanto", "se levanto", "levanto me"], 0],
+          ["¿Cómo … tú? (llamarse)", ["te llamas", "se llamas", "me llamas"], 0],
+          ["Nosotros … en el mar. (bañarse)", ["nos bañamos", "os bañamos", "se bañamos"], 0],
+          ["Voy a … ahora. (ducharse, ik)", ["ducharme", "ducharse", "ducharte"], 0],
+          ["Los niños … a las nueve. (acostarse)", ["se acuestan", "se acostan", "os acuestan"], 0]
+        ] },
+      { id: "g6", level: "Gevorderd", title: "6. Hem, haar, het: lo, la, le",
+        points: ["Lo / la / los / las vervangen het lijdend voorwerp: ¿El billete? Lo tengo yo.", "Le / les is aan hem, aan haar, aan u: le doy el regalo.", "Le of les wordt se als er lo/la achter komt: se lo doy.", "Deze woordjes staan vóór het vervoegde werkwoord, of vast aan het hele werkwoord (infinitief): quiero comprarlo."],
+        table: { head: ["", "lijdend", "meewerkend"], rows: [["mij", "me", "me"], ["jou", "te", "te"], ["hem / haar / u / het", "lo, la", "le (se)"], ["ons", "nos", "nos"], ["jullie", "os", "os"], ["hen / u", "los, las", "les (se)"]] },
+        examples: [["¿La maleta? La he dejado en el hotel.", "De koffer? Die heb ik in het hotel laten staan."], ["Le he comprado flores a mi suegra.", "Ik heb bloemen voor mijn schoonmoeder gekocht."], ["¿Las fotos? Te las mando luego.", "De foto's? Die stuur ik je straks."]],
+        quiz: [
+          ["¿El pasaporte? … tengo aquí.", ["Lo", "La", "Le"], 0],
+          ["¿Las llaves? No … encuentro.", ["las", "los", "les"], 0],
+          ["… doy un regalo a mi madre.", ["Le", "La", "Lo"], 0],
+          ["El regalo, ¿a Pedro? Sí, … doy mañana.", ["se lo", "le lo", "lo le"], 0],
+          ["Quiero … (het boek kopen)", ["comprarlo", "lo comprar", "comprarle lo"], 0]
+        ] },
+      { id: "g7", level: "Gevorderd", title: "7. Por of para?",
+        points: ["Para: doel, bestemming, ontvanger, deadline: un regalo para ti, el tren para Sevilla.", "Por: oorzaak, door/langs een plaats, middel, ruil, per: gracias por todo, paseamos por el parque.", "Por la mañana / por la tarde = 's ochtends / 's middags.", "Para + werkwoord = om te: estudio para viajar."],
+        table: { head: ["para", "por"], rows: [["Es para mi hermana.", "Gracias por el regalo."], ["Salgo para Madrid.", "Paseo por Madrid."], ["Lo necesito para el lunes.", "Llamo por teléfono."], ["Ahorro para viajar.", "Lo compré por diez euros."]] },
+        examples: [["Este vino es para la cena.", "Deze wijn is voor het avondeten."], ["Dimos un paseo por la playa.", "We maakten een wandeling over het strand."], ["Estudio español para hablar con mi familia política.", "Ik leer Spaans om met mijn schoonfamilie te praten."]],
+        quiz: [
+          ["Gracias … tu ayuda.", ["por", "para", "a"], 0],
+          ["Este regalo es … ti.", ["para", "por", "de"], 0],
+          ["Paseamos … el casco antiguo.", ["por", "para", "en por"], 0],
+          ["Necesito el informe … el viernes.", ["para", "por", "hasta por"], 0],
+          ["Te llamo … la tarde.", ["por", "para", "a"], 0]
+        ] },
+      { id: "g8", level: "Gevorderd", title: "8. De gebiedende wijs (tú en vosotros)",
+        points: ["Tú: neem de hij-vorm van de tegenwoordige tijd: habla, come, escribe.", "Vosotros: vervang de -r van het hele werkwoord door -d: hablad, comed, venid.", "Veelgebruikt onregelmatig (tú): ven, ten, pon, haz, di, sal, ve.", "Woordjes als me, lo, te komen erachter vast: dímelo, siéntate."],
+        table: { head: ["werkwoord", "tú", "vosotros"], rows: [["mirar", "mira", "mirad"], ["comer", "come", "comed"], ["venir", "ven", "venid"], ["hacer", "haz", "haced"], ["sentarse", "siéntate", "sentaos"]] },
+        examples: [["Sigue todo recto y gira a la derecha.", "Ga rechtdoor en sla rechtsaf."], ["¡Venid a comer, que se enfría!", "Kom eten, anders wordt het koud!"], ["Pasa, pasa, siéntate.", "Kom binnen, ga zitten."]],
+        quiz: [
+          ["(tú) … aquí, por favor. (venir)", ["Ven", "Viene", "Vienes"], 0],
+          ["(vosotros) ¡… la mesa! (poner)", ["Poned", "Ponéis", "Pongan"], 0],
+          ["(tú) … los deberes. (hacer)", ["Haz", "Hace", "Hacé"], 0],
+          ["(tú) … (gaan zitten)", ["Siéntate", "Te sienta", "Sientes"], 0],
+          ["(tú) … a la izquierda. (girar)", ["Gira", "Giras", "Girad"], 0]
+        ] },
+      { id: "l3", level: "Avanzado", title: "1. Subjuntivo bij wensen en gevoelens",
+        points: ["Na wensen, verzoeken en gevoelens over iemand anders volgt que + subjuntivo.", "Vorm: -ar krijgt e-uitgangen (hable), -er/-ir krijgen a-uitgangen (coma, viva).", "Ga uit van de yo-vorm: tengo → tenga, hago → haga, salgo → salga.", "Ojalá (hopelijk) wordt altijd gevolgd door de subjuntivo."],
+        table: { head: ["", "hablar", "comer", "tener"], rows: [["yo", "hable", "coma", "tenga"], ["tú", "hables", "comas", "tengas"], ["él / usted", "hable", "coma", "tenga"], ["nosotros", "hablemos", "comamos", "tengamos"], ["vosotros", "habléis", "comáis", "tengáis"], ["ellos / ustedes", "hablen", "coman", "tengan"]] },
+        examples: [["Espero que tengáis buen viaje.", "Ik hoop dat jullie een goede reis hebben."], ["Quiero que vengas a la boda.", "Ik wil dat je naar de bruiloft komt."], ["Ojalá haga sol mañana.", "Hopelijk schijnt morgen de zon."]],
+        quiz: [
+          ["Espero que … bien. (vosotros, estar)", ["estéis", "estáis", "estaréis"], 0],
+          ["Ojalá … el tren a tiempo. (llegar)", ["llegue", "llega", "llegará"], 0],
+          ["Mi madre quiere que (yo) la … más. (llamar)", ["llame", "llamo", "llamaré"], 0],
+          ["Me alegra que … aquí. (tú, estar)", ["estés", "estás", "eres"], 0],
+          ["Subjuntivo van 'hacer' (yo):", ["haga", "hace", "hago"], 0]
+        ] },
+      { id: "a2", level: "Avanzado", title: "2. Indefinido of imperfecto?",
+        points: ["Indefinido: een afgesloten gebeurtenis, het verhaal gaat vooruit: llegué, vi, compré.", "Imperfecto: beschrijving, gewoonte, achtergrond: hacía sol, siempre íbamos…", "Imperfecto: -ar → -aba; -er/-ir → -ía. Onregelmatig: era, iba, veía.", "Samen: 'Estábamos en la playa cuando empezó a llover.'"],
+        table: { head: ["imperfecto (achtergrond)", "indefinido (gebeurtenis)"], rows: [["Hacía mucho calor…", "…y nos bañamos."], ["De niño veraneaba en Málaga.", "Un verano conocí a Lola."], ["Dormíamos…", "…cuando sonó el teléfono."]] },
+        examples: [["Cuando era pequeña, pasaba los veranos en el pueblo.", "Toen ik klein was, bracht ik de zomers door in het dorp."], ["Ayer fuimos a Ronda; hacía un día precioso.", "Gisteren gingen we naar Ronda; het was een prachtige dag."], ["Mientras cenábamos, llegó mi cuñado.", "Terwijl we aan het eten waren, kwam mijn zwager binnen."]],
+        quiz: [
+          ["De pequeño, siempre … a casa de mis abuelos. (ir)", ["iba", "fui", "he ido"], 0],
+          ["Ayer … a mi prima en el mercado. (ver, yo)", ["vi", "veía", "veo"], 0],
+          ["… las diez cuando llegamos. (ser)", ["Eran", "Fueron", "Han sido"], 0],
+          ["Estaba en la ducha cuando … el móvil. (sonar)", ["sonó", "sonaba", "suena"], 0],
+          ["Welke tijd gebruik je voor een beschrijving van het weer als achtergrond?", ["imperfecto", "indefinido", "presente"], 0]
+        ] },
+      { id: "a3", level: "Avanzado", title: "3. Cuando + subjuntivo (toekomst)",
+        points: ["Na cuando, en cuanto, hasta que, antes de que: subjuntivo als het over de toekomst gaat.", "Gaat het over een gewoonte of het verleden, dan gebruik je de indicativo.", "Cuando llegues… (als je straks aankomt) – Cuando llego… (elke keer als ik aankom).", "Antes de que heeft altijd de subjuntivo."],
+        table: { head: ["toekomst: subjuntivo", "gewoonte/verleden: indicativo"], rows: [["Cuando llegue, te llamo.", "Cuando llego, siempre te llamo."], ["En cuanto sepa algo, te aviso.", "En cuanto supe algo, te avisé."], ["Espera hasta que vuelva.", "Esperé hasta que volvió."]] },
+        examples: [["Avísame cuando estés en el aeropuerto.", "Laat het me weten als je op het vliegveld bent."], ["En cuanto lleguemos, vamos a la playa.", "Zodra we aankomen, gaan we naar het strand."], ["Llámame antes de que salgas.", "Bel me voordat je vertrekt."]],
+        quiz: [
+          ["Te llamo cuando … al hotel. (llegar)", ["llegue", "llego", "llegaré"], 0],
+          ["Cuando … pequeño, vivía en Cádiz. (ser)", ["era", "sea", "fuera"], 0],
+          ["En cuanto … algo, te aviso. (saber)", ["sepa", "sé", "sabré"], 0],
+          ["Cómetelo antes de que se … (enfriar)", ["enfríe", "enfría", "enfriará"], 0],
+          ["Siempre que … a Madrid, visito el Prado. (ir)", ["voy", "vaya", "iré"], 0]
+        ] },
+      { id: "a4", level: "Avanzado", title: "4. Condicional en als-zinnen",
+        points: ["Condicional: hele werkwoord + -ía: hablaría, comería, viviría.", "Onregelmatig: tendría, haría, podría, querría, diría, saldría, vendría.", "Beleefd vragen: ¿Podría ayudarme? Me gustaría…", "Onwaarschijnlijke voorwaarde: si + subjuntivo imperfecto (tuviera, fuera) + condicional."],
+        table: { head: ["als-zin", "betekenis"], rows: [["Si tengo tiempo, iré.", "Als ik tijd heb, ga ik (echt mogelijk)."], ["Si tuviera tiempo, iría.", "Als ik tijd had, zou ik gaan."], ["Si fuera tú, lo haría.", "Als ik jou was, zou ik het doen."]] },
+        examples: [["Me gustaría reservar una mesa para cuatro.", "Ik zou graag een tafel voor vier reserveren."], ["¿Podrías pasarme la sal?", "Zou je me het zout kunnen aangeven?"], ["Si viviera en España, aprendería a cocinar paella.", "Als ik in Spanje woonde, zou ik paella leren koken."]],
+        quiz: [
+          ["¿… ayudarme, por favor? (poder, usted)", ["Podría", "Podré", "Puedo"], 0],
+          ["Algún día me … vivir junto al mar. (gustar)", ["gustaría", "gustaba", "gusté"], 0],
+          ["Si … dinero, viajaría más. (tener, yo)", ["tuviera", "tengo", "tendría"], 0],
+          ["Si fuera tú, no lo … (hacer)", ["haría", "hiciera", "hago"], 0],
+          ["Condicional van 'decir' (yo):", ["diría", "deciría", "dijera"], 0]
+        ] },
+      { id: "a5", level: "Avanzado", title: "5. Aunque met indicativo of subjuntivo",
+        points: ["Aunque + indicativo: het is een feit. 'Aunque llueve, salimos' (het regent echt).", "Aunque + subjuntivo: het is niet zeker of het maakt niet uit. 'Aunque llueva, saldremos.'", "A pesar de + zelfstandig naamwoord of hele werkwoord: a pesar del frío.", "Sin embargo verbindt twee zinnen: Es caro; sin embargo, merece la pena."],
+        table: { head: ["vorm", "betekenis"], rows: [["Aunque está cansado, viene.", "Hij is moe, maar komt toch."], ["Aunque esté cansado, vendrá.", "Ook al is hij misschien moe, hij komt."], ["A pesar del calor, paseamos.", "Ondanks de hitte wandelden we."]] },
+        examples: [["Aunque no hablo bien español, me entienden.", "Hoewel ik niet goed Spaans spreek, begrijpen ze me."], ["Aunque cueste mucho, quiero ir a la boda.", "Ook al kost het veel, ik wil naar de bruiloft."], ["Es tarde; sin embargo, el bar sigue lleno.", "Het is laat; toch zit het café nog vol."]],
+        quiz: [
+          ["Aunque … (het misschien regent), iremos a la playa.", ["llueva", "llueve", "lloverá"], 0],
+          ["Aunque … cansada (ze is echt moe), sale con sus amigas.", ["está", "esté", "estuviera"], 0],
+          ["… del tráfico, llegamos a tiempo.", ["A pesar", "Aunque", "Sin embargo"], 0],
+          ["Es caro; …, merece la pena.", ["sin embargo", "aunque", "a pesar de"], 0],
+          ["'Aunque me lo pidas, no lo haré' betekent:", ["Ook al vraag je het me, ik doe het niet.", "Omdat je het vraagt, doe ik het niet.", "Je vroeg het me, dus ik deed het."], 0]
+        ] }
     ];
 
     const DIALOGUES = [
-      { title: "Op een terras in Sevilla", es: "¿Os apetecen unas patatas bravas y dos cañas?", nl: "Hebben jullie zin in wat patatas bravas en twee kleine biertjes?" },
-      { title: "Met vrienden afspreken", es: "Quedamos a las nueve en la plaza, ¿vale?", nl: "Spreken we om negen uur af op het plein, oké?" },
-      { title: "Treinkaartje kopen", es: "Perdone, ¿sale ya el próximo tren hacia Madrid?", nl: "Pardon, vertrekt de volgende trein naar Madrid al?" },
-      { title: "Bij familie op bezoek", es: "¡Qué alegría veros! Pasad, que está la mesa puesta.", nl: "Wat leuk om jullie te zien! Kom binnen, de tafel is gedekt." },
-      { title: "De weg vragen", es: "Sigue todo recto y gira a la izquierda en el semáforo.", nl: "Ga rechtdoor en sla bij het stoplicht linksaf." },
-      { title: "De rekening vragen", es: "¿Nos traes la cuenta, por favor? Pagamos juntos.", nl: "Breng je ons de rekening, alstublieft? We betalen samen." }
+      { id: "d1", level: "Starter", title: "Op een terras in Sevilla", scene: "Je zit met een vriend op een terras. De ober komt bestellen.", lines: [
+        ["Camarero", "Hola, buenas tardes. ¿Qué os pongo?", "Hallo, goedemiddag. Wat mag ik jullie brengen?"],
+        ["Tú", "Dos cañas, por favor.", "Twee kleine biertjes, alsjeblieft."],
+        ["Camarero", "¿Os apetecen unas patatas bravas también?", "Hebben jullie ook zin in patatas bravas?"],
+        ["Amigo", "Sí, una ración de bravas y unas aceitunas.", "Ja, een portie bravas en wat olijven."],
+        ["Camarero", "Muy bien. Ahora mismo os lo traigo.", "Prima. Ik breng het meteen."],
+        ["Tú", "Gracias. ¿Nos traes también agua?", "Dank je. Breng je ook wat water?"]
+      ] },
+      { id: "d2", level: "Starter", title: "Treinkaartje kopen", scene: "Je staat bij het loket op het station van Madrid.", lines: [
+        ["Tú", "Buenos días. Un billete para Toledo, por favor.", "Goedemorgen. Een kaartje naar Toledo, alstublieft."],
+        ["Empleada", "¿Solo ida o ida y vuelta?", "Enkele reis of retour?"],
+        ["Tú", "Ida y vuelta. ¿A qué hora sale el próximo tren?", "Retour. Hoe laat vertrekt de volgende trein?"],
+        ["Empleada", "A las diez y cuarto, del andén cinco.", "Om kwart over tien, van perron vijf."],
+        ["Tú", "Perfecto. ¿Cuánto es?", "Prima. Hoeveel is het?"],
+        ["Empleada", "Son veinte euros. ¿Paga con tarjeta?", "Dat is twintig euro. Betaalt u met de kaart?"]
+      ] },
+      { id: "d3", level: "Starter", title: "De weg vragen", scene: "Je zoekt in een onbekende stad het museum.", lines: [
+        ["Tú", "Perdone, ¿dónde está el museo, por favor?", "Pardon, waar is het museum, alstublieft?"],
+        ["Señora", "Está cerca. Sigue todo recto por esta calle.", "Het is dichtbij. Ga rechtdoor deze straat in."],
+        ["Señora", "En el semáforo, gira a la izquierda.", "Bij het stoplicht sla je linksaf."],
+        ["Tú", "¿Y después?", "En daarna?"],
+        ["Señora", "El museo está en la plaza, al lado de la iglesia.", "Het museum staat aan het plein, naast de kerk."],
+        ["Tú", "Muchas gracias, muy amable.", "Heel erg bedankt, heel vriendelijk."]
+      ] },
+      { id: "d4", level: "Starter", title: "Inchecken in het hotel", scene: "Je komt aan bij de receptie van je hotel.", lines: [
+        ["Tú", "Hola, buenas tardes. Tengo una reserva a nombre de Jansen.", "Hallo, goedemiddag. Ik heb een reservering op naam van Jansen."],
+        ["Recepcionista", "Bienvenidos. Una habitación doble para tres noches, ¿verdad?", "Welkom. Een tweepersoonskamer voor drie nachten, toch?"],
+        ["Tú", "Sí. ¿El desayuno está incluido?", "Ja. Is het ontbijt inbegrepen?"],
+        ["Recepcionista", "Sí, de siete a diez y media en el comedor.", "Ja, van zeven tot half elf in de eetzaal."],
+        ["Tú", "¿Y cuál es la contraseña de la wifi?", "En wat is het wachtwoord van de wifi?"],
+        ["Recepcionista", "Está en la tarjeta. Aquí tiene la llave: habitación 204.", "Dat staat op de kaart. Hier is de sleutel: kamer 204."]
+      ] },
+      { id: "d5", level: "Starter", title: "Kennismaken met de familie", scene: "Je partner stelt je voor aan haar ouders.", lines: [
+        ["Ana", "Mamá, papá, os presento a Tom.", "Mam, pap, dit is Tom."],
+        ["Madre", "¡Hola, Tom! Encantada. Pasa, pasa.", "Hallo, Tom! Aangenaam. Kom binnen, kom binnen."],
+        ["Tú", "Encantado. Gracias por la invitación.", "Aangenaam. Bedankt voor de uitnodiging."],
+        ["Padre", "¿De dónde eres?", "Waar kom je vandaan?"],
+        ["Tú", "Soy de Holanda, de Utrecht. Hablo un poco de español.", "Ik kom uit Nederland, uit Utrecht. Ik spreek een beetje Spaans."],
+        ["Madre", "¡Hablas muy bien! Venga, a comer, que la paella está lista.", "Je spreekt het heel goed! Kom, aan tafel, de paella is klaar."]
+      ] },
+      { id: "d6", level: "Gevorderd", title: "Met vrienden afspreken", scene: "Je belt met een vriendin om iets af te spreken.", lines: [
+        ["Lucía", "¡Hola! ¿Qué haces este finde?", "Hoi! Wat doe je dit weekend?"],
+        ["Tú", "Todavía nada. ¿Tienes algún plan?", "Nog niks. Heb jij een plan?"],
+        ["Lucía", "Hay un concierto en la plaza el sábado. ¿Te apuntas?", "Zaterdag is er een concert op het plein. Doe je mee?"],
+        ["Tú", "¡Claro! ¿A qué hora quedamos?", "Natuurlijk! Hoe laat spreken we af?"],
+        ["Lucía", "Quedamos a las nueve en la plaza, ¿vale? Antes podemos tapear.", "We spreken om negen uur af op het plein, oké? Daarvoor kunnen we tapas eten."],
+        ["Tú", "Vale, perfecto. Si llego tarde, te aviso.", "Oké, prima. Als ik te laat ben, laat ik het je weten."]
+      ] },
+      { id: "d7", level: "Gevorderd", title: "Bij de apotheek", scene: "Je hebt last van een zonnesteek en gaat naar de apotheek.", lines: [
+        ["Farmacéutica", "Buenas, ¿qué le pasa?", "Goedendag, wat is er aan de hand?"],
+        ["Tú", "Ayer tomé demasiado el sol y me duele mucho la cabeza.", "Gisteren heb ik te lang in de zon gezeten en ik heb erge hoofdpijn."],
+        ["Farmacéutica", "¿Tiene fiebre o se ha mareado?", "Heeft u koorts of bent u duizelig geweest?"],
+        ["Tú", "Un poco de fiebre, pero no me he mareado.", "Een beetje koorts, maar ik ben niet duizelig geweest."],
+        ["Farmacéutica", "Le doy paracetamol. Beba mucha agua y descanse a la sombra.", "Ik geef u paracetamol. Drink veel water en rust uit in de schaduw."],
+        ["Tú", "Muchas gracias. ¿Cada cuántas horas lo tomo?", "Heel erg bedankt. Om de hoeveel uur neem ik het in?"]
+      ] },
+      { id: "d8", level: "Gevorderd", title: "Een klacht in het hotel", scene: "De airco op je kamer doet het niet.", lines: [
+        ["Tú", "Perdone, el aire acondicionado de la habitación no funciona.", "Pardon, de airco op de kamer doet het niet."],
+        ["Recepcionista", "Lo siento mucho. ¿En qué habitación están?", "Het spijt me heel erg. In welke kamer zit u?"],
+        ["Tú", "En la 315. Anoche pasamos mucho calor.", "In 315. Vannacht hadden we het erg warm."],
+        ["Recepcionista", "Ahora mismo subo con el técnico.", "Ik kom meteen met de monteur naar boven."],
+        ["Tú", "Y si no se puede arreglar, ¿nos pueden cambiar de habitación?", "En als het niet gemaakt kan worden, kunnen we dan een andere kamer krijgen?"],
+        ["Recepcionista", "Por supuesto. Y les invitamos al desayuno de mañana.", "Natuurlijk. En morgen bieden we u het ontbijt aan."]
+      ] },
+      { id: "d9", level: "Gevorderd", title: "Kerstavond bij de schoonfamilie", scene: "Je viert Nochebuena bij de familie van je partner.", lines: [
+        ["Suegra", "¡Qué alegría veros! Pasad, que está la mesa puesta.", "Wat leuk om jullie te zien! Kom binnen, de tafel is gedekt."],
+        ["Tú", "¡Feliz Navidad! Os hemos traído unos dulces típicos de Holanda.", "Vrolijk kerstfeest! We hebben wat typisch Nederlands snoepgoed voor jullie meegenomen."],
+        ["Suegro", "¡Qué detalle! Sentaos, que ya vienen los entrantes.", "Wat attent! Ga zitten, de voorgerechten komen eraan."],
+        ["Cuñada", "¿En Holanda también cenáis el 24?", "Eten jullie in Nederland ook op de 24e?"],
+        ["Tú", "No tanto. Lo más importante para nosotros es el 25.", "Niet echt. Voor ons is de 25e het belangrijkst."],
+        ["Suegra", "Pues aquí, después de cenar, cantamos villancicos. ¡Prepárate!", "Nou, hier zingen we na het eten kerstliedjes. Maak je borst maar nat!"]
+      ] },
+      { id: "d10", level: "Gevorderd", title: "De rekening vragen", scene: "Je hebt met vrienden gegeten en wilt afrekenen.", lines: [
+        ["Tú", "¿Nos traes la cuenta, por favor?", "Breng je ons de rekening, alsjeblieft?"],
+        ["Camarero", "Claro. ¿Queréis algún café antes?", "Natuurlijk. Willen jullie eerst nog een koffie?"],
+        ["Amiga", "Para mí un cortado, gracias.", "Voor mij een cortado, dank je."],
+        ["Tú", "Y la cuenta junta, que pagamos entre todos.", "En de rekening graag in één keer, we betalen het samen."],
+        ["Camarero", "Son cincuenta y seis euros. ¿Con tarjeta?", "Dat is zesenvijftig euro. Met de kaart?"],
+        ["Tú", "Sí. Todo estaba buenísimo, ¡muchas gracias!", "Ja. Alles was heerlijk, heel erg bedankt!"]
+      ] },
+      { id: "d11", level: "Avanzado", title: "Vlucht geannuleerd", scene: "Je vlucht naar huis is geannuleerd en je praat met de balie van de luchtvaartmaatschappij.", lines: [
+        ["Tú", "Buenas. Nos acaban de cancelar el vuelo a Ámsterdam.", "Goedendag. Onze vlucht naar Amsterdam is net geannuleerd."],
+        ["Empleado", "Lo lamento. Les podemos reubicar en el vuelo de mañana a las siete.", "Het spijt me. We kunnen u omboeken naar de vlucht van morgen om zeven uur."],
+        ["Tú", "¿Y dónde vamos a pasar la noche? ¿Se hacen cargo del hotel?", "En waar moeten we de nacht doorbrengen? Betaalt u het hotel?"],
+        ["Empleado", "Sí, les damos un bono para el hotel del aeropuerto y la cena.", "Ja, we geven u een voucher voor het luchthavenhotel en het avondeten."],
+        ["Tú", "De acuerdo. Además, quisiera reclamar la indemnización que nos corresponde.", "Goed. Daarnaast wil ik de schadevergoeding aanvragen waar we recht op hebben."],
+        ["Empleado", "Puede hacerlo en nuestra página web. Le dejo por escrito el motivo de la cancelación.", "Dat kan via onze website. Ik geef u de reden van de annulering op papier."]
+      ] },
+      { id: "d12", level: "Avanzado", title: "Napraten na het eten", scene: "Sobremesa met de familie van je partner: het gesprek gaat over vroeger.", lines: [
+        ["Abuelo", "Cuando yo era joven, en este pueblo vivían más de mil personas.", "Toen ik jong was, woonden er in dit dorp meer dan duizend mensen."],
+        ["Tú", "¿Y por qué se marchó tanta gente?", "En waarom zijn er zoveel mensen vertrokken?"],
+        ["Abuelo", "Porque no había trabajo. Mis hermanos se fueron a Barcelona en los años sesenta.", "Omdat er geen werk was. Mijn broers vertrokken in de jaren zestig naar Barcelona."],
+        ["Tía", "Ojalá vuelva a haber vida aquí. En verano, por lo menos, se llena.", "Hopelijk komt er hier weer leven. In de zomer loopt het in elk geval vol."],
+        ["Tú", "Si yo viviera aquí, echaría de menos el mar, pero la tranquilidad es increíble.", "Als ik hier woonde, zou ik de zee missen, maar de rust is ongelooflijk."],
+        ["Abuelo", "Pues ya sabes: cuando quieras, aquí tienes tu casa.", "Nou, je weet het: wanneer je maar wilt, ben je hier welkom."]
+      ] },
+      { id: "d13", level: "Avanzado", title: "Een appartement huren", scene: "Je overweegt een paar maanden in Valencia te wonen en bezichtigt een appartement.", lines: [
+        ["Casera", "Este es el salón. Como ve, entra muchísima luz.", "Dit is de woonkamer. Zoals u ziet, valt er heel veel licht binnen."],
+        ["Tú", "Es precioso. ¿Los gastos de comunidad están incluidos en el alquiler?", "Het is prachtig. Zijn de servicekosten inbegrepen in de huur?"],
+        ["Casera", "Sí, pero la luz y el agua van aparte.", "Ja, maar elektriciteit en water komen erbij."],
+        ["Tú", "¿Y cuánto es la fianza?", "En hoeveel is de borg?"],
+        ["Casera", "Dos meses. Se la devuelvo cuando deje el piso, siempre que esté todo bien.", "Twee maanden. Die krijgt u terug als u vertrekt, mits alles in orde is."],
+        ["Tú", "Me lo voy a pensar y le digo algo antes del viernes.", "Ik ga erover nadenken en laat u voor vrijdag iets weten."]
+      ] }
     ];
 
     const WRITE_ITEMS = [
@@ -467,6 +806,20 @@
       window.speechSynthesis.onvoiceschanged = syncVoices;
     }
 
+    let openLesson = null;
+    const lessonAnswers = {};
+    const showTrans = {};
+    function shuffledOrder(seed, n) {
+      let h = 0; for (const ch of String(seed)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      const arr = [...Array(n).keys()];
+      for (let i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+      return arr;
+    }
+    function speakQueue(texts) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      texts.forEach(tx => { const u = new SpeechSynthesisUtterance(tx); u.lang = "es-ES"; u.rate = 0.95; if (esVoice) u.voice = esVoice; window.speechSynthesis.speak(u); });
+    }
     function speakEs(text, rate = 1, statusId = "audio-status") {
       const statusEl = document.getElementById(statusId);
       if (!("speechSynthesis" in window)) {
@@ -550,8 +903,8 @@
           </div>
           <div class="grid-4">
             <button type="button" class="card row-flex" data-jump="woorden"><img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431.jpeg" alt="Strand" /><span><strong>Woorden</strong><br><span class="muted">${totalW} kaartjes</span></span></button>
-            <button type="button" class="card row-flex" data-jump="lessen"><img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg" alt="Waaier en gitaar" /><span><strong>Lessen</strong><br><span class="muted">Grammatica</span></span></button>
-            <button type="button" class="card row-flex" data-jump="gesprekken"><img class="badge-img" src="Gemini_Generated_Image_9d48316e64cfcebb.jpeg" alt="Tapas" /><span><strong>Gesprekken</strong><br><span class="muted">6 dialogen</span></span></button>
+            <button type="button" class="card row-flex" data-jump="lessen"><img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg" alt="Waaier en gitaar" /><span><strong>Lessen</strong><br><span class="muted">${LESSONS.length} lessen</span></span></button>
+            <button type="button" class="card row-flex" data-jump="gesprekken"><img class="badge-img" src="Gemini_Generated_Image_9d48316e64cfcebb.jpeg" alt="Tapas" /><span><strong>Gesprekken</strong><br><span class="muted">${DIALOGUES.length} gesprekken</span></span></button>
             <button type="button" class="card row-flex" data-jump="oefenen"><img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg" alt="Notitieboek" /><span><strong>Oefenen</strong><br><span class="muted">Quiz &amp; schrijven</span></span></button>
           </div>
         `;
@@ -593,14 +946,36 @@
         `;
       } else if (state.tab === "lessen") {
         const items = LESSONS.filter(l => l.level === state.level);
+        const doneN = items.filter(l => state.doneLessons.includes(l.id)).length;
         main.innerHTML = `
           <div class="card">
             <img class="banner-img" src="madrid_cafe_boeken.jpeg" alt="Gezellig boeken-café in Madrid met koffie en notitieboeken" />
-            <p class="muted" style="margin:0;">Grammatica &amp; cultuur op niveau <strong>${state.level}</strong>.</p>
+            <p class="muted" style="margin:0;">Grammatica op niveau <strong>${state.level}</strong>: ${doneN} van ${items.length} lessen afgerond. Open een les, lees de uitleg en maak de 5 vragen.</p>
           </div>
           ${items.map(l => {
             const done = state.doneLessons.includes(l.id);
-            return `<div class="card"><div style="display:flex; justify-content:space-between; gap:8px;"><h3 style="margin:0;">${l.title}</h3><span class="pill">${done ? "✓ Afgerond" : "Open"}</span></div><p class="muted">${l.body}</p><button type="button" class="emerald btn-lesson-done" data-id="${l.id}">Markeer als afgerond</button></div>`;
+            const open = openLesson === l.id;
+            const ans = lessonAnswers[l.id] || {};
+            const body = !open ? "" : `
+              <ul class="lesson-points">${l.points.map(p => `<li>${p}</li>`).join("")}</ul>
+              <div class="table-wrap"><table class="lesson-table"><thead><tr>${l.table.head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${l.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+              <h4 style="margin:14px 0 6px;">Voorbeelden</h4>
+              ${l.examples.map(([es, nl], i) => `<div class="example-row"><button type="button" class="btn-ex-speak" data-text="${es.replace(/"/g, "&quot;")}" aria-label="Luister">🔊</button><div><div>${es}</div><div class="muted">${nl}</div></div></div>`).join("")}
+              <h4 style="margin:14px 0 6px;">Oefenvragen</h4>
+              ${l.quiz.map(([q, opts, ok], qi) => {
+                const order = shuffledOrder(l.id + qi, opts.length);
+                const chosen = ans[qi];
+                return `<div class="lesson-q"><p style="margin:0 0 6px;"><strong>${qi + 1}.</strong> ${q}</p><div class="action-row">${order.map(oi => {
+                  let cls = "";
+                  if (chosen !== undefined) { if (oi === ok) cls = "emerald"; else if (oi === chosen) cls = "wrong"; }
+                  return `<button type="button" class="lq-opt ${cls}" data-lesson="${l.id}" data-q="${qi}" data-o="${oi}" ${chosen !== undefined ? "disabled" : ""}>${opts[oi]}</button>`;
+                }).join("")}</div>${chosen !== undefined ? `<p class="muted" style="margin:6px 0 0;">${chosen === ok ? "✓ Goed!" : "✗ Het juiste antwoord is groen gemarkeerd."}</p>` : ""}</div>`;
+              }).join("")}
+              <div class="action-row" style="margin-top:10px;">
+                <button type="button" class="emerald btn-lesson-done" data-id="${l.id}">${done ? "✓ Afgerond" : "Markeer als afgerond"}</button>
+                ${Object.keys(ans).length ? `<button type="button" class="btn-lesson-retry" data-id="${l.id}">↺ Vragen opnieuw</button>` : ""}
+              </div>`;
+            return `<div class="card lesson-card"><button type="button" class="lesson-head" data-id="${l.id}" aria-expanded="${open}"><span><strong>${l.title}</strong></span><span class="pill">${done ? "✓ Afgerond" : open ? "▲" : "▼"}</span></button>${body}</div>`;
           }).join("")}
         `;
       } else if (state.tab === "oefenen") {
@@ -633,23 +1008,27 @@
         main.innerHTML = `
           <div class="card">
             <img class="banner-img" src="spaans_familie_tafel.jpeg" alt="Aquarel van een Spaanse familietafel met paella en tapas" />
-            <p class="muted" style="margin:0;">Luister naar alledaagse Spaanse zinnen en klap de vertaling open.</p>
+            <p class="muted" style="margin:0;">Gesprekken op niveau <strong>${state.level}</strong>. Luister per zin of naar het hele gesprek, en klap de vertaling open.</p>
           </div>
-          ${DIALOGUES.map((d, i) => `
+          ${DIALOGUES.filter(d => d.level === state.level).map(d => `
             <div class="card">
-              <h3 style="margin:0 0 6px;">${d.title}</h3>
-              <p style="margin:0 0 8px;">${d.es}</p>
-              <div class="action-row">
-                <button type="button" class="primary btn-dlg-speak" data-idx="${i}">🔊 Luister</button>
-                <button type="button" class="btn-dlg-toggle" data-idx="${i}">Vertaling</button>
+              <h3 style="margin:0 0 4px;">${d.title}</h3>
+              <p class="muted" style="margin:0 0 10px;">${d.scene}</p>
+              ${d.lines.map(([who, es, nl], li) => `
+                <div class="dlg-line">
+                  <button type="button" class="btn-ex-speak" data-text="${es.replace(/"/g, "&quot;")}" aria-label="Luister">🔊</button>
+                  <div><strong>${who}:</strong> ${es}${showTrans[d.id] ? `<div class="muted">${nl}</div>` : ""}</div>
+                </div>`).join("")}
+              <div class="action-row" style="margin-top:10px;">
+                <button type="button" class="primary btn-dlg-play" data-id="${d.id}">▶ Hele gesprek</button>
+                <button type="button" class="btn-dlg-toggle" data-id="${d.id}">${showTrans[d.id] ? "Vertaling verbergen" : "Vertaling"}</button>
               </div>
-              <p id="dlg-nl-${i}" class="muted hidden" style="margin:8px 0 0;">${d.nl}</p>
             </div>
           `).join("")}
         `;
       } else if (state.tab === "telefoon") {
         const manifest = JSON.stringify({"name": "Spaans Oefenen", "short_name": "Spaans", "id": "./", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#FDF8F2", "theme_color": "#B84A39", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, null, 2);
-        const sw = `const CACHE='spaans-oefenen-v9';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+        const sw = `const CACHE='spaans-oefenen-v10';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
         main.innerHTML = `
           <div class="card offline-guide">
             <h3 style="margin:0 0 8px;">📱 Offline gebruiken op je telefoon</h3>
@@ -774,8 +1153,23 @@
       });
       document.getElementById("btn-write-next")?.addEventListener("click", () => { state.writeIndex += 1; saveState(); render(); });
 
-      document.querySelectorAll(".btn-dlg-speak").forEach(b => b.addEventListener("click", () => speakEs(DIALOGUES[Number(b.dataset.idx)].es, 1)));
-      document.querySelectorAll(".btn-dlg-toggle").forEach(b => b.addEventListener("click", () => document.getElementById(`dlg-nl-${b.dataset.idx}`)?.classList.toggle("hidden")));
+      document.querySelectorAll(".btn-ex-speak").forEach(b => b.addEventListener("click", () => speakEs(b.dataset.text, 0.9)));
+      document.querySelectorAll(".btn-dlg-play").forEach(b => b.addEventListener("click", () => {
+        const d = DIALOGUES.find(x => x.id === b.dataset.id); if (d) speakQueue(d.lines.map(l => l[1]));
+      }));
+      document.querySelectorAll(".btn-dlg-toggle").forEach(b => b.addEventListener("click", () => { showTrans[b.dataset.id] = !showTrans[b.dataset.id]; render(); }));
+      document.querySelectorAll(".lesson-head").forEach(b => b.addEventListener("click", () => { openLesson = openLesson === b.dataset.id ? null : b.dataset.id; render(); }));
+      document.querySelectorAll(".lq-opt").forEach(b => b.addEventListener("click", () => {
+        const id = b.dataset.lesson, q = Number(b.dataset.q), o = Number(b.dataset.o);
+        lessonAnswers[id] = { ...(lessonAnswers[id] || {}), [q]: o };
+        const l = LESSONS.find(x => x.id === id);
+        const a = lessonAnswers[id];
+        if (l && l.quiz.every((qq, i) => a[i] === qq[2]) && !state.doneLessons.includes(id)) {
+          state.doneLessons.push(id); saveState(); showToast("Alle vragen goed: les afgerond! 🎉");
+        }
+        render();
+      }));
+      document.querySelectorAll(".btn-lesson-retry").forEach(b => b.addEventListener("click", () => { delete lessonAnswers[b.dataset.id]; render(); }));
 
       document.getElementById("copy-manifest")?.addEventListener("click", () => copyText(document.getElementById("manifest-pre").textContent, "manifest.json"));
       document.getElementById("copy-sw")?.addEventListener("click", () => copyText(document.getElementById("sw-pre").textContent, "service-worker.js"));
