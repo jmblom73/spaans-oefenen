@@ -142,17 +142,15 @@
     .hero-overlay h2 { margin: 4px 0 6px; font-size: clamp(1.3rem, 4vw, 1.85rem); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
     .row-flex { display: flex; align-items: center; gap: 12px; text-align: left; }
     .badge-img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
-    .gif-img { width: 112px; height: 72px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
-    .banner-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+    .tip-img { width: 132px; height: 78px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
+    .banner-img { width: 100%; max-height: 230px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border); }
 
     .progress-track { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
     .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
     .progress-fill.emerald { background: var(--emerald); }
-    .progress-fill.gold { background: var(--gold); }
 
     .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); font-size: 0.78rem; font-weight: 700; }
     .muted { color: var(--muted); font-size: 0.9rem; }
@@ -190,6 +188,7 @@
       nav.tabs { grid-template-columns: repeat(3, minmax(92px, 1fr)); }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .action-row button { flex: 1 1 calc(50% - 4px); }
+      .tip-img { width: 100px; height: 64px; }
     }
   </style>
 </head>
@@ -217,7 +216,7 @@
     </div>
 
     <nav class="tabs" role="tablist">
-      <button type="button" data-tab="beranda" class="active">🏠 Beranda</button>
+      <button type="button" data-tab="inicio" class="active">🏠 Inicio</button>
       <button type="button" data-tab="woorden">🗂️ Woorden</button>
       <button type="button" data-tab="lessen">📘 Lessen</button>
       <button type="button" data-tab="oefenen">✍️ Oefenen</button>
@@ -422,7 +421,7 @@
     ];
 
     const DEFAULT_STATE = {
-      tab: "beranda",
+      tab: "inicio",
       level: "Starter",
       theme: "light",
       font: "md",
@@ -444,8 +443,13 @@
     let currentQuiz = null;
 
     function loadState() {
-      try { return { ...DEFAULT_STATE, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
-      catch { return { ...DEFAULT_STATE }; }
+      try {
+        const s = { ...DEFAULT_STATE, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+        if (s.tab === "beranda") s.tab = "inicio";
+        return s;
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
     }
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
@@ -525,7 +529,7 @@
       const totalW = allWords().length;
       const knownCount = state.known.length;
 
-      if (state.tab === "beranda") {
+      if (state.tab === "inicio") {
         const pct = Math.min(100, Math.round((knownCount / Math.max(1, totalW)) * 100));
         main.innerHTML = `
           <div class="hero">
@@ -550,7 +554,7 @@
               <div class="progress-track"><div class="progress-fill emerald" style="width:${pct}%"></div></div>
             </div>
             <div class="card row-flex">
-              <img class="gif-img" src="Gemini_Generated_Gif_9d48316e64cfcebb.gif" alt="Tapas en gitaar" />
+              <img class="tip-img" src="tip_kaartje_cortado.jpg" alt="Gestileerde Spaanse tip-illustratie met cortado en waaier" />
               <div>
                 <strong>Dagelijkse tip</strong>
                 <p class="muted" style="margin:4px 0 0;">Gebruik <em>tú</em> en <em>vosotros</em> in Spanje en test ook 0,7× langzaam.</p>
@@ -567,9 +571,11 @@
       } else if (state.tab === "woorden") {
         const list = filteredWords();
         const card = list[state.cardIndex % Math.max(1, list.length)];
+        const bannerSrc = state.temaFilter === "reizen" ? "spaans_station.jpg" : "Gemini_Generated_Image_9d48316e64cfcebb.jpeg";
+        const bannerAlt = state.temaFilter === "reizen" ? "Zonnig Spaans treinstation" : "Spaanse tapas";
         main.innerHTML = `
           <div class="card">
-            <img class="banner-img" src="Gemini_Generated_Image_9d48316e64cfcebb.jpeg" alt="Spaanse tapas" />
+            <img class="banner-img" src="${bannerSrc}" alt="${bannerAlt}" />
             <div class="grid-2">
               <input id="word-search" type="search" placeholder="Zoek op Spaans of Nederlands..." />
               <div class="action-row">
@@ -598,10 +604,16 @@
         `;
       } else if (state.tab === "lessen") {
         const items = LESSONS.filter(l => l.level === state.level);
-        main.innerHTML = items.map(l => {
-          const done = state.doneLessons.includes(l.id);
-          return `<div class="card"><div style="display:flex; justify-content:space-between; gap:8px;"><h3 style="margin:0;">${l.title}</h3><span class="pill">${done ? "✓ Afgerond" : "Open"}</span></div><p class="muted">${l.body}</p><button type="button" class="emerald btn-lesson-done" data-id="${l.id}">Markeer als afgerond</button></div>`;
-        }).join("");
+        main.innerHTML = `
+          <div class="card">
+            <img class="banner-img" src="madrid_cafe_boeken.jpg" alt="Gezellig boeken-café in Madrid met koffie en notitieboeken" />
+            <p class="muted" style="margin:0;">Grammatica &amp; cultuur op niveau <strong>${state.level}</strong>.</p>
+          </div>
+          ${items.map(l => {
+            const done = state.doneLessons.includes(l.id);
+            return `<div class="card"><div style="display:flex; justify-content:space-between; gap:8px;"><h3 style="margin:0;">${l.title}</h3><span class="pill">${done ? "✓ Afgerond" : "Open"}</span></div><p class="muted">${l.body}</p><button type="button" class="emerald btn-lesson-done" data-id="${l.id}">Markeer als afgerond</button></div>`;
+          }).join("")}
+        `;
       } else if (state.tab === "oefenen") {
         if (!currentQuiz) buildQuiz();
         const wItem = WRITE_ITEMS[state.writeIndex % WRITE_ITEMS.length];
@@ -629,20 +641,26 @@
           </div>
         `;
       } else if (state.tab === "gesprekken") {
-        main.innerHTML = DIALOGUES.map((d, i) => `
+        main.innerHTML = `
           <div class="card">
-            <h3 style="margin:0 0 6px;">${d.title}</h3>
-            <p style="margin:0 0 8px;">${d.es}</p>
-            <div class="action-row">
-              <button type="button" class="primary btn-dlg-speak" data-idx="${i}">🔊 Luister</button>
-              <button type="button" class="btn-dlg-toggle" data-idx="${i}">Vertaling</button>
-            </div>
-            <p id="dlg-nl-${i}" class="muted hidden" style="margin:8px 0 0;">${d.nl}</p>
+            <img class="banner-img" src="spaans_familie_tafel.jpg" alt="Aquarel van een Spaanse familietafel met paella en tapas" />
+            <p class="muted" style="margin:0;">Luister naar alledaagse Spaanse zinnen en klap de vertaling open.</p>
           </div>
-        `).join("");
+          ${DIALOGUES.map((d, i) => `
+            <div class="card">
+              <h3 style="margin:0 0 6px;">${d.title}</h3>
+              <p style="margin:0 0 8px;">${d.es}</p>
+              <div class="action-row">
+                <button type="button" class="primary btn-dlg-speak" data-idx="${i}">🔊 Luister</button>
+                <button type="button" class="btn-dlg-toggle" data-idx="${i}">Vertaling</button>
+              </div>
+              <p id="dlg-nl-${i}" class="muted hidden" style="margin:8px 0 0;">${d.nl}</p>
+            </div>
+          `).join("")}
+        `;
       } else if (state.tab === "telefoon") {
         const manifest = JSON.stringify({ name: "Spaans Oefenen", short_name: "Spaans", start_url: "./index.html", display: "standalone", background_color: "#FDF8F2", theme_color: "#B84A39" }, null, 2);
-        const sw = `const CACHE='spaans-oefenen-v1';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.json']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+        const sw = `const CACHE='spaans-oefenen-v2';const ASSETS=['./','./index.html','./manifest.json','./tip_kaartje_cortado.jpg','./spaans_station.jpg','./madrid_cafe_boeken.jpg','./spaans_familie_tafel.jpg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
         main.innerHTML = `
           <div class="grid-2">
             <div class="card">
