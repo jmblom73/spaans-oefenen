@@ -555,7 +555,7 @@
               <div class="progress-track"><div class="progress-fill emerald" style="width:${pct}%"></div></div>
             </div>
             <div class="card row-flex">
-              <img class="tip-img" src="tip_kaartje_cortado.jpg" alt="Gestileerde Spaanse tip-illustratie met cortado en waaier" />
+              <img class="tip-img" src="tip_kaartje_cortado.jpeg" alt="Gestileerde Spaanse tip-illustratie met cortado en waaier" />
               <div>
                 <strong>Dagelijkse tip</strong>
                 <p class="muted" style="margin:4px 0 0;">Gebruik <em>tú</em> en <em>vosotros</em> in Spanje en test ook 0,7× langzaam.</p>
@@ -572,7 +572,7 @@
       } else if (state.tab === "woorden") {
         const list = filteredWords();
         const card = list[state.cardIndex % Math.max(1, list.length)];
-        const bannerSrc = state.temaFilter === "reizen" ? "spaans_station.jpg" : "Gemini_Generated_Image_9d48316e64cfcebb.jpeg";
+        const bannerSrc = state.temaFilter === "reizen" ? "spaans_station.jpeg" : "Gemini_Generated_Image_9d48316e64cfcebb.jpeg";
         const bannerAlt = state.temaFilter === "reizen" ? "Zonnig Spaans treinstation" : "Spaanse tapas";
         main.innerHTML = `
           <div class="card">
@@ -607,7 +607,7 @@
         const items = LESSONS.filter(l => l.level === state.level);
         main.innerHTML = `
           <div class="card">
-            <img class="banner-img" src="madrid_cafe_boeken.jpg" alt="Gezellig boeken-café in Madrid met koffie en notitieboeken" />
+            <img class="banner-img" src="madrid_cafe_boeken.jpeg" alt="Gezellig boeken-café in Madrid met koffie en notitieboeken" />
             <p class="muted" style="margin:0;">Grammatica &amp; cultuur op niveau <strong>${state.level}</strong>.</p>
           </div>
           ${items.map(l => {
@@ -644,7 +644,7 @@
       } else if (state.tab === "gesprekken") {
         main.innerHTML = `
           <div class="card">
-            <img class="banner-img" src="spaans_familie_tafel.jpg" alt="Aquarel van een Spaanse familietafel met paella en tapas" />
+            <img class="banner-img" src="spaans_familie_tafel.jpeg" alt="Aquarel van een Spaanse familietafel met paella en tapas" />
             <p class="muted" style="margin:0;">Luister naar alledaagse Spaanse zinnen en klap de vertaling open.</p>
           </div>
           ${DIALOGUES.map((d, i) => `
@@ -661,7 +661,7 @@
         `;
       } else if (state.tab === "telefoon") {
         const manifest = JSON.stringify({ name: "Spaans Oefenen", short_name: "Spaans", start_url: "./index.html", display: "standalone", background_color: "#FDF8F2", theme_color: "#B84A39" }, null, 2);
-        const sw = `const CACHE='spaans-oefenen-v3';const ASSETS=['./','./index.html','./manifest.json','./tip_kaartje_cortado.jpg','./spaans_station.jpg','./madrid_cafe_boeken.jpg','./spaans_familie_tafel.jpg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+        const sw = `const CACHE='spaans-oefenen-v4';const ASSETS=['./','./index.html','./manifest.json','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
         main.innerHTML = `
           <div class="grid-2">
             <div class="card">
