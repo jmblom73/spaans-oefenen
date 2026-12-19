@@ -79,7 +79,8 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; }
+    .brand > div { min-width: 0; }
     .brand img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex: 0 0 auto; }
     .brand h1 { margin: 0; font-size: 1.05rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand p { margin: 0; font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -156,6 +157,7 @@
     .progress-fill.emerald { background: var(--emerald); }
 
     .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); font-size: 0.78rem; font-weight: 700; }
+    .hero-overlay .pill { background: rgba(22, 17, 14, 0.72); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); text-shadow: none; }
     .muted { color: var(--muted); font-size: 0.9rem; }
     .note-box { padding: 12px; border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--border); font-size: 0.88rem; }
     .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; }
@@ -188,6 +190,10 @@
 
     @media (max-width: 640px) {
       .font-group { display: none; }
+      .controls { gap: 4px; }
+      .controls > button { padding: 6px 10px; min-height: 38px; }
+      #btn-add-word .add-label { display: none; }
+      .brand img { width: 36px; height: 36px; }
       nav.tabs { grid-template-columns: repeat(3, minmax(92px, 1fr)); }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .action-row button { flex: 1 1 calc(50% - 4px); }
@@ -214,7 +220,7 @@
           <button type="button" data-font="lg">A+</button>
         </div>
         <button type="button" id="btn-theme" aria-label="Licht of donker thema">🌙</button>
-        <button type="button" id="btn-add-word">+ Woord</button>
+        <button type="button" id="btn-add-word" aria-label="Woord toevoegen">+<span class="add-label"> Woord</span></button>
       </div>
     </div>
 
@@ -664,7 +670,7 @@
         `;
       } else if (state.tab === "telefoon") {
         const manifest = JSON.stringify({"name": "Spaans Oefenen", "short_name": "Spaans", "id": "./", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#FDF8F2", "theme_color": "#B84A39", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, null, 2);
-        const sw = `const CACHE='spaans-oefenen-v5';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+        const sw = `const CACHE='spaans-oefenen-v6';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
         main.innerHTML = `
           <div class="grid-2">
             <div class="card">
