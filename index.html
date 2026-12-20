@@ -986,7 +986,8 @@
     let userTapped = false;
     const MUSIC_TRACKS = [
       { file: "menumuziek.mp3", title: "Fuego Mental" },
-      { file: "menumuziek2.mp3", title: "Noches de sal" }
+      { file: "menumuziek2.mp3", title: "Noches de sal" },
+      { file: "menumuziek3.mp3", title: "Anestesia de Asfalto" }
     ];
     let musicTrack = 0;
     const musicTabs = ["inicio", "telefoon"];
@@ -1338,7 +1339,7 @@
             <div class="set-row"><label for="set-music-vol">Volume muziek</label><input id="set-music-vol" type="range" min="0.05" max="1" step="0.05" value="${state.musicVolume ?? 0.35}" style="flex:1;min-width:140px;max-width:260px;" /></div>
             <div class="set-row"><span>Nummer</span>${seg("musicTrack", musicTrack, MUSIC_TRACKS.map((tr, i) => [i, tr.title]))}</div>
             <div class="action-row" style="margin-top:4px;"><button type="button" id="btn-music-next">⏭ Volgend nummer</button></div>
-            <p class="muted" style="margin:6px 0 0;">De nummers spelen om en om op de tabbladen Inicio en Instellingen, niet tijdens het oefenen. De muziek begint na je eerste tik in de app.</p>
+            <p class="muted" style="margin:6px 0 0;">De nummers spelen na elkaar op de tabbladen Inicio en Instellingen, niet tijdens het oefenen. De muziek begint na je eerste tik in de app.</p>
           </div>
           <div class="card settings">
             <h3 style="margin:0 0 4px;">🔊 Uitspraak</h3>
