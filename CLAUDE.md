@@ -12,7 +12,7 @@ Spaans Oefenen is een installeerbare web-app (PWA) waarmee de eigenaar, een Nede
 | Repository | [github.com/jmblom73/spaans-oefenen](https://github.com/jmblom73/spaans-oefenen) (openbaar, branch main, GitHub Pages) |
 | Briefing | Ook als Claude-document: [Briefing Spaans Oefenen](https://claude.ai/artifact/HGReN5tHQUKrvdEuauXrG9), gelijk aan dit bestand |
 | Laatste commit | zie GitHub (20-12-2026) |
-| Cacheversie service worker | spaans-oefenen-v17 |
+| Cacheversie service worker | spaans-oefenen-v18 |
 | Opslagsleutel in de browser | spaans\_oefenen\_v1 (localStorage) |
 | Taalvariant en aanspreekvorm | Castiliaans (es-ES), tú en vosotros |
 | Niveaus | 1. Starter (A1), 2. Gevorderd (A2), 3. Avanzado (B1/B2) |
@@ -36,7 +36,7 @@ Antwoord altijd in het Nederlands, in gewone woorden. De eigenaar weet weinig va
 
 ## Opbouw van de code
 
-De hele app zit in één bestand, `index.html` (ongeveer 276 kB): HTML, CSS en JavaScript samen, zonder bouwstap of bibliotheken. Er is geen build.py en geen aparte databestanden; het sjabloon van de skill is niet gebruikt.
+De hele app zit in één bestand, `index.html` (ongeveer 323 kB): HTML, CSS en JavaScript samen, zonder bouwstap of bibliotheken. Er is geen build.py en geen aparte databestanden; het sjabloon van de skill is niet gebruikt.
 
 | Bestand | Inhoud |
 | --- | --- |
@@ -70,13 +70,13 @@ Belangrijkste blokken in het script van index.html, in volgorde:
 
 ## Inhoud
 
-De app heeft 1.491 woorden in 59 thema’s, elk woord met een Spaanse voorbeeldzin en Nederlandse vertaling, plus 24 lessen, 15 gesprekken en 60 vertaalopdrachten. Alle inhoud is door een aparte agent op taal gecontroleerd; geen moedertaalspreker heeft meegelezen.
+De app heeft 1.905 woorden in 78 thema’s, elk woord met een Spaanse voorbeeldzin en Nederlandse vertaling, plus 24 lessen, 15 gesprekken en 60 vertaalopdrachten. Alle inhoud is door een aparte agent op taal gecontroleerd; geen moedertaalspreker heeft meegelezen.
 
 | Niveau | Thema’s | Woorden | Lessen | Gesprekken | Vertaalopdrachten |
 | --- | --- | --- | --- | --- | --- |
-| Starter | 22 | 583 | 8 | 5 | 21 |
-| Gevorderd | 23 | 594 | 8 | 5 | 18 |
-| Avanzado | 14 | 314 | 8 | 5 | 21 |
+| Starter | 27 | 687 | 8 | 5 | 21 |
+| Gevorderd | 29 | 718 | 8 | 5 | 18 |
+| Avanzado | 22 | 500 | 8 | 5 | 21 |
 
 Formaten in index.html:
 
@@ -96,7 +96,7 @@ Elke wijziging volgt dezelfde route; sla de cacheversie nooit over, anders blijf
 2. **Bewerken** met een klein Python-script dat elk stuk tekst precies één keer vervangt (`assert t.count(a) == 1`). Inhoud eerst in losse tekstbestanden schrijven en controleren, daarna als JSON in het juiste blok zetten.
 3. **Controleren** met een script: dubbele woorden (zonder lidwoord en tekens vergeleken), botsende woord-id’s, aantallen per niveau, 5 vragen per les met 3 verschillende opties.
 4. **Testen** met Playwright en Chrome (`/usr/bin/google-chrome`) op `file:///…/index.html`, 360 px breed: elk tabblad op elk niveau, ook met lettergrootte xl en extra grote systeemletters (html-font-size 130 %). `document.documentElement.scrollWidth` moet 360 blijven en er mogen geen pageerrors zijn. Bekijk schermafbeeldingen zelf.
-5. **Cacheversie ophogen** in `service-worker.js` (nu v17, volgende v18). index.html bevat die string niet meer.
+5. **Cacheversie ophogen** in `service-worker.js` (nu v18, volgende v19). index.html bevat die string niet meer.
 6. **Committen en pushen** naar main met user.name jmblom73 en `git -c push.negotiate=true push origin main`.
 7. **Live controleren**: na ongeveer 90 seconden `https://jmblom73.github.io/spaans-oefenen/service-worker.js?v=N` ophalen (de query omzeilt de cache van WebFetch) en kijken of de nieuwe CACHE-naam er staat.
 8. **Melden** aan de eigenaar: app op de telefoon helemaal sluiten en opnieuw openen met internet.
@@ -138,7 +138,7 @@ Verder: de spreekstem komt van het toestel; in een testbrowser zonder stemmen to
 De eigenaar heeft nog niet gekozen; bied deze aan als meerkeuzevraag.
 
 - Een instructiepagina met filmpje over installeren op de telefoon, om te delen.
-- Een nieuwe woordenronde naar ongeveer 2.000 woorden, achteraan in nieuwe of bestaande thema’s.
+- Een volgende woordenronde (nu 1.905 woorden), in nieuwe of bestaande thema’s; geen kunstmatige combinaties als opvulling.
 - Het ongebruikte GIF-bestand uit de repo verwijderen (alleen op verzoek).
 - Menumuziek ook op andere tabbladen (zachter, pauze tijdens uitspraak) of standaard uit: aangeboden, nog niet gekozen.
 - Bij elke wijziging dit bestand en het Claude-document met de briefing gelijk houden.
