@@ -287,6 +287,7 @@
   </div>
 
   <main id="app-content"></main>
+  <audio id="menu-music" loop preload="none"></audio>
 
   <!-- Modal: Reset -->
   <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-title">
@@ -858,6 +859,8 @@
       customWords: [],
       copyrightName: "jmblom73",
       speechRate: 1,
+      music: true,
+      musicVolume: 0.35,
       voiceName: ""
     };
 
@@ -910,6 +913,42 @@
     }
 
     let openLesson = null;
+    let userTapped = false;
+    let musicReady = null;
+    let musicFade = null;
+    function musicEl() { return document.getElementById("menu-music"); }
+    function loadMusic() {
+      if (musicReady) return musicReady;
+      const a = musicEl();
+      musicReady = fetch("menumuziek.mp3").then(r => { if (!r.ok) throw new Error("geen muziek"); return r.blob(); })
+        .then(b => { a.src = URL.createObjectURL(b); })
+        .catch(() => { a.src = "menumuziek.mp3"; });
+      return musicReady;
+    }
+    function fadeTo(target, done) {
+      const a = musicEl(); clearInterval(musicFade);
+      musicFade = setInterval(() => {
+        const d = target - a.volume;
+        if (Math.abs(d) < 0.03) { a.volume = Math.max(0, Math.min(1, target)); clearInterval(musicFade); done && done(); }
+        else a.volume = Math.max(0, Math.min(1, a.volume + Math.sign(d) * 0.03));
+      }, 40);
+    }
+    function updateMusic() {
+      const a = musicEl(); if (!a) return;
+      const want = state.music && state.tab === "inicio" && userTapped && document.visibilityState === "visible";
+      if (want) {
+        loadMusic().then(() => {
+          if (!(state.music && state.tab === "inicio" && document.visibilityState === "visible")) return;
+          if (a.paused) { a.volume = 0; a.play().catch(() => {}); }
+          fadeTo(state.musicVolume ?? 0.35);
+        });
+      } else if (!a.paused) {
+        fadeTo(0, () => a.pause());
+      }
+    }
+    document.addEventListener("pointerdown", () => { if (!userTapped) { userTapped = true; setTimeout(updateMusic, 0); } }, { capture: true });
+    document.addEventListener("keydown", () => { if (!userTapped) { userTapped = true; setTimeout(updateMusic, 0); } }, { capture: true });
+    document.addEventListener("visibilitychange", updateMusic);
     const lessonAnswers = {};
     const showTrans = {};
     function shuffledOrder(seed, n) {
@@ -978,6 +1017,7 @@
               <p style="margin:0 0 12px;">Reizen, familie en vrienden met es-ES-uitspraak en lokale voortgang.</p>
               <div class="action-row">
                 <button type="button" class="primary" data-jump="woorden">Start met woorden →</button>
+                <button type="button" id="btn-music-toggle" aria-label="Menumuziek aan of uit">${state.music ? "🎵 Muziek uit" : "🔇 Muziek aan"}</button>
                 <button type="button" data-jump="telefoon">⚙️ Instellingen &amp; telefoon</button>
               </div>
             </div>
@@ -1188,6 +1228,9 @@
             <div class="set-row"><span>Thema</span>${seg("theme", state.theme, [["light", "☀️ Licht"], ["dark", "🌙 Donker"]])}</div>
             <div class="set-row"><span>Lettergrootte</span>${seg("font", state.font, [["sm", "Klein"], ["md", "Normaal"], ["lg", "Groot"], ["xl", "Extra groot"]])}</div>
             <p class="muted" style="margin:6px 0 0;">Voorbeeld: <em>¿Dónde está la estación?</em> = Waar is het station?</p>
+            <div class="set-row"><span>🎵 Menumuziek</span>${seg("music", state.music ? "on" : "off", [["on", "Aan"], ["off", "Uit"]])}</div>
+            <div class="set-row"><label for="set-music-vol">Volume muziek</label><input id="set-music-vol" type="range" min="0.05" max="1" step="0.05" value="${state.musicVolume ?? 0.35}" style="flex:1;min-width:140px;max-width:260px;" /></div>
+            <p class="muted" style="margin:6px 0 0;">Het nummer <em>Fuego Mental</em> speelt alleen op het tabblad Inicio, en begint na je eerste tik in de app.</p>
           </div>
           <div class="card settings">
             <h3 style="margin:0 0 4px;">🔊 Uitspraak</h3>
@@ -1234,6 +1277,7 @@
         `;
       }
       bindDynamic();
+      updateMusic();
     }
 
     let currentBuild = null;
@@ -1304,7 +1348,7 @@
       document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.jump; saveState(); render(); }));
       document.getElementById("open-reset")?.addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
       document.querySelectorAll(".seg-btn").forEach(b => b.addEventListener("click", () => {
-        const k = b.dataset.set; state[k] = k === "speechRate" ? Number(b.dataset.val) : b.dataset.val;
+        const k = b.dataset.set; state[k] = k === "speechRate" ? Number(b.dataset.val) : k === "music" ? b.dataset.val === "on" : b.dataset.val;
         saveState(); applyPrefs(); render();
         if (k === "speechRate") speakEs("¡Hola! ¿Qué tal?", 1);
       }));
@@ -1312,6 +1356,11 @@
         state.voiceName = e.target.value; esVoice = esVoices.find(v => v.name === state.voiceName) || esVoice; saveState(); speakEs("¡Hola! ¿Qué tal?", 1);
       });
       document.getElementById("btn-voice-test")?.addEventListener("click", () => speakEs("¡Hola! ¿Qué tal?", 1));
+      document.getElementById("set-music-vol")?.addEventListener("input", e => {
+        state.musicVolume = Number(e.target.value); saveState();
+        const a = musicEl(); if (a && !a.paused) { clearInterval(musicFade); a.volume = state.musicVolume; }
+      });
+      document.getElementById("btn-music-toggle")?.addEventListener("click", () => { state.music = !state.music; userTapped = true; saveState(); render(); });
       document.getElementById("btn-reset-score")?.addEventListener("click", () => { state.quizScore = 0; state.quizTotal = 0; saveState(); showToast("Quizscore op 0 gezet."); render(); });
       document.getElementById("btn-reset-wrong")?.addEventListener("click", () => { state.wrongIds = []; if (state.quizTema === "fouten") state.quizTema = "all"; saveState(); showToast("Foutenlijst gewist."); render(); });
 
