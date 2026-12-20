@@ -167,6 +167,7 @@
     .build-line { min-height: 48px; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border: 2px dashed var(--border); border-radius: 12px; margin-bottom: 8px; align-items: center; }
     .build-pool { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { padding: 6px 10px; min-height: 36px; border-radius: 999px; }
+    .action-row button.btn-compact { flex: 0 0 auto; min-width: 48px; }
     .set-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
     .set-row:last-of-type { border-bottom: 0; }
     .set-row > span, .set-row > label { font-weight: 700; }
@@ -1121,8 +1122,9 @@
               <p style="margin:0 0 12px;">Reizen, familie en vrienden met es-ES-uitspraak en lokale voortgang.</p>
               <div class="action-row">
                 <button type="button" class="primary" data-jump="woorden">Start met woorden →</button>
-                <button type="button" id="btn-music-toggle" aria-label="Menumuziek aan of uit">${state.music ? "🎵 Muziek uit" : "🔇 Muziek aan"}</button>
                 <button type="button" data-jump="telefoon">⚙️ Instellingen &amp; telefoon</button>
+                <button type="button" id="btn-music-toggle" aria-label="Menumuziek aan of uit">${state.music ? "🎵 Muziek uit" : "🔇 Muziek aan"}</button>
+                ${state.music ? `<button type="button" id="btn-music-skip" class="btn-compact" aria-label="Volgend nummer: ${MUSIC_TRACKS[(musicTrack + 1) % MUSIC_TRACKS.length].title}" title="Volgend nummer">⏭</button>` : ""}
               </div>
             </div>
           </div>
@@ -1470,6 +1472,7 @@
         const a = musicEl(); if (a && !a.paused) { clearInterval(musicFade); a.volume = state.musicVolume; }
       });
       document.getElementById("btn-music-toggle")?.addEventListener("click", () => { state.music = !state.music; userTapped = true; saveState(); render(); });
+      document.getElementById("btn-music-skip")?.addEventListener("click", () => { userTapped = true; chooseTrack(musicTrack + 1); render(); showToast(`🎵 ${MUSIC_TRACKS[musicTrack].title}`); });
       document.getElementById("btn-reset-score")?.addEventListener("click", () => { state.quizScore = 0; state.quizTotal = 0; saveState(); showToast("Quizscore op 0 gezet."); render(); });
       document.getElementById("btn-reset-wrong")?.addEventListener("click", () => { state.wrongIds = []; if (state.quizTema === "fouten") state.quizTema = "all"; saveState(); showToast("Foutenlijst gewist."); render(); });
 

@@ -12,7 +12,7 @@ Spaans Oefenen is een installeerbare web-app (PWA) waarmee de eigenaar, een Nede
 | Repository | [github.com/jmblom73/spaans-oefenen](https://github.com/jmblom73/spaans-oefenen) (openbaar, branch main, GitHub Pages) |
 | Briefing | Ook als Claude-document: [Briefing Spaans Oefenen](https://claude.ai/artifact/HGReN5tHQUKrvdEuauXrG9), gelijk aan dit bestand |
 | Laatste commit | zie GitHub (20-12-2026) |
-| Cacheversie service worker | spaans-oefenen-v19 |
+| Cacheversie service worker | spaans-oefenen-v20 |
 | Opslagsleutel in de browser | spaans\_oefenen\_v1 (localStorage) |
 | Taalvariant en aanspreekvorm | Castiliaans (es-ES), tú en vosotros |
 | Niveaus | 1. Starter (A1), 2. Gevorderd (A2), 3. Avanzado (B1/B2) |
@@ -62,7 +62,7 @@ Belangrijkste blokken in het script van index.html, in volgorde:
 8. Oefenlogica: `quizPool`, `buildQuiz`, `buildSentence`, `normAnswer`.
 9. `bindDynamic()`: koppelt na elke render alle knoppen; vaste knoppen (koptekst, modals) worden één keer gekoppeld onderaan.
 10. Registratie van de service worker, alleen via http(s).
-11. Menumuziek: de lijst `MUSIC_TRACKS` bevat twee nummers die om en om spelen (bij `ended` start `nextTrack`). `updateMusic()` draait na elke render; de muziek speelt alleen op Inicio en Instellingen (`musicTabs`), niet tijdens het oefenen, pas na de eerste tik (regel van browsers), met in- en uitfaden. De mp3-bestanden worden via `fetch` als blob geladen, zodat ze ook offline uit de cache van de service worker werken. In Instellingen kies je een nummer of tik je op ⏭ Volgend nummer (`chooseTrack`); de keuze wordt bewaard in `state.musicTrack`. Een nieuw nummer: bestand op 96 kbps toevoegen, in `MUSIC_TRACKS` en in `ASSETS` zetten.
+11. Menumuziek: de lijst `MUSIC_TRACKS` bevat twee nummers die om en om spelen (bij `ended` start `nextTrack`). `updateMusic()` draait na elke render; de muziek speelt alleen op Inicio en Instellingen (`musicTabs`), niet tijdens het oefenen, pas na de eerste tik (regel van browsers), met in- en uitfaden. De mp3-bestanden worden via `fetch` als blob geladen, zodat ze ook offline uit de cache van de service worker werken. In Instellingen kies je een nummer of tik je op ⏭ Volgend nummer; op Inicio staat ook een knop ⏭ (beide via `chooseTrack`); de keuze wordt bewaard in `state.musicTrack`. Een nieuw nummer: bestand op 96 kbps toevoegen, in `MUSIC_TRACKS` en in `ASSETS` zetten.
 
 **Woord-id’s** zijn `"w_" + es.toLowerCase().replace(/\W+/g, "_")`. De voortgang (`state.known`, `state.wrongIds`) gebruikt die id’s. Verander dus nooit de Spaanse spelling van een bestaand woord en verander de id-formule niet: dan raakt de eigenaar voortgang kwijt. Letters met accent worden `_`; let bij nieuwe woorden op botsende id’s.
 
@@ -86,7 +86,7 @@ Formaten in index.html:
 - **WRITE\_ITEMS**: `{level, nl, model, alt?:[…]}`, hooguit 4 alt’s. Goed = gelijk aan model of alt na weglaten van hoofdletters en leestekens; gelijk zonder accenten geeft “Bijna goed: let op de accenten”.
 - **Eigen woorden** van de gebruiker staan in `state.customWords` met tema `eigen` (Mijn woorden).
 
-Onderdelen per tabblad: Inicio (banner, knoppen naar Woorden en Instellingen, knop 🎵 Muziek aan/uit, voortgang met Reset, dagelijkse tip, tegels naar de andere tabbladen), Woorden (themakeuze per niveau, zoeken, flitskaart met voorbeeldzin en 🔊 Zin), Lessen (inklapbare lessen met uitleg, tabel, voorbeelden en 5 vragen), Oefenen (quiz per thema in drie richtingen met foutenlijst, zin bouwen uit voorbeeldzinnen, vertalen met accentknoppen en hint), Gesprekken (per niveau, per zin of hele gesprek afspelen, vertaling tonen), Instellingen (thema, lettergrootte, menumuziek aan/uit, volume, keuze van het nummer en ⏭ Volgend nummer, spreeksnelheid, stem, voortgangstabel, wissen, installatie-uitleg voor Android en iPhone).
+Onderdelen per tabblad: Inicio (banner, knoppen naar Woorden en Instellingen, knop 🎵 Muziek aan/uit met daarnaast ⏭ (volgend nummer, alleen als de muziek aan staat), voortgang met Reset, dagelijkse tip, tegels naar de andere tabbladen), Woorden (themakeuze per niveau, zoeken, flitskaart met voorbeeldzin en 🔊 Zin), Lessen (inklapbare lessen met uitleg, tabel, voorbeelden en 5 vragen), Oefenen (quiz per thema in drie richtingen met foutenlijst, zin bouwen uit voorbeeldzinnen, vertalen met accentknoppen en hint), Gesprekken (per niveau, per zin of hele gesprek afspelen, vertaling tonen), Instellingen (thema, lettergrootte, menumuziek aan/uit, volume, keuze van het nummer en ⏭ Volgend nummer, spreeksnelheid, stem, voortgangstabel, wissen, installatie-uitleg voor Android en iPhone).
 
 ## Werkwijze bij wijzigingen
 
@@ -96,7 +96,7 @@ Elke wijziging volgt dezelfde route; sla de cacheversie nooit over, anders blijf
 2. **Bewerken** met een klein Python-script dat elk stuk tekst precies één keer vervangt (`assert t.count(a) == 1`). Inhoud eerst in losse tekstbestanden schrijven en controleren, daarna als JSON in het juiste blok zetten.
 3. **Controleren** met een script: dubbele woorden (zonder lidwoord en tekens vergeleken), botsende woord-id’s, aantallen per niveau, 5 vragen per les met 3 verschillende opties.
 4. **Testen** met Playwright en Chrome (`/usr/bin/google-chrome`) op `file:///…/index.html`, 360 px breed: elk tabblad op elk niveau, ook met lettergrootte xl en extra grote systeemletters (html-font-size 130 %). `document.documentElement.scrollWidth` moet 360 blijven en er mogen geen pageerrors zijn. Bekijk schermafbeeldingen zelf.
-5. **Cacheversie ophogen** in `service-worker.js` (nu v19, volgende v20). index.html bevat die string niet meer.
+5. **Cacheversie ophogen** in `service-worker.js` (nu v20, volgende v21). index.html bevat die string niet meer.
 6. **Committen en pushen** naar main met user.name jmblom73 en `git -c push.negotiate=true push origin main`.
 7. **Live controleren**: na ongeveer 90 seconden `https://jmblom73.github.io/spaans-oefenen/service-worker.js?v=N` ophalen (de query omzeilt de cache van WebFetch) en kijken of de nieuwe CACHE-naam er staat.
 8. **Melden** aan de eigenaar: app op de telefoon helemaal sluiten en opnieuw openen met internet.
