@@ -10,6 +10,7 @@ Spaans Oefenen is een installeerbare web-app (PWA) waarmee de eigenaar, een Nede
 | --- | --- |
 | Live adres | [jmblom73.github.io/spaans-oefenen](https://jmblom73.github.io/spaans-oefenen/) |
 | Repository | [github.com/jmblom73/spaans-oefenen](https://github.com/jmblom73/spaans-oefenen) (openbaar, branch main, GitHub Pages) |
+| Briefing | Ook als Claude-document: [Briefing Spaans Oefenen](https://claude.ai/artifact/HGReN5tHQUKrvdEuauXrG9), gelijk aan dit bestand |
 | Laatste commit | zie GitHub (20-12-2026) |
 | Cacheversie service worker | spaans-oefenen-v15 |
 | Opslagsleutel in de browser | spaans\_oefenen\_v1 (localStorage) |
@@ -43,6 +44,7 @@ De hele app zit in één bestand, `index.html` (ongeveer 267 kB): HTML, CSS en J
 | service-worker.js | Offline cache; bovenaan `const CACHE='spaans-oefenen-vN'` en de lijst `ASSETS` |
 | manifest.json | Naam, kleuren, start\_url, icon-192.png en icon-512.png |
 | LICENSE | Alle rechten voorbehouden, jmblom73 |
+| CLAUDE.md | Deze briefing, voor Claude |
 | menumuziek.mp3 | Menumuziek *Fuego Mental*, eigen nummer van de eigenaar (96 kbps, 2:27, 1,8 MB) |
 | \*.jpeg | Negen plaatjes (verkleind tot max. 1200 px, samen ongeveer 1,4 MB) |
 | Gemini\_Generated\_Gif\_….gif | Niet gebruikt in de app; mag blijven staan |
@@ -139,4 +141,4 @@ De eigenaar heeft nog niet gekozen; bied deze aan als meerkeuzevraag.
 - Meer lessen of gesprekken voor Avanzado (nu 5 lessen en 3 gesprekken).
 - Het ongebruikte GIF-bestand uit de repo verwijderen (alleen op verzoek).
 - Menumuziek ook op andere tabbladen (zachter, pauze tijdens uitspraak) of standaard uit: aangeboden, nog niet gekozen.
-- Het Claude-document met deze briefing gelijk trekken met dit bestand; dit bestand in de repo is de nieuwste versie.
+- Bij elke wijziging dit bestand en het Claude-document met de briefing gelijk houden.
