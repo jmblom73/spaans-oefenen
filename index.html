@@ -158,6 +158,18 @@
     .example-row > button, .dlg-line > button { flex: 0 0 auto; padding: 4px 8px; min-height: 32px; }
     .lesson-q { border-top: 1px dashed var(--border); padding: 10px 0 4px; }
     .lq-opt.wrong { background: #f6d5cf; border-color: #c0392b; color: #7a1f14; }
+    .quiz-opt.wrong { background: #f6d5cf; border-color: #c0392b; color: #7a1f14; }
+    .quiz-opt:disabled { opacity: 1; cursor: default; }
+    .quiz-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .quiz-head select { max-width: 100%; }
+    .mode-row { margin-top: 10px; }
+    .build-line { min-height: 48px; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border: 2px dashed var(--border); border-radius: 12px; margin-bottom: 8px; align-items: center; }
+    .build-pool { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { padding: 6px 10px; min-height: 36px; border-radius: 999px; }
+    .action-row.accent-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .action-row.accent-row > .accent-btn, .accent-btn { flex: 0 0 auto !important; width: auto !important; min-width: 38px; min-height: 36px; padding: 4px 8px; }
+    @media (max-width: 640px) { .write-card .badge-img { display: none; } .write-card { display: block; } }
+    .chip.picked { background: var(--surface-2); }
     .lq-opt:disabled { opacity: 1; cursor: default; }
     .offline-guide h4 { margin: 14px 0 6px; font-size: 0.95rem; }
     .offline-guide ol { margin: 0 0 8px; padding-left: 1.3em; display: grid; gap: 6px; }
@@ -759,9 +771,66 @@
     ];
 
     const WRITE_ITEMS = [
-      { nl: "Een kaartje voor de trein naar Madrid, alstublieft.", model: "Un billete para el tren a Madrid, por favor." },
-      { nl: "Waar is mijn mobiel?", model: "¿Dónde está mi móvil?" },
-      { nl: "Spreken we om negen uur af op het plein?", model: "¿Quedamos a las nueve en la plaza?" }
+      { level: "Starter", nl: "Een kaartje voor de trein naar Madrid, alstublieft.", model: "Un billete para el tren a Madrid, por favor.", alt: ["Un billete de tren para Madrid, por favor.", "Un billete de tren a Madrid, por favor.", "Un billete para Madrid, por favor."] },
+      { level: "Starter", nl: "Waar is mijn mobiel?", model: "¿Dónde está mi móvil?" },
+      { level: "Starter", nl: "Ik heet Anna en ik kom uit Nederland.", model: "Me llamo Anna y soy de Holanda.", alt: ["Me llamo Anna y soy de los Países Bajos.", "Me llamo Anna y soy de Países Bajos.", "Me llamo Anna y vengo de Holanda."] },
+      { level: "Starter", nl: "Twee koffie met melk, alstublieft.", model: "Dos cafés con leche, por favor." },
+      { level: "Starter", nl: "Hoeveel kost het?", model: "¿Cuánto cuesta?", alt: ["¿Cuánto es?", "¿Cuánto vale?"] },
+      { level: "Starter", nl: "De rekening, alstublieft.", model: "La cuenta, por favor." },
+      { level: "Starter", nl: "Ik begrijp het niet.", model: "No entiendo.", alt: ["No lo entiendo."] },
+      { level: "Starter", nl: "Kunt u dat herhalen, alstublieft?", model: "¿Puede repetir, por favor?", alt: ["¿Puede repetirlo, por favor?"] },
+      { level: "Starter", nl: "Waar is het toilet?", model: "¿Dónde está el baño?", alt: ["¿Dónde está el servicio?", "¿Dónde están los servicios?"] },
+      { level: "Starter", nl: "Ik heb een reservering op naam van Jansen.", model: "Tengo una reserva a nombre de Jansen." },
+      { level: "Starter", nl: "Het is vandaag erg warm.", model: "Hoy hace mucho calor.", alt: ["Hace mucho calor hoy."] },
+      { level: "Starter", nl: "Mijn zus woont in Valencia.", model: "Mi hermana vive en Valencia." },
+      { level: "Starter", nl: "Ik heb honger.", model: "Tengo hambre.", alt: ["Yo tengo hambre."] },
+      { level: "Starter", nl: "Hoe laat vertrekt de bus?", model: "¿A qué hora sale el autobús?", alt: ["¿A qué hora sale el bus?"] },
+      { level: "Starter", nl: "Ik ben dol op Spanje.", model: "Me encanta España." },
+      { level: "Starter", nl: "Is er een apotheek in de buurt?", model: "¿Hay una farmacia cerca?", alt: ["¿Hay una farmacia por aquí?", "¿Hay alguna farmacia cerca?"] },
+      { level: "Starter", nl: "We gaan morgen naar het strand.", model: "Mañana vamos a la playa.", alt: ["Vamos a la playa mañana.", "Mañana nos vamos a la playa.", "Mañana iremos a la playa."] },
+      { level: "Starter", nl: "Mijn moeder is vijftig jaar.", model: "Mi madre tiene cincuenta años." },
+      { level: "Starter", nl: "Ik spreek een beetje Spaans.", model: "Hablo un poco de español.", alt: ["Yo hablo un poco de español.", "Hablo un poco español."] },
+      { level: "Starter", nl: "Een tafel voor vier, alstublieft.", model: "Una mesa para cuatro, por favor." },
+      { level: "Gevorderd", nl: "Spreken we om negen uur af op het plein?", model: "¿Quedamos a las nueve en la plaza?", alt: ["¿Quedamos en la plaza a las nueve?"] },
+      { level: "Gevorderd", nl: "Vandaag hebben we het museum bezocht.", model: "Hoy hemos visitado el museo.", alt: ["Hemos visitado el museo hoy."] },
+      { level: "Gevorderd", nl: "Gisteren aten we bij mijn schoonouders.", model: "Ayer comimos en casa de mis suegros.", alt: ["Ayer cenamos en casa de mis suegros."] },
+      { level: "Gevorderd", nl: "Vorig jaar gingen we naar Sevilla.", model: "El año pasado fuimos a Sevilla.", alt: ["Fuimos a Sevilla el año pasado."] },
+      { level: "Gevorderd", nl: "Morgen gaat het regenen.", model: "Mañana va a llover.", alt: ["Mañana lloverá.", "Va a llover mañana."] },
+      { level: "Gevorderd", nl: "Ik sta elke dag om zeven uur op.", model: "Me levanto todos los días a las siete.", alt: ["Todos los días me levanto a las siete.", "Me levanto cada día a las siete."] },
+      { level: "Gevorderd", nl: "De trein heeft een half uur vertraging.", model: "El tren tiene media hora de retraso.", alt: ["El tren lleva media hora de retraso."] },
+      { level: "Gevorderd", nl: "Ik ben mijn paspoort kwijt.", model: "He perdido el pasaporte.", alt: ["He perdido mi pasaporte."] },
+      { level: "Gevorderd", nl: "Dit cadeau is voor jou.", model: "Este regalo es para ti." },
+      { level: "Starter", nl: "Bedankt voor alles.", model: "Gracias por todo." },
+      { level: "Gevorderd", nl: "De sleutels? Die heb ik op tafel gelegd.", model: "¿Las llaves? Las he dejado en la mesa.", alt: ["¿Las llaves? Las he puesto en la mesa.", "¿Las llaves? Las he dejado sobre la mesa.", "¿Las llaves? Las he puesto sobre la mesa."] },
+      { level: "Gevorderd", nl: "Kom eten, het eten is klaar! (tegen jullie)", model: "¡Venid a comer, la comida está lista!", alt: ["¡Venid a comer, que la comida está lista!", "¡Venid a comer, ya está la comida!"] },
+      { level: "Gevorderd", nl: "Ik mis mijn familie heel erg.", model: "Echo mucho de menos a mi familia.", alt: ["Echo de menos a mi familia."] },
+      { level: "Gevorderd", nl: "Mag ik met de kaart betalen?", model: "¿Puedo pagar con tarjeta?" },
+      { level: "Gevorderd", nl: "De airco op de kamer doet het niet.", model: "El aire acondicionado de la habitación no funciona.", alt: ["El aire acondicionado en la habitación no funciona.", "El aire acondicionado de la habitación no va."] },
+      { level: "Gevorderd", nl: "Mijn hoofd doet pijn en ik heb koorts.", model: "Me duele la cabeza y tengo fiebre." },
+      { level: "Gevorderd", nl: "Wat gaan jullie met Kerst doen?", model: "¿Qué vais a hacer en Navidad?", alt: ["¿Qué vais a hacer por Navidad?", "¿Qué vais a hacer en Navidades?"] },
+      { level: "Gevorderd", nl: "Ben je weleens in Granada geweest?", model: "¿Has estado alguna vez en Granada?", alt: ["¿Alguna vez has estado en Granada?", "¿Has estado en Granada alguna vez?"] },
+      { level: "Gevorderd", nl: "We zijn het met jullie eens.", model: "Estamos de acuerdo con vosotros." },
+      { level: "Avanzado", nl: "Laat het me weten als je er bent.", model: "Avísame cuando llegues.", alt: ["Avísame cuando estés allí.", "Avísame cuando llegues allí.", "Dime algo cuando llegues."] },
+      { level: "Avanzado", nl: "Ik hoop dat jullie een goede reis hebben.", model: "Espero que tengáis buen viaje.", alt: ["Espero que tengáis un buen viaje."] },
+      { level: "Avanzado", nl: "Hopelijk is het morgen mooi weer.", model: "Ojalá haga buen tiempo mañana.", alt: ["Ojalá mañana haga buen tiempo."] },
+      { level: "Avanzado", nl: "Ik wil dat je naar de bruiloft komt.", model: "Quiero que vengas a la boda." },
+      { level: "Avanzado", nl: "Bel me zodra je op het vliegveld bent.", model: "Llámame en cuanto estés en el aeropuerto.", alt: ["Llámame en cuanto llegues al aeropuerto."] },
+      { level: "Avanzado", nl: "Als ik meer tijd had, zou ik vaker naar Spanje gaan.", model: "Si tuviera más tiempo, iría a España más a menudo.", alt: ["Si tuviera más tiempo, iría más a España.", "Si tuviera más tiempo, iría más a menudo a España.", "Si tuviera más tiempo, iría a España con más frecuencia.", "Si tuviese más tiempo, iría a España más a menudo."] },
+      { level: "Avanzado", nl: "Toen ik klein was, gingen we elke zomer naar zee.", model: "Cuando era pequeño, íbamos al mar todos los veranos.", alt: ["Cuando era pequeña, íbamos al mar todos los veranos.", "Cuando era pequeño, íbamos a la playa todos los veranos.", "Cuando era pequeña, íbamos a la playa todos los veranos."] },
+      { level: "Avanzado", nl: "We waren aan het eten toen de telefoon ging.", model: "Estábamos comiendo cuando sonó el teléfono.", alt: ["Comíamos cuando sonó el teléfono."] },
+      { level: "Avanzado", nl: "Ook al regent het, we gaan wandelen.", model: "Aunque llueva, vamos a pasear.", alt: ["Aunque llueva, iremos a pasear.", "Aunque llueve, vamos a pasear.", "Aunque llueva, vamos a dar un paseo."] },
+      { level: "Avanzado", nl: "Zou u me kunnen helpen?", model: "¿Podría ayudarme?", alt: ["¿Me podría ayudar?", "¿Podría usted ayudarme?"] },
+      { level: "Avanzado", nl: "Ik zou graag een tafel voor zes reserveren.", model: "Me gustaría reservar una mesa para seis.", alt: ["Quisiera reservar una mesa para seis.", "Me gustaría reservar una mesa para seis personas."] },
+      { level: "Avanzado", nl: "Het is de moeite waard om Ronda te bezoeken.", model: "Merece la pena visitar Ronda.", alt: ["Vale la pena visitar Ronda."] },
+      { level: "Avanzado", nl: "Je hoeft niet te reserveren.", model: "No hace falta reservar.", alt: ["No tienes que reservar.", "No necesitas reservar.", "No hace falta que reserves."] },
+      { level: "Avanzado", nl: "Ik geef toe dat ik me vergist heb.", model: "Reconozco que me he equivocado.", alt: ["Reconozco que me equivoqué."] },
+      { level: "Avanzado", nl: "Ik ben blij dat je hier bent.", model: "Me alegro de que estés aquí.", alt: ["Me alegra que estés aquí."] },
+      { level: "Avanzado", nl: "Ondanks de hitte hebben we erg genoten.", model: "A pesar del calor, disfrutamos mucho.", alt: ["A pesar del calor, hemos disfrutado mucho."] },
+      { level: "Avanzado", nl: "Houd er rekening mee dat ze op zondag dicht zijn.", model: "Ten en cuenta que los domingos cierran.", alt: ["Ten en cuenta que cierran los domingos."] },
+      { level: "Avanzado", nl: "Mijn paspoort verloopt in maart; ik moet het verlengen.", model: "Mi pasaporte caduca en marzo; tengo que renovarlo.", alt: ["Mi pasaporte caduca en marzo; lo tengo que renovar."] },
+      { level: "Avanzado", nl: "Het is niet zeker dat ze op tijd komen.", model: "No es seguro que lleguen a tiempo." },
+      { level: "Avanzado", nl: "Als ik jou was, zou ik het nemen.", model: "Si fuera tú, lo cogería.", alt: ["Yo que tú, lo cogería.", "Si yo fuera tú, lo cogería."] },
+      { level: "Avanzado", nl: "Wanneer je maar wilt, ben je hier welkom.", model: "Cuando quieras, aquí tienes tu casa.", alt: ["Cuando quieras, eres bienvenido aquí.", "Cuando quieras, aquí eres bienvenido.", "Cuando quieras, eres bienvenida aquí.", "Cuando quieras, aquí eres bienvenida."] }
     ];
 
     const DEFAULT_STATE = {
@@ -777,6 +846,10 @@
       quizScore: 0,
       quizTotal: 0,
       writeIndex: 0,
+      writePos: {},
+      quizMode: "es-nl",
+      quizTema: "all",
+      wrongIds: [],
       customWords: [],
       copyrightName: "Gebruiker",
       licenseType: "cc-by-nc"
@@ -1000,26 +1073,72 @@
           }).join("")}
         `;
       } else if (state.tab === "oefenen") {
-        if (!currentQuiz) buildQuiz();
-        const wItem = WRITE_ITEMS[state.writeIndex % WRITE_ITEMS.length];
+        if (!currentQuiz || currentQuiz.level !== state.level) buildQuiz();
+        if (!currentBuild || currentBuild.level !== state.level) buildSentence();
+        const levelThemes = THEMES.filter(th => th.level === state.level);
+        const wrongN = (state.wrongIds || []).length;
+        const q = currentQuiz;
+        const ask = q.mode === "nl-es" ? q.target.nl : q.target.es;
+        const answer = q.mode === "nl-es" ? q.target.es : q.target.nl;
+        const wItems = WRITE_ITEMS.filter(w => w.level === state.level);
+        const wPos = ((state.writePos || {})[state.level] || 0) % wItems.length;
+        const wItem = wItems[wPos];
+        const b = currentBuild;
         main.innerHTML = `
           <div class="card">
-            <span class="pill">Quiz • Score ${state.quizScore}/${state.quizTotal}</span>
-            <h3 style="margin:8px 0;">Wat betekent: <em>${currentQuiz.target.es}</em>?</h3>
-            <div class="grid-2" id="quiz-opts">${currentQuiz.opts.map(o => `<button type="button" class="quiz-opt" data-val="${o.replace(/"/g, "&quot;")}">${o}</button>`).join("")}</div>
-            <div id="quiz-fb" class="feedback hidden"></div>
-            <div class="action-row" style="margin-top:10px;"><button type="button" id="btn-quiz-next">Nieuwe vraag →</button></div>
+            <div class="quiz-head">
+              <span class="pill">Quiz • Score ${state.quizScore}/${state.quizTotal}</span>
+              <select id="quiz-tema" aria-label="Thema voor de quiz">
+                <option value="all" ${state.quizTema === "all" ? "selected" : ""}>Alle thema's (${state.level})</option>
+                ${levelThemes.map(th => `<option value="${th.id}" ${state.quizTema === th.id ? "selected" : ""}>${th.emoji} ${th.label}</option>`).join("")}
+                ${wrongN ? `<option value="fouten" ${state.quizTema === "fouten" ? "selected" : ""}>❌ Mijn fouten (${wrongN})</option>` : ""}
+              </select>
+            </div>
+            <div class="action-row mode-row">
+              ${[["es-nl", "Spaans → NL"], ["nl-es", "NL → Spaans"], ["luister", "🎧 Luisteren"]].map(([m, lbl]) => `<button type="button" class="quiz-mode ${state.quizMode === m ? "primary" : ""}" data-mode="${m}">${lbl}</button>`).join("")}
+            </div>
+            ${q.mode === "luister"
+              ? `<h3 style="margin:10px 0;">Wat hoor je? <button type="button" id="btn-quiz-listen" class="primary">🔊 Speel af</button></h3>`
+              : `<h3 style="margin:10px 0;">${q.mode === "nl-es" ? "Hoe zeg je in het Spaans:" : "Wat betekent:"} <em>${ask}</em>?</h3>`}
+            <div class="grid-2" id="quiz-opts">${q.opts.map(o => {
+              let cls = "";
+              if (q.chosen !== undefined) { if (o === answer) cls = "emerald"; else if (o === q.chosen) cls = "wrong"; }
+              return `<button type="button" class="quiz-opt ${cls}" data-val="${o.replace(/"/g, "&quot;")}" ${q.chosen !== undefined ? "disabled" : ""}>${o}</button>`;
+            }).join("")}</div>
+            ${q.chosen !== undefined ? `<div class="feedback ${q.chosen === answer ? "ok" : "err"}">${q.chosen === answer ? "✓ Goed gedaan!" : `Juiste antwoord: <strong>${answer}</strong>`}<br><strong>${q.target.es}</strong> = ${q.target.nl}${q.target.ex ? `<br><span>${q.target.ex}</span><br><span class="muted">${q.target.exNl || ""}</span>` : ""}</div>` : ""}
+            <div class="action-row" style="margin-top:10px;">
+              ${q.chosen !== undefined ? `<button type="button" id="btn-quiz-say">🔊 Uitspraak</button>` : ""}
+              <button type="button" id="btn-quiz-next" class="${q.chosen !== undefined ? "primary" : ""}">Nieuwe vraag →</button>
+              ${wrongN ? `<button type="button" id="btn-wrong-clear">Foutenlijst wissen</button>` : ""}
+            </div>
           </div>
-          <div class="card row-flex">
+
+          <div class="card">
+            <h3 style="margin:0 0 4px;">🧩 Zin bouwen</h3>
+            ${b ? `
+            <p class="muted" style="margin:0 0 8px;">Tik de woorden in de goede volgorde: <strong>${b.nl}</strong></p>
+            <div class="build-line" id="build-line">${b.picked.length ? b.picked.map((ti, i) => `<button type="button" class="chip picked" data-i="${i}">${b.tokens[ti]}</button>`).join("") : `<span class="muted">Tik hieronder op de woorden…</span>`}</div>
+            <div class="build-pool">${b.order.map(ti => b.picked.includes(ti) ? "" : `<button type="button" class="chip" data-t="${ti}">${b.tokens[ti]}</button>`).join("")}</div>
+            ${b.result ? `<div class="feedback ${b.result === "ok" ? "ok" : "err"}">${b.result === "ok" ? "✓ Helemaal goed!" : "Nog niet goed."} <br><strong>${b.tokens.join(" ")}</strong></div>` : ""}
+            <div class="action-row" style="margin-top:8px;">
+              <button type="button" class="primary" id="btn-build-check" ${b.picked.length !== b.tokens.length || b.result ? "disabled" : ""}>Controleer</button>
+              <button type="button" id="btn-build-reset">↺ Opnieuw</button>
+              <button type="button" id="btn-build-say">🔊</button>
+              <button type="button" id="btn-build-next">Volgende zin →</button>
+            </div>` : `<p class="muted">Geen zinnen voor dit thema.</p>`}
+          </div>
+
+          <div class="card row-flex write-card">
             <img class="badge-img" src="Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg" alt="Notitieboek" />
-            <div style="flex:1;">
-              <h3 style="margin:0 0 4px;">Schrijven</h3>
-              <p class="muted" style="margin:0 0 8px;">Vertaal: ${wItem.nl}</p>
-              <div class="action-row" style="margin-bottom:8px;">${["á","é","í","ó","ú","ñ","¿","¡"].map(ch => `<button type="button" class="accent-btn" data-ch="${ch}">${ch}</button>`).join("")}</div>
+            <div style="flex:1;min-width:0;">
+              <h3 style="margin:0 0 4px;">✍️ Vertalen <span class="pill">${wPos + 1} / ${wItems.length}</span></h3>
+              <p style="margin:0 0 8px;">Vertaal: <strong>${wItem.nl}</strong></p>
+              <div class="action-row accent-row" style="margin-bottom:8px;">${["á","é","í","ó","ú","ñ","ü","¿","¡"].map(ch => `<button type="button" class="accent-btn" data-ch="${ch}">${ch}</button>`).join("")}</div>
               <textarea id="write-in" rows="2" placeholder="Typ je Spaanse zin..."></textarea>
               <div class="action-row" style="margin-top:8px;">
                 <button type="button" class="primary" id="btn-write-check">Controleer</button>
-                <button type="button" id="btn-write-next">Volgende zin</button>
+                <button type="button" id="btn-write-hint">Hint</button>
+                <button type="button" id="btn-write-next">Volgende zin →</button>
               </div>
               <div id="write-fb" class="feedback hidden"></div>
             </div>
@@ -1049,7 +1168,7 @@
         `;
       } else if (state.tab === "telefoon") {
         const manifest = JSON.stringify({"name": "Spaans Oefenen", "short_name": "Spaans", "id": "./", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#FDF8F2", "theme_color": "#B84A39", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, null, 2);
-        const sw = `const CACHE='spaans-oefenen-v11';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+        const sw = `const CACHE='spaans-oefenen-v12';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
         main.innerHTML = `
           <div class="card offline-guide">
             <h3 style="margin:0 0 8px;">📱 Offline gebruiken op je telefoon</h3>
@@ -1094,13 +1213,52 @@
       bindDynamic();
     }
 
+    let currentBuild = null;
+    function quizPool() {
+      const all = allWords();
+      if (state.quizTema === "fouten") {
+        const w = all.filter(x => (state.wrongIds || []).includes(x.id));
+        if (w.length) return w;
+        state.quizTema = "all";
+      }
+      const lvl = all.filter(w => w.level === state.level);
+      if (state.quizTema !== "all") {
+        const th = lvl.filter(w => themeOf(w) === state.quizTema);
+        if (th.length) return th;
+        state.quizTema = "all";
+      }
+      return lvl.length ? lvl : all;
+    }
+    function pickDistinct(pool, key, first, n) {
+      const set = new Set([first]);
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      for (const w of shuffled) { if (set.size >= n) break; set.add(w[key]); }
+      return Array.from(set);
+    }
     function buildQuiz() {
-      const levelPool = allWords().filter(w => w.level === state.level);
-      const pool = new Set(levelPool.map(w => w.nl)).size >= 4 ? levelPool : allWords();
+      const pool = quizPool();
       const target = pool[Math.floor(Math.random() * pool.length)];
-      const set = new Set([target.nl]);
-      while (set.size < 4) set.add(pool[Math.floor(Math.random() * pool.length)].nl);
-      currentQuiz = { target, opts: Array.from(set).sort(() => Math.random() - 0.5), done: false };
+      const mode = state.quizMode || "es-nl";
+      const key = mode === "nl-es" ? "es" : "nl";
+      const sameTheme = allWords().filter(w => w.tema === target.tema && w.id !== target.id);
+      const levelPool = allWords().filter(w => w.level === target.level && w.id !== target.id);
+      let opts = pickDistinct(sameTheme, key, target[key], 4);
+      if (opts.length < 4) opts = Array.from(new Set([...opts, ...pickDistinct(levelPool, key, target[key], 4)])).slice(0, 4);
+      currentQuiz = { target, mode, level: state.level, opts: opts.sort(() => Math.random() - 0.5) };
+    }
+    function buildSentence() {
+      const pool = quizPool().filter(w => w.ex && w.ex.split(" ").length >= 3 && w.ex.split(" ").length <= 10 && w.exNl);
+      if (!pool.length) { currentBuild = null; return; }
+      const w = pool[Math.floor(Math.random() * pool.length)];
+      const tokens = w.ex.split(" ");
+      let order = tokens.map((_, i) => i);
+      for (let k = 0; k < 5; k++) { order.sort(() => Math.random() - 0.5); if (order.some((v, i) => tokens[v] !== tokens[i])) break; }
+      currentBuild = { word: w, tokens, order, picked: [], result: null, nl: w.exNl, level: state.level };
+    }
+    function normAnswer(s, keepAccents) {
+      let x = (s || "").toLowerCase().replace(/[¿?¡!.,;:"«»()—-]/g, " ").replace(/\s+/g, " ").trim();
+      if (!keepAccents) x = x.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return x;
     }
 
     function copyText(txt, label) {
@@ -1150,29 +1308,78 @@
       }));
 
       document.querySelectorAll(".quiz-opt").forEach(b => b.addEventListener("click", () => {
-        if (!currentQuiz || currentQuiz.done) return;
-        currentQuiz.done = true; state.quizTotal += 1;
-        const fb = document.getElementById("quiz-fb");
-        fb.classList.remove("hidden", "ok", "err");
-        if (b.dataset.val === currentQuiz.target.nl) {
-          state.quizScore += 1; fb.classList.add("ok"); fb.textContent = "✓ Goed gedaan!";
-        } else {
-          fb.classList.add("err"); fb.textContent = `Juiste antwoord: ${currentQuiz.target.nl}`;
+        const q = currentQuiz;
+        if (!q || q.chosen !== undefined) return;
+        const answer = q.mode === "nl-es" ? q.target.es : q.target.nl;
+        q.chosen = b.dataset.val; state.quizTotal += 1;
+        state.wrongIds = state.wrongIds || [];
+        if (q.chosen === answer) {
+          state.quizScore += 1;
+          if (state.quizTema === "fouten") state.wrongIds = state.wrongIds.filter(id => id !== q.target.id);
+        } else if (!state.wrongIds.includes(q.target.id)) {
+          state.wrongIds.push(q.target.id);
         }
-        saveState();
+        saveState(); render();
       }));
-      document.getElementById("btn-quiz-next")?.addEventListener("click", () => { buildQuiz(); render(); });
+      document.getElementById("btn-quiz-next")?.addEventListener("click", () => {
+        buildQuiz(); render();
+        if (currentQuiz.mode === "luister") speakEs(currentQuiz.target.es, 0.9);
+      });
+      document.getElementById("btn-quiz-listen")?.addEventListener("click", () => speakEs(currentQuiz.target.es, 0.9));
+      document.getElementById("btn-quiz-say")?.addEventListener("click", () => speakEs(currentQuiz.target.es, 0.9));
+      document.getElementById("btn-wrong-clear")?.addEventListener("click", () => {
+        state.wrongIds = []; if (state.quizTema === "fouten") state.quizTema = "all"; saveState(); buildQuiz(); render();
+      });
+      document.getElementById("quiz-tema")?.addEventListener("change", e => { state.quizTema = e.target.value; saveState(); buildQuiz(); buildSentence(); render(); });
+      document.querySelectorAll(".quiz-mode").forEach(b => b.addEventListener("click", () => {
+        state.quizMode = b.dataset.mode; saveState(); buildQuiz(); render();
+        if (state.quizMode === "luister") speakEs(currentQuiz.target.es, 0.9);
+      }));
+      document.querySelectorAll(".build-pool .chip").forEach(c => c.addEventListener("click", () => { if (!currentBuild.result) { currentBuild.picked.push(Number(c.dataset.t)); render(); } }));
+      document.querySelectorAll(".build-line .chip").forEach(c => c.addEventListener("click", () => { if (!currentBuild.result) { currentBuild.picked.splice(Number(c.dataset.i), 1); render(); } }));
+      document.getElementById("btn-build-check")?.addEventListener("click", () => {
+        const b = currentBuild; const built = b.picked.map(i => b.tokens[i]).join(" ");
+        b.result = built === b.tokens.join(" ") ? "ok" : "err";
+        if (b.result === "ok") { state.quizScore += 1; } state.quizTotal += 1; saveState(); render();
+      });
+      document.getElementById("btn-build-reset")?.addEventListener("click", () => { currentBuild.picked = []; currentBuild.result = null; render(); });
+      document.getElementById("btn-build-say")?.addEventListener("click", () => currentBuild && speakEs(currentBuild.word.ex, 0.9));
+      document.getElementById("btn-build-next")?.addEventListener("click", () => { buildSentence(); render(); });
 
       document.querySelectorAll(".accent-btn").forEach(b => b.addEventListener("click", () => {
         const ta = document.getElementById("write-in");
-        if (ta) { ta.value += b.dataset.ch; ta.focus(); }
+        if (ta) {
+          const s = ta.selectionStart ?? ta.value.length, e = ta.selectionEnd ?? ta.value.length;
+          ta.value = ta.value.slice(0, s) + b.dataset.ch + ta.value.slice(e);
+          ta.focus(); ta.setSelectionRange(s + 1, s + 1);
+        }
       }));
+      const curWrite = () => { const items = WRITE_ITEMS.filter(w => w.level === state.level); return items[((state.writePos || {})[state.level] || 0) % items.length]; };
       document.getElementById("btn-write-check")?.addEventListener("click", () => {
-        const item = WRITE_ITEMS[state.writeIndex % WRITE_ITEMS.length];
+        const item = curWrite();
         const fb = document.getElementById("write-fb");
-        fb.className = "feedback ok"; fb.textContent = `Modelantwoord: ${item.model}`;
+        const input = document.getElementById("write-in").value;
+        const goods = [item.model, ...(item.alt || [])];
+        fb.classList.remove("hidden", "ok", "err");
+        if (!input.trim()) { fb.classList.add("err"); fb.textContent = "Typ eerst je zin."; return; }
+        if (goods.some(g => normAnswer(g, true) === normAnswer(input, true))) {
+          fb.classList.add("ok"); fb.innerHTML = `✓ Helemaal goed!<br>Model: <strong>${item.model}</strong>`;
+        } else if (goods.some(g => normAnswer(g) === normAnswer(input))) {
+          fb.classList.add("ok"); fb.innerHTML = `Bijna goed: let op de accenten.<br>Model: <strong>${item.model}</strong>`;
+        } else {
+          fb.classList.add("err"); fb.innerHTML = `Vergelijk met het model: <strong>${item.model}</strong>${item.alt && item.alt.length ? `<br><span class="muted">Ook goed: ${item.alt.join(" / ")}</span>` : ""}<br><span class="muted">Andere woorden kunnen ook goed zijn.</span>`;
+        }
       });
-      document.getElementById("btn-write-next")?.addEventListener("click", () => { state.writeIndex += 1; saveState(); render(); });
+      document.getElementById("btn-write-hint")?.addEventListener("click", () => {
+        const item = curWrite(); const fb = document.getElementById("write-fb");
+        const words = item.model.split(" ");
+        fb.classList.remove("hidden", "err"); fb.classList.add("ok");
+        fb.textContent = `Hint: ${words.slice(0, Math.ceil(words.length / 3)).join(" ")} …`;
+      });
+      document.getElementById("btn-write-next")?.addEventListener("click", () => {
+        state.writePos = { ...(state.writePos || {}), [state.level]: ((state.writePos || {})[state.level] || 0) + 1 };
+        saveState(); render();
+      });
 
       document.querySelectorAll(".btn-ex-speak").forEach(b => b.addEventListener("click", () => speakEs(b.dataset.text, 0.9)));
       document.querySelectorAll(".btn-dlg-play").forEach(b => b.addEventListener("click", () => {
