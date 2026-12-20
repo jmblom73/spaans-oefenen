@@ -36,7 +36,7 @@ Antwoord altijd in het Nederlands, in gewone woorden. De eigenaar weet weinig va
 
 ## Opbouw van de code
 
-De hele app zit in één bestand, `index.html` (ongeveer 278 kB): HTML, CSS en JavaScript samen, zonder bouwstap of bibliotheken. Er is geen build.py en geen aparte databestanden; het sjabloon van de skill is niet gebruikt.
+De hele app zit in één bestand, `index.html` (ongeveer 276 kB): HTML, CSS en JavaScript samen, zonder bouwstap of bibliotheken. Er is geen build.py en geen aparte databestanden; het sjabloon van de skill is niet gebruikt.
 
 | Bestand | Inhoud |
 | --- | --- |
