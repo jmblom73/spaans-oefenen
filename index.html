@@ -44,6 +44,7 @@
     html[data-font="sm"] { --font-scale: 0.9; }
     html[data-font="md"] { --font-scale: 1; }
     html[data-font="lg"] { --font-scale: 1.15; }
+    html[data-font="xl"] { --font-scale: 1.3; }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -166,6 +167,15 @@
     .build-line { min-height: 48px; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border: 2px dashed var(--border); border-radius: 12px; margin-bottom: 8px; align-items: center; }
     .build-pool { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { padding: 6px 10px; min-height: 36px; border-radius: 999px; }
+    .set-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .set-row:last-of-type { border-bottom: 0; }
+    .set-row > span, .set-row > label { font-weight: 700; }
+    .set-row select { max-width: 100%; }
+    .seg { display: inline-flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+    .seg-btn { border: 0 !important; border-radius: 0 !important; background: transparent; padding: 6px 10px; min-height: 36px; flex: 0 0 auto !important; width: auto !important; }
+    .seg-btn.active { background: var(--accent); color: #fff; }
+    .stats-table td:nth-child(n+2), .stats-table th:nth-child(n+2) { text-align: center; }
+    .danger-btn { color: #a5361f; }
     .action-row.accent-row { display: flex; flex-wrap: wrap; gap: 4px; }
     .action-row.accent-row > .accent-btn, .accent-btn { flex: 0 0 auto !important; width: auto !important; min-width: 38px; min-height: 36px; padding: 4px 8px; }
     @media (max-width: 640px) { .write-card .badge-img { display: none; } .write-card { display: block; } }
@@ -247,11 +257,6 @@
         </div>
       </div>
       <div class="controls">
-        <div class="font-group" role="group" aria-label="Lettergrootte">
-          <button type="button" data-font="sm">A-</button>
-          <button type="button" data-font="md" class="active">A</button>
-          <button type="button" data-font="lg">A+</button>
-        </div>
         <button type="button" id="btn-theme" aria-label="Licht of donker thema">🌙</button>
         <button type="button" id="btn-add-word" aria-label="Woord toevoegen">+<span class="add-label"> Woord</span></button>
       </div>
@@ -263,7 +268,7 @@
       <button type="button" data-tab="lessen">📘 Lessen</button>
       <button type="button" data-tab="oefenen">✍️ Oefenen</button>
       <button type="button" data-tab="gesprekken">💬 Gesprekken</button>
-      <button type="button" data-tab="telefoon">📱 Telefoon</button>
+      <button type="button" data-tab="telefoon">⚙️ Instellingen</button>
     </nav>
   </header>
 
@@ -851,12 +856,15 @@
       quizTema: "all",
       wrongIds: [],
       customWords: [],
-      copyrightName: "jmblom73"
+      copyrightName: "jmblom73",
+      speechRate: 1,
+      voiceName: ""
     };
 
     const VALID_TABS = ["inicio", "woorden", "lessen", "oefenen", "gesprekken", "telefoon"];
     let state = loadState();
     let esVoice = null;
+    let esVoices = [];
     let currentQuiz = null;
 
     function loadState() {
@@ -892,7 +900,9 @@
       }
       const syncVoices = () => {
         const voices = window.speechSynthesis.getVoices();
-        esVoice = voices.find(v => /es-ES/i.test(v.lang)) || voices.find(v => /^es/i.test(v.lang)) || null;
+        esVoices = voices.filter(v => /^es/i.test(v.lang));
+        esVoice = esVoices.find(v => v.name === state.voiceName) || voices.find(v => /es-ES/i.test(v.lang)) || esVoices[0] || null;
+        if (state.tab === "telefoon" && document.getElementById("set-voice") && !document.getElementById("set-voice").options.length) render();
         label.textContent = esVoice ? `${esVoice.lang}` : (voices.length ? "Standaardstem" : "Gereed");
       };
       syncVoices();
@@ -911,7 +921,7 @@
     function speakQueue(texts) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      texts.forEach(tx => { const u = new SpeechSynthesisUtterance(tx); u.lang = "es-ES"; u.rate = 0.95; if (esVoice) u.voice = esVoice; window.speechSynthesis.speak(u); });
+      texts.forEach(tx => { const u = new SpeechSynthesisUtterance(tx); u.lang = "es-ES"; u.rate = 0.95 * (state.speechRate || 1); if (esVoice) u.voice = esVoice; window.speechSynthesis.speak(u); });
     }
     function speakEs(text, rate = 1, statusId = "audio-status") {
       const statusEl = document.getElementById(statusId);
@@ -922,7 +932,7 @@
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "es-ES";
-      u.rate = rate;
+      u.rate = rate * (state.speechRate || 1);
       if (esVoice) u.voice = esVoice;
       u.onerror = () => {
         if (statusEl) statusEl.textContent = "Kon geen Spaanse stem afspelen; controleer je systeeminstellingen.";
@@ -935,7 +945,6 @@
       document.documentElement.dataset.theme = state.theme;
       document.documentElement.dataset.font = state.font;
       document.getElementById("btn-theme").textContent = state.theme === "dark" ? "☀️" : "🌙";
-      document.querySelectorAll(".font-group button").forEach(b => b.classList.toggle("active", b.dataset.font === state.font));
       document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
       document.querySelectorAll(".level-pills button").forEach(b => b.classList.toggle("active", b.dataset.level === state.level));
 
@@ -969,7 +978,7 @@
               <p style="margin:0 0 12px;">Reizen, familie en vrienden met es-ES-uitspraak en lokale voortgang.</p>
               <div class="action-row">
                 <button type="button" class="primary" data-jump="woorden">Start met woorden →</button>
-                <button type="button" data-jump="telefoon">📱 Op je telefoon</button>
+                <button type="button" data-jump="telefoon">⚙️ Instellingen &amp; telefoon</button>
               </div>
             </div>
           </div>
@@ -1170,7 +1179,36 @@
           : ready
             ? ["✅", "De app staat op dit toestel klaar en werkt ook zonder internet."]
             : ["⏳", "De app wordt op dit toestel klaargezet. Laat de pagina even open met internet en open hem daarna opnieuw."];
+        const allW = allWords();
+        const lvls = ["Starter", "Gevorderd", "Avanzado"];
+        const seg = (name, val, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" class="seg-btn ${String(val) === String(v) ? "active" : ""}" data-set="${name}" data-val="${v}">${l}</button>`).join("")}</div>`;
         main.innerHTML = `
+          <div class="card settings">
+            <h3 style="margin:0 0 4px;">🎨 Weergave</h3>
+            <div class="set-row"><span>Thema</span>${seg("theme", state.theme, [["light", "☀️ Licht"], ["dark", "🌙 Donker"]])}</div>
+            <div class="set-row"><span>Lettergrootte</span>${seg("font", state.font, [["sm", "Klein"], ["md", "Normaal"], ["lg", "Groot"], ["xl", "Extra groot"]])}</div>
+            <p class="muted" style="margin:6px 0 0;">Voorbeeld: <em>¿Dónde está la estación?</em> = Waar is het station?</p>
+          </div>
+          <div class="card settings">
+            <h3 style="margin:0 0 4px;">🔊 Uitspraak</h3>
+            <div class="set-row"><span>Snelheid</span>${seg("speechRate", state.speechRate || 1, [[0.75, "🐢 Langzaam"], [1, "Normaal"], [1.15, "Snel"]])}</div>
+            <div class="set-row"><label for="set-voice">Stem</label>
+              ${esVoices.length ? `<select id="set-voice">${esVoices.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}" ${esVoice && v.name === esVoice.name ? "selected" : ""}>${v.name} (${v.lang})</option>`).join("")}</select>` : `<span class="muted">Geen Spaanse stem gevonden. Installeer er een in de instellingen van je telefoon (Tekst-naar-spraak).</span>`}
+            </div>
+            <div class="action-row" style="margin-top:8px;"><button type="button" id="btn-voice-test">🔊 Test: ¡Hola! ¿Qué tal?</button></div>
+          </div>
+          <div class="card settings">
+            <h3 style="margin:0 0 4px;">📊 Voortgang</h3>
+            <table class="lesson-table stats-table"><thead><tr><th>Niveau</th><th>Woorden geoefend</th><th>Lessen</th></tr></thead><tbody>
+              ${lvls.map(L => { const w = allW.filter(x => x.level === L); const k = w.filter(x => state.known.includes(x.id)).length; const ls = LESSONS.filter(l => l.level === L); const d = ls.filter(l => state.doneLessons.includes(l.id)).length; return `<tr><td>${L}</td><td>${k} / ${w.length}</td><td>${d} / ${ls.length}</td></tr>`; }).join("")}
+            </tbody></table>
+            <p class="muted" style="margin:8px 0;">Quizscore: <strong>${state.quizScore}/${state.quizTotal}</strong> • Foutenlijst: <strong>${(state.wrongIds || []).length}</strong> ${(state.wrongIds || []).length === 1 ? "woord" : "woorden"} • Eigen woorden: <strong>${(state.customWords || []).length}</strong></p>
+            <div class="action-row">
+              <button type="button" id="btn-reset-score">Quizscore op 0</button>
+              <button type="button" id="btn-reset-wrong" ${(state.wrongIds || []).length ? "" : "disabled"}>Foutenlijst wissen</button>
+              <button type="button" id="open-reset" class="danger-btn">↺ Voortgang of alles wissen…</button>
+            </div>
+          </div>
           <div class="card offline-guide">
             <h3 style="margin:0 0 8px;">📱 De app op je telefoon</h3>
             <div class="feedback ${ready ? "ok" : ""}" style="margin:0 0 10px;">${status[0]} ${status[1]}${installed ? "<br>Je gebruikt de geïnstalleerde app." : ""}</div>
@@ -1265,6 +1303,17 @@
     function bindDynamic() {
       document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.jump; saveState(); render(); }));
       document.getElementById("open-reset")?.addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
+      document.querySelectorAll(".seg-btn").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.set; state[k] = k === "speechRate" ? Number(b.dataset.val) : b.dataset.val;
+        saveState(); applyPrefs(); render();
+        if (k === "speechRate") speakEs("¡Hola! ¿Qué tal?", 1);
+      }));
+      document.getElementById("set-voice")?.addEventListener("change", e => {
+        state.voiceName = e.target.value; esVoice = esVoices.find(v => v.name === state.voiceName) || esVoice; saveState(); speakEs("¡Hola! ¿Qué tal?", 1);
+      });
+      document.getElementById("btn-voice-test")?.addEventListener("click", () => speakEs("¡Hola! ¿Qué tal?", 1));
+      document.getElementById("btn-reset-score")?.addEventListener("click", () => { state.quizScore = 0; state.quizTotal = 0; saveState(); showToast("Quizscore op 0 gezet."); render(); });
+      document.getElementById("btn-reset-wrong")?.addEventListener("click", () => { state.wrongIds = []; if (state.quizTema === "fouten") state.quizTema = "all"; saveState(); showToast("Foutenlijst gewist."); render(); });
 
       document.getElementById("word-search")?.addEventListener("input", e => {
         state.search = e.target.value; state.cardIndex = 0; state.showBack = false; render();
@@ -1388,7 +1437,6 @@
 
     document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.tab; saveState(); render(); }));
     document.querySelectorAll(".level-pills button").forEach(b => b.addEventListener("click", () => { state.level = b.dataset.level; state.temaFilter = "all"; state.cardIndex = 0; state.showBack = false; saveState(); render(); }));
-    document.querySelectorAll(".font-group button").forEach(b => b.addEventListener("click", () => { state.font = b.dataset.font; saveState(); applyPrefs(); }));
     document.getElementById("btn-theme").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyPrefs(); });
     document.getElementById("btn-add-word").addEventListener("click", () => document.getElementById("add-word-modal").classList.add("open"));
     document.getElementById("close-add-word-modal").addEventListener("click", () => document.getElementById("add-word-modal").classList.remove("open"));
@@ -1414,7 +1462,7 @@
     });
 
     document.getElementById("reset-progress-only").addEventListener("click", () => {
-      state.known = []; state.doneLessons = []; state.quizScore = 0; state.quizTotal = 0; currentQuiz = null;
+      state.known = []; state.doneLessons = []; state.quizScore = 0; state.quizTotal = 0; state.wrongIds = []; state.writePos = {}; currentQuiz = null; currentBuild = null;
       saveState(); document.getElementById("reset-modal").classList.remove("open"); showToast("Voortgang gewist."); render();
     });
     document.getElementById("reset-all").addEventListener("click", () => {
