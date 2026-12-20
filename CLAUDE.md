@@ -35,7 +35,7 @@ Antwoord altijd in het Nederlands, in gewone woorden. De eigenaar weet weinig va
 
 ## Opbouw van de code
 
-De hele app zit in één bestand, `index.html` (ongeveer 264 kB): HTML, CSS en JavaScript samen, zonder bouwstap of bibliotheken. Er is geen build.py en geen aparte databestanden; het sjabloon van de skill is niet gebruikt.
+De hele app zit in één bestand, `index.html` (ongeveer 267 kB): HTML, CSS en JavaScript samen, zonder bouwstap of bibliotheken. Er is geen build.py en geen aparte databestanden; het sjabloon van de skill is niet gebruikt.
 
 | Bestand | Inhoud |
 | --- | --- |
@@ -83,7 +83,7 @@ Formaten in index.html:
 - **WRITE\_ITEMS**: `{level, nl, model, alt?:[…]}`, hooguit 4 alt’s. Goed = gelijk aan model of alt na weglaten van hoofdletters en leestekens; gelijk zonder accenten geeft “Bijna goed: let op de accenten”.
 - **Eigen woorden** van de gebruiker staan in `state.customWords` met tema `eigen` (Mijn woorden).
 
-Onderdelen per tabblad: Woorden (themakeuze per niveau, zoeken, flitskaart met voorbeeldzin en 🔊 Zin), Lessen (inklapbare lessen met uitleg, tabel, voorbeelden en 5 vragen), Oefenen (quiz per thema in drie richtingen met foutenlijst, zin bouwen uit voorbeeldzinnen, vertalen met accentknoppen en hint), Gesprekken (per niveau, per zin of hele gesprek afspelen, vertaling tonen), Instellingen (thema, lettergrootte, spreeksnelheid, stem, voortgangstabel, wissen, installatie-uitleg voor Android en iPhone).
+Onderdelen per tabblad: Inicio (banner, knoppen naar Woorden en Instellingen, knop 🎵 Muziek aan/uit, voortgang met Reset, dagelijkse tip, tegels naar de andere tabbladen), Woorden (themakeuze per niveau, zoeken, flitskaart met voorbeeldzin en 🔊 Zin), Lessen (inklapbare lessen met uitleg, tabel, voorbeelden en 5 vragen), Oefenen (quiz per thema in drie richtingen met foutenlijst, zin bouwen uit voorbeeldzinnen, vertalen met accentknoppen en hint), Gesprekken (per niveau, per zin of hele gesprek afspelen, vertaling tonen), Instellingen (thema, lettergrootte, menumuziek aan/uit en volume, spreeksnelheid, stem, voortgangstabel, wissen, installatie-uitleg voor Android en iPhone).
 
 ## Werkwijze bij wijzigingen
 
@@ -126,6 +126,7 @@ Deze problemen zijn eerder echt opgetreden; controleer ze bij elke wijziging.
 | Nepinhoud | 210 automatisch gegenereerde combinaties (“muy quedar”) stonden als woorden in de app | Nooit inhoud opvullen met gegenereerde varianten |
 | Bouwmateriaal voor anderen | Tabblad toonde uitleg om de app zelf online te zetten | Alleen inhoud voor gebruikers |
 | Grote plaatjes | 9 foto’s van samen 24 MB in de offline cache | Max. 1200 px, ongeveer 150 kB per stuk |
+| Geluid afspelen | Browsers blokkeren geluid zonder tik; mediabestanden uit een cache kunnen haperen bij range-verzoeken | Muziek pas starten na de eerste tik; mp3 via fetch als blob laden, 96 kbps |
 
 Verder: de spreekstem komt van het toestel; in een testbrowser zonder stemmen toont de app “Geen Spaanse stem gevonden”, dat is geen fout. Gebruik `find`-teksten in scripts precies zoals ze in het bestand staan; door eerdere wijzigingen kan inspringing verschillen.
 
@@ -137,3 +138,5 @@ De eigenaar heeft nog niet gekozen; bied deze aan als meerkeuzevraag.
 - Een nieuwe woordenronde naar ongeveer 2.000 woorden, achteraan in nieuwe of bestaande thema’s.
 - Meer lessen of gesprekken voor Avanzado (nu 5 lessen en 3 gesprekken).
 - Het ongebruikte GIF-bestand uit de repo verwijderen (alleen op verzoek).
+- Menumuziek ook op andere tabbladen (zachter, pauze tijdens uitspraak) of standaard uit: aangeboden, nog niet gekozen.
+- Het Claude-document met deze briefing gelijk trekken met dit bestand; dit bestand in de repo is de nieuwste versie.
