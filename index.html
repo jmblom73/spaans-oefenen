@@ -851,8 +851,7 @@
       quizTema: "all",
       wrongIds: [],
       customWords: [],
-      copyrightName: "Gebruiker",
-      licenseType: "cc-by-nc"
+      copyrightName: "jmblom73"
     };
 
     const VALID_TABS = ["inicio", "woorden", "lessen", "oefenen", "gesprekken", "telefoon"];
@@ -940,12 +939,8 @@
       document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
       document.querySelectorAll(".level-pills button").forEach(b => b.classList.toggle("active", b.dataset.level === state.level));
 
-      const year = new Date().getFullYear();
-      const name = state.copyrightName || "Gebruiker";
       const footer = document.getElementById("footer-license-text");
-      if (state.licenseType === "cc-by-nc") footer.textContent = `© ${year} ${name} • Spaans Oefenen • CC BY-NC 4.0`;
-      else if (state.licenseType === "all-rights") footer.textContent = `© ${year} ${name} • Alle rechten voorbehouden.`;
-      else footer.textContent = `Spaans Oefenen • Lokale opslag: spaans_oefenen_v1.`;
+      if (footer) footer.textContent = "© 2026 jmblom73 • Spaans Oefenen • Alle rechten voorbehouden.";
     }
 
     function filteredWords() {
@@ -974,7 +969,7 @@
               <p style="margin:0 0 12px;">Reizen, familie en vrienden met es-ES-uitspraak en lokale voortgang.</p>
               <div class="action-row">
                 <button type="button" class="primary" data-jump="woorden">Start met woorden →</button>
-                <button type="button" data-jump="telefoon">📱 Offline &amp; telefoon</button>
+                <button type="button" data-jump="telefoon">📱 Op je telefoon</button>
               </div>
             </div>
           </div>
@@ -1167,46 +1162,36 @@
           `).join("")}
         `;
       } else if (state.tab === "telefoon") {
-        const manifest = JSON.stringify({"name": "Spaans Oefenen", "short_name": "Spaans", "id": "./", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#FDF8F2", "theme_color": "#B84A39", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, null, 2);
-        const sw = `const CACHE='spaans-oefenen-v12';const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./tip_kaartje_cortado.jpeg','./spaans_station.jpeg','./madrid_cafe_boeken.jpeg','./spaans_familie_tafel.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb_1.jpeg','./Gemini_Generated_Image_9d48316e64cfcebb.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_1.jpeg','./Gemini_Generated_Image_c30a3c2609dbc431_2.jpeg'];self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+        const installed = window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true;
+        const online = location.protocol.startsWith("http");
+        const ready = !!navigator.serviceWorker?.controller;
+        const status = !online
+          ? ["ℹ️", "Je opent de app nu als los bestand. Offline gebruik en installeren werken alleen via de website."]
+          : ready
+            ? ["✅", "De app staat op dit toestel klaar en werkt ook zonder internet."]
+            : ["⏳", "De app wordt op dit toestel klaargezet. Laat de pagina even open met internet en open hem daarna opnieuw."];
         main.innerHTML = `
           <div class="card offline-guide">
-            <h3 style="margin:0 0 8px;">📱 Offline gebruiken op je telefoon</h3>
-            <h4>A. De app installeren (meestal genoeg)</h4>
+            <h3 style="margin:0 0 8px;">📱 De app op je telefoon</h3>
+            <div class="feedback ${ready ? "ok" : ""}" style="margin:0 0 10px;">${status[0]} ${status[1]}${installed ? "<br>Je gebruikt de geïnstalleerde app." : ""}</div>
+            <h4>Installeren op Android (Chrome)</h4>
             <ol>
-              <li>Open deze site in <strong>Chrome</strong> op je telefoon, met internet.</li>
-              <li>Tik op <strong>⋮</strong> rechtsboven en kies <strong>App installeren</strong> (of <em>Toevoegen aan startscherm</em>).</li>
-              <li>Open de app één keer met internet. De app en alle plaatjes worden dan op je telefoon bewaard.</li>
-              <li>Daarna werkt de app ook <strong>zonder internet</strong>. Je voortgang staat op je telefoon zelf.</li>
+              <li>Open deze site in <strong>Chrome</strong>, met internet.</li>
+              <li>Tik op <strong>⋮</strong> rechtsboven en kies <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>.</li>
+              <li>Het pictogram met de waaier en gitaar staat nu tussen je apps.</li>
             </ol>
-            <p class="muted">Nieuwe versie? Open de app met internet, sluit hem helemaal af en open hem opnieuw.</p>
-            <h4>B. Zelf online zetten met de twee bestanden hieronder</h4>
-            <p class="muted" style="margin-top:0;">Alleen nodig als je een eigen kopie maakt, bijvoorbeeld op GitHub Pages.</p>
+            <h4>Installeren op iPhone of iPad (Safari)</h4>
             <ol>
-              <li><strong>manifest.json</strong> vertelt Chrome dat dit een app is: naam, pictogram en kleuren. Zonder dit bestand verschijnt <em>App installeren</em> niet.</li>
-              <li><strong>service-worker.js</strong> bewaart de app en de foto's op de telefoon, zodat alles zonder internet werkt.</li>
-              <li>Tik op een kopieerknop, plak de tekst in een teksteditor (bijvoorbeeld Kladblok op de computer) en sla op met <strong>precies</strong> de naam <code>manifest.json</code> of <code>service-worker.js</code>.</li>
-              <li>Zet alles in <strong>dezelfde map</strong>: <code>index.html</code>, <code>manifest.json</code>, <code>service-worker.js</code>, <code>icon-192.png</code>, <code>icon-512.png</code> en de foto's (<code>.jpeg</code>).</li>
-              <li>Upload die map naar een <strong>https</strong>-adres, zoals GitHub Pages. Een bestand dat je alleen in je downloads opent, werkt niet als app.</li>
-              <li><code>index.html</code> koppelt de twee bestanden zelf; daar hoef je niets aan te veranderen.</li>
+              <li>Open deze site in <strong>Safari</strong>, met internet.</li>
+              <li>Tik op de knop <strong>Deel</strong> (vierkantje met pijl omhoog).</li>
+              <li>Kies <strong>Zet op beginscherm</strong> en tik op <strong>Voeg toe</strong>.</li>
             </ol>
-            <p class="muted"><strong>Iets aangepast?</strong> Verhoog dan het getal achter <code>spaans-oefenen-v</code> bovenaan service-worker.js met 1, anders blijft de telefoon de oude versie tonen. Nieuwe foto toegevoegd? Zet de bestandsnaam ook in de lijst <code>ASSETS</code>.</p>
-          </div>
-          <div class="grid-2">
-            <div class="card">
-              <h3 style="margin:0 0 6px;">manifest.json</h3>
-              <pre id="manifest-pre">${manifest}</pre>
-              <div class="action-row" style="margin-top:8px;"><button type="button" class="primary" id="copy-manifest">📋 Kopieer manifest.json</button></div>
-            </div>
-            <div class="card">
-              <h3 style="margin:0 0 6px;">service-worker.js</h3>
-              <pre id="sw-pre">${sw}</pre>
-              <div class="action-row" style="margin-top:8px;"><button type="button" class="emerald" id="copy-sw">📋 Kopieer service-worker.js</button></div>
-            </div>
-          </div>
-          <div class="card grid-2">
-            <div><label class="muted" for="cfg-name">Naam in voettekst</label><input id="cfg-name" type="text" value="${state.copyrightName}" /></div>
-            <div><label class="muted" for="cfg-lic">Licentie</label><select id="cfg-lic"><option value="cc-by-nc" ${state.licenseType==="cc-by-nc"?"selected":""}>CC BY-NC 4.0</option><option value="all-rights" ${state.licenseType==="all-rights"?"selected":""}>Alle rechten voorbehouden</option><option value="none" ${state.licenseType==="none"?"selected":""}>Geen</option></select></div>
+            <h4>Zonder internet</h4>
+            <p class="muted" style="margin-top:0;">Open de app één keer met internet. Daarna staan alle woorden, lessen, gesprekken en plaatjes op je toestel en werkt alles ook offline. De uitspraakstem gebruikt de stem van je telefoon; installeer zo nodig een Spaanse stem in de instellingen van je telefoon.</p>
+            <h4>Nieuwe versie</h4>
+            <p class="muted" style="margin-top:0;">Komt er een nieuwe versie, dan haalt de app die vanzelf op als je internet hebt. Sluit de app helemaal af en open hem opnieuw om de nieuwe versie te zien.</p>
+            <h4>Je voortgang</h4>
+            <p class="muted" style="margin-top:0;">Je voortgang en eigen woorden worden alleen op dit toestel bewaard, niet online. Op een andere telefoon of computer begin je opnieuw. Wissen kan via <strong>Reset</strong> op het tabblad Inicio.</p>
           </div>
         `;
       }
@@ -1399,10 +1384,6 @@
       }));
       document.querySelectorAll(".btn-lesson-retry").forEach(b => b.addEventListener("click", () => { delete lessonAnswers[b.dataset.id]; render(); }));
 
-      document.getElementById("copy-manifest")?.addEventListener("click", () => copyText(document.getElementById("manifest-pre").textContent, "manifest.json"));
-      document.getElementById("copy-sw")?.addEventListener("click", () => copyText(document.getElementById("sw-pre").textContent, "service-worker.js"));
-      document.getElementById("cfg-name")?.addEventListener("input", e => { state.copyrightName = e.target.value; saveState(); applyPrefs(); });
-      document.getElementById("cfg-lic")?.addEventListener("change", e => { state.licenseType = e.target.value; saveState(); applyPrefs(); });
     }
 
     document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.tab; saveState(); render(); }));
