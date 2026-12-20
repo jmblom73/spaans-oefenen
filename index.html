@@ -929,6 +929,7 @@
       speechRate: 1,
       music: true,
       musicVolume: 0.35,
+      musicTrack: 0,
       voiceName: ""
     };
 
@@ -987,6 +988,8 @@
       { file: "menumuziek2.mp3", title: "Noches de sal" }
     ];
     let musicTrack = 0;
+    const musicTabs = ["inicio", "telefoon"];
+    function musicWanted() { return state.music && musicTabs.includes(state.tab) && document.visibilityState === "visible"; }
     let musicLoaded = -1;
     const musicUrls = {};
     let musicFade = null;
@@ -1009,7 +1012,20 @@
       musicTrack = (musicTrack + 1) % MUSIC_TRACKS.length;
       const a = musicEl();
       loadMusic().then(() => {
-        if (state.music && state.tab === "inicio" && document.visibilityState === "visible") { a.volume = state.musicVolume ?? 0.35; a.play().catch(() => {}); }
+        state.musicTrack = musicTrack; saveState();
+        if (musicWanted()) { a.volume = state.musicVolume ?? 0.35; a.play().catch(() => {}); }
+      });
+    }
+    musicTrack = (Number(state.musicTrack) || 0) % MUSIC_TRACKS.length;
+    function chooseTrack(i) {
+      const a = musicEl();
+      musicTrack = ((i % MUSIC_TRACKS.length) + MUSIC_TRACKS.length) % MUSIC_TRACKS.length;
+      state.musicTrack = musicTrack; saveState();
+      const wasPlaying = !a.paused;
+      a.pause();
+      loadMusic().then(() => {
+        a.currentTime = 0;
+        if (musicWanted() && (wasPlaying || userTapped)) { a.volume = state.musicVolume ?? 0.35; a.play().catch(() => {}); }
       });
     }
     document.getElementById("menu-music")?.addEventListener("ended", nextTrack);
@@ -1023,10 +1039,10 @@
     }
     function updateMusic() {
       const a = musicEl(); if (!a) return;
-      const want = state.music && state.tab === "inicio" && userTapped && document.visibilityState === "visible";
+      const want = userTapped && musicWanted();
       if (want) {
         loadMusic().then(() => {
-          if (!(state.music && state.tab === "inicio" && document.visibilityState === "visible")) return;
+          if (!musicWanted()) return;
           if (a.paused) { a.volume = 0; a.play().catch(() => {}); }
           fadeTo(state.musicVolume ?? 0.35);
         });
@@ -1318,7 +1334,9 @@
             <p class="muted" style="margin:6px 0 0;">Voorbeeld: <em>¿Dónde está la estación?</em> = Waar is het station?</p>
             <div class="set-row"><span>🎵 Menumuziek</span>${seg("music", state.music ? "on" : "off", [["on", "Aan"], ["off", "Uit"]])}</div>
             <div class="set-row"><label for="set-music-vol">Volume muziek</label><input id="set-music-vol" type="range" min="0.05" max="1" step="0.05" value="${state.musicVolume ?? 0.35}" style="flex:1;min-width:140px;max-width:260px;" /></div>
-            <p class="muted" style="margin:6px 0 0;">De nummers <em>Fuego Mental</em> en <em>Noches de sal</em> spelen om en om, alleen op het tabblad Inicio. De muziek begint na je eerste tik in de app.</p>
+            <div class="set-row"><span>Nummer</span>${seg("musicTrack", musicTrack, MUSIC_TRACKS.map((tr, i) => [i, tr.title]))}</div>
+            <div class="action-row" style="margin-top:4px;"><button type="button" id="btn-music-next">⏭ Volgend nummer</button></div>
+            <p class="muted" style="margin:6px 0 0;">De nummers spelen om en om op de tabbladen Inicio en Instellingen, niet tijdens het oefenen. De muziek begint na je eerste tik in de app.</p>
           </div>
           <div class="card settings">
             <h3 style="margin:0 0 4px;">🔊 Uitspraak</h3>
@@ -1436,7 +1454,9 @@
       document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.jump; saveState(); render(); }));
       document.getElementById("open-reset")?.addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
       document.querySelectorAll(".seg-btn").forEach(b => b.addEventListener("click", () => {
-        const k = b.dataset.set; state[k] = k === "speechRate" ? Number(b.dataset.val) : k === "music" ? b.dataset.val === "on" : b.dataset.val;
+        const k = b.dataset.set;
+        if (k === "musicTrack") { userTapped = true; chooseTrack(Number(b.dataset.val)); render(); return; }
+        state[k] = k === "speechRate" ? Number(b.dataset.val) : k === "music" ? b.dataset.val === "on" : b.dataset.val;
         saveState(); applyPrefs(); render();
         if (k === "speechRate") speakEs("¡Hola! ¿Qué tal?", 1);
       }));
@@ -1444,6 +1464,7 @@
         state.voiceName = e.target.value; esVoice = esVoices.find(v => v.name === state.voiceName) || esVoice; saveState(); speakEs("¡Hola! ¿Qué tal?", 1);
       });
       document.getElementById("btn-voice-test")?.addEventListener("click", () => speakEs("¡Hola! ¿Qué tal?", 1));
+      document.getElementById("btn-music-next")?.addEventListener("click", () => { userTapped = true; chooseTrack(musicTrack + 1); render(); });
       document.getElementById("set-music-vol")?.addEventListener("input", e => {
         state.musicVolume = Number(e.target.value); saveState();
         const a = musicEl(); if (a && !a.paused) { clearInterval(musicFade); a.volume = state.musicVolume; }
