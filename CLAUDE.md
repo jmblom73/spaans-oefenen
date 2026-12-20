@@ -10,8 +10,8 @@ Spaans Oefenen is een installeerbare web-app (PWA) waarmee de eigenaar, een Nede
 | --- | --- |
 | Live adres | [jmblom73.github.io/spaans-oefenen](https://jmblom73.github.io/spaans-oefenen/) |
 | Repository | [github.com/jmblom73/spaans-oefenen](https://github.com/jmblom73/spaans-oefenen) (openbaar, branch main, GitHub Pages) |
-| Laatste commit | 53ac18c, 20-12-2026 |
-| Cacheversie service worker | spaans-oefenen-v14 |
+| Laatste commit | zie GitHub (20-12-2026) |
+| Cacheversie service worker | spaans-oefenen-v15 |
 | Opslagsleutel in de browser | spaans\_oefenen\_v1 (localStorage) |
 | Taalvariant en aanspreekvorm | Castiliaans (es-ES), tú en vosotros |
 | Niveaus | 1. Starter (A1), 2. Gevorderd (A2), 3. Avanzado (B1/B2) |
@@ -43,6 +43,7 @@ De hele app zit in één bestand, `index.html` (ongeveer 264 kB): HTML, CSS en J
 | service-worker.js | Offline cache; bovenaan `const CACHE='spaans-oefenen-vN'` en de lijst `ASSETS` |
 | manifest.json | Naam, kleuren, start\_url, icon-192.png en icon-512.png |
 | LICENSE | Alle rechten voorbehouden, jmblom73 |
+| menumuziek.mp3 | Menumuziek *Fuego Mental*, eigen nummer van de eigenaar (96 kbps, 2:27, 1,8 MB) |
 | \*.jpeg | Negen plaatjes (verkleind tot max. 1200 px, samen ongeveer 1,4 MB) |
 | Gemini\_Generated\_Gif\_….gif | Niet gebruikt in de app; mag blijven staan |
 
@@ -58,10 +59,11 @@ Belangrijkste blokken in het script van index.html, in volgorde:
 8. Oefenlogica: `quizPool`, `buildQuiz`, `buildSentence`, `normAnswer`.
 9. `bindDynamic()`: koppelt na elke render alle knoppen; vaste knoppen (koptekst, modals) worden één keer gekoppeld onderaan.
 10. Registratie van de service worker, alleen via http(s).
+11. Menumuziek: `updateMusic()` na elke render; speelt alleen op Inicio, pas na de eerste tik (regel van browsers), met in- en uitfaden. Het mp3-bestand wordt via `fetch` als blob geladen, zodat het ook offline uit de cache van de service worker werkt.
 
 **Woord-id’s** zijn `"w_" + es.toLowerCase().replace(/\W+/g, "_")`. De voortgang (`state.known`, `state.wrongIds`) gebruikt die id’s. Verander dus nooit de Spaanse spelling van een bestaand woord en verander de id-formule niet: dan raakt de eigenaar voortgang kwijt. Letters met accent worden `_`; let bij nieuwe woorden op botsende id’s.
 
-**Opgeslagen state** (localStorage): tab, level, theme, font (sm, md, lg, xl), temaFilter, known, doneLessons, quizScore, quizTotal, quizMode, quizTema, wrongIds, writePos (per niveau), customWords, speechRate, voiceName. Zoektekst en open les staan alleen in het geheugen. Bij het laden worden ongeldige waarden gerepareerd, zoals een oud themafilter.
+**Opgeslagen state** (localStorage): tab, level, theme, font (sm, md, lg, xl), temaFilter, known, doneLessons, quizScore, quizTotal, quizMode, quizTema, wrongIds, writePos (per niveau), customWords, speechRate, voiceName, music, musicVolume. Zoektekst en open les staan alleen in het geheugen. Bij het laden worden ongeldige waarden gerepareerd, zoals een oud themafilter.
 
 ## Inhoud
 
@@ -91,7 +93,7 @@ Elke wijziging volgt dezelfde route; sla de cacheversie nooit over, anders blijf
 2. **Bewerken** met een klein Python-script dat elk stuk tekst precies één keer vervangt (`assert t.count(a) == 1`). Inhoud eerst in losse tekstbestanden schrijven en controleren, daarna als JSON in het juiste blok zetten.
 3. **Controleren** met een script: dubbele woorden (zonder lidwoord en tekens vergeleken), botsende woord-id’s, aantallen per niveau, 5 vragen per les met 3 verschillende opties.
 4. **Testen** met Playwright en Chrome (`/usr/bin/google-chrome`) op `file:///…/index.html`, 360 px breed: elk tabblad op elk niveau, ook met lettergrootte xl en extra grote systeemletters (html-font-size 130 %). `document.documentElement.scrollWidth` moet 360 blijven en er mogen geen pageerrors zijn. Bekijk schermafbeeldingen zelf.
-5. **Cacheversie ophogen** in `service-worker.js` (v14 → v15). index.html bevat die string niet meer.
+5. **Cacheversie ophogen** in `service-worker.js` (nu v15, volgende v16). index.html bevat die string niet meer.
 6. **Committen en pushen** naar main met user.name jmblom73 en `git -c push.negotiate=true push origin main`.
 7. **Live controleren**: na ongeveer 90 seconden `https://jmblom73.github.io/spaans-oefenen/service-worker.js?v=N` ophalen (de query omzeilt de cache van WebFetch) en kijken of de nieuwe CACHE-naam er staat.
 8. **Melden** aan de eigenaar: app op de telefoon helemaal sluiten en opnieuw openen met internet.
