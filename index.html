@@ -287,7 +287,7 @@
   </div>
 
   <main id="app-content"></main>
-  <audio id="menu-music" loop preload="none"></audio>
+  <audio id="menu-music" preload="none"></audio>
 
   <!-- Modal: Reset -->
   <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-title">
@@ -914,17 +914,37 @@
 
     let openLesson = null;
     let userTapped = false;
-    let musicReady = null;
+    const MUSIC_TRACKS = [
+      { file: "menumuziek.mp3", title: "Fuego Mental" },
+      { file: "menumuziek2.mp3", title: "Noches de sal" }
+    ];
+    let musicTrack = 0;
+    let musicLoaded = -1;
+    const musicUrls = {};
     let musicFade = null;
     function musicEl() { return document.getElementById("menu-music"); }
-    function loadMusic() {
-      if (musicReady) return musicReady;
-      const a = musicEl();
-      musicReady = fetch("menumuziek.mp3").then(r => { if (!r.ok) throw new Error("geen muziek"); return r.blob(); })
-        .then(b => { a.src = URL.createObjectURL(b); })
-        .catch(() => { a.src = "menumuziek.mp3"; });
-      return musicReady;
+    function trackUrl(i) {
+      const f = MUSIC_TRACKS[i].file;
+      if (!musicUrls[f]) {
+        musicUrls[f] = fetch(f).then(r => { if (!r.ok) throw new Error("geen muziek"); return r.blob(); })
+          .then(b => URL.createObjectURL(b)).catch(() => f);
+      }
+      return musicUrls[f];
     }
+    function loadMusic() {
+      const a = musicEl();
+      if (musicLoaded === musicTrack) return Promise.resolve();
+      const i = musicTrack;
+      return trackUrl(i).then(url => { a.src = url; musicLoaded = i; trackUrl((i + 1) % MUSIC_TRACKS.length); });
+    }
+    function nextTrack() {
+      musicTrack = (musicTrack + 1) % MUSIC_TRACKS.length;
+      const a = musicEl();
+      loadMusic().then(() => {
+        if (state.music && state.tab === "inicio" && document.visibilityState === "visible") { a.volume = state.musicVolume ?? 0.35; a.play().catch(() => {}); }
+      });
+    }
+    document.getElementById("menu-music")?.addEventListener("ended", nextTrack);
     function fadeTo(target, done) {
       const a = musicEl(); clearInterval(musicFade);
       musicFade = setInterval(() => {
@@ -1230,7 +1250,7 @@
             <p class="muted" style="margin:6px 0 0;">Voorbeeld: <em>¿Dónde está la estación?</em> = Waar is het station?</p>
             <div class="set-row"><span>🎵 Menumuziek</span>${seg("music", state.music ? "on" : "off", [["on", "Aan"], ["off", "Uit"]])}</div>
             <div class="set-row"><label for="set-music-vol">Volume muziek</label><input id="set-music-vol" type="range" min="0.05" max="1" step="0.05" value="${state.musicVolume ?? 0.35}" style="flex:1;min-width:140px;max-width:260px;" /></div>
-            <p class="muted" style="margin:6px 0 0;">Het nummer <em>Fuego Mental</em> speelt alleen op het tabblad Inicio, en begint na je eerste tik in de app.</p>
+            <p class="muted" style="margin:6px 0 0;">De nummers <em>Fuego Mental</em> en <em>Noches de sal</em> spelen om en om, alleen op het tabblad Inicio. De muziek begint na je eerste tik in de app.</p>
           </div>
           <div class="card settings">
             <h3 style="margin:0 0 4px;">🔊 Uitspraak</h3>
