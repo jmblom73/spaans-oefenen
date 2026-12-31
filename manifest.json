@@ -1,7 +1,7 @@
 {
   "name": "Spaans Oefenen",
   "short_name": "Spaans",
-  "id": "./",
+  "id": "/spaans-oefenen/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

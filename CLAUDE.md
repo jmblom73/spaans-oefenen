@@ -1,6 +1,6 @@
 # Briefing Spaans Oefenen: overdracht voor Claude
 
-Stand: 21-12-2026. Lees dit eerst voordat je iets aan deze app verandert.
+Stand: 31-12-2026. Lees dit eerst voordat je iets aan deze app verandert.
 
 ## Doel en stand van zaken
 
@@ -12,7 +12,7 @@ Spaans Oefenen is een installeerbare web-app (PWA) waarmee de eigenaar, een Nede
 | Repository | [github.com/jmblom73/spaans-oefenen](https://github.com/jmblom73/spaans-oefenen) (openbaar, branch main, GitHub Pages) |
 | Briefing | Ook als Claude-document: [Briefing Spaans Oefenen](https://claude.ai/artifact/HGReN5tHQUKrvdEuauXrG9), gelijk aan dit bestand |
 | Laatste commit | zie GitHub (21-12-2026) |
-| Cacheversie service worker | spaans-oefenen-v22 |
+| Cacheversie service worker | spaans-oefenen-v23 |
 | Opslagsleutel in de browser | spaans\_oefenen\_v1 (localStorage) |
 | Taalvariant en aanspreekvorm | Castiliaans (es-ES), tú en vosotros |
 | Niveaus | 1. Starter (A1), 2. Gevorderd (A2), 3. Avanzado (B1/B2) |
@@ -42,7 +42,7 @@ De hele app zit in één bestand, `index.html` (ongeveer 323 kB): HTML, CSS en J
 | --- | --- |
 | index.html | De app: stijlen, opmaak, alle inhoud en alle code |
 | service-worker.js | Offline cache; bovenaan `const CACHE='spaans-oefenen-vN'` en de lijst `ASSETS` |
-| manifest.json | Naam, kleuren, start\_url, icon-192.png en icon-512.png |
+| manifest.json | Naam, kleuren, start\_url, icon-192.png en icon-512.png; `id` moet `/spaans-oefenen/` blijven, want met `./` ziet Chrome de app als dezelfde app als Red Palulu |
 | LICENSE | Alle rechten voorbehouden, jmblom73 |
 | CLAUDE.md | Deze briefing, voor Claude |
 | menumuziek.mp3 | Menumuziek *Fuego Mental*, eigen nummer van de eigenaar (96 kbps, 2:27, 1,8 MB) |
@@ -98,7 +98,7 @@ Elke wijziging volgt dezelfde route; sla de cacheversie nooit over, anders blijf
 2. **Bewerken** met een klein Python-script dat elk stuk tekst precies één keer vervangt (`assert t.count(a) == 1`). Inhoud eerst in losse tekstbestanden schrijven en controleren, daarna als JSON in het juiste blok zetten.
 3. **Controleren** met een script: dubbele woorden (zonder lidwoord en tekens vergeleken), botsende woord-id’s, aantallen per niveau, 5 vragen per les met 3 verschillende opties.
 4. **Testen** met Playwright en Chrome (`/usr/bin/google-chrome`) op `file:///…/index.html`, 360 px breed: elk tabblad op elk niveau, ook met lettergrootte xl en extra grote systeemletters (html-font-size 130 %). `document.documentElement.scrollWidth` moet 360 blijven en er mogen geen pageerrors zijn. Bekijk schermafbeeldingen zelf.
-5. **Cacheversie ophogen** in `service-worker.js` (nu v22, volgende v23). index.html bevat die string niet meer.
+5. **Cacheversie ophogen** in `service-worker.js` (nu v23, volgende v24). index.html bevat die string niet meer.
 6. **Committen en pushen** naar main met user.name jmblom73 en `git -c push.negotiate=true push origin main`.
 7. **Live controleren**: na ongeveer 90 seconden `https://jmblom73.github.io/spaans-oefenen/service-worker.js?v=N` ophalen (de query omzeilt de cache van WebFetch) en kijken of de nieuwe CACHE-naam er staat.
 8. **Melden** aan de eigenaar: app op de telefoon helemaal sluiten en opnieuw openen met internet.
@@ -123,6 +123,7 @@ Deze problemen zijn eerder echt opgetreden; controleer ze bij elke wijziging.
 | Valkuil | Wat er gebeurde | Hoe voorkomen |
 | --- | --- | --- |
 | Manifest niet gekoppeld | App was niet installeerbaar: link rel=manifest ontbrak, geen iconen | Link en icon-192/512 laten staan |
+| Offline bestanden van andere apps gewist | Alle apps delen jmblom73.github.io; de service worker wiste elke andere cache | Alleen caches wissen die met `spaans-oefenen-` beginnen |
 | Bestandsnamen gewijzigd | Service worker vroeg .jpg op na hernoemen naar .jpeg, installatie mislukte | Elke naam in ASSETS moet bestaan |
 | Cache niet opgehoogd | Telefoon bleef oude versie tonen | CACHE-naam altijd ophogen |
 | Te brede inhoud | Kop, tegels en tabknoppen vielen buiten het scherm bij grote letters | min-width:0 op flex/grid-kinderen, testen op 360 px en 130 % |
